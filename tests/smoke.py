@@ -15,7 +15,7 @@ try:
     pg.route('https://www.gstatic.com/**',lambda r:r.fulfill(body=mock if 'app-compat' in r.request.url else '',content_type='text/javascript'))
     pg.route('https://cdnjs.cloudflare.com/**',lambda r:r.fulfill(body='',content_type='text/javascript'))
     base=f'http://localhost:{PORT}/a/'
-    pg.goto(base);pg.wait_for_timeout(1500);pg.click('#langPick [data-lang="en"]');pg.wait_for_timeout(500);pg.click('#lgOwner');pg.wait_for_timeout(1200)
+    pg.goto(base);pg.evaluate("localStorage.setItem('nsr-classic','1')");pg.wait_for_timeout(1500);pg.click('#langPick [data-lang="en"]');pg.wait_for_timeout(500);pg.click('#lgOwner');pg.wait_for_timeout(1200)
     views=pg.evaluate("Object.keys(NAVINFO)")
     for v in views:
       n=len(errs);pg.evaluate(f"location.hash='#{v}'");pg.wait_for_timeout(700)

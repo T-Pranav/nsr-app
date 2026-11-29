@@ -36,7 +36,7 @@ service cloud.firestore {
     match /settings/parties    { allow read: if isStaff(); allow write: if isOffice(); }
     match /settings/sop        { allow read, write: if isOffice(); }
     match /settings/batches    { allow read: if isStaff(); allow write: if isOffice(); }
-    match /settings/{doc}      { allow read: if isStaff() && !(doc in ['hr', 'staff', 'sop']); allow write: if isMgmt(); }
+    match /settings/{doc}      { allow read: if isStaff() && !(doc in ['hr', 'staff', 'sop', 'acc']); allow write: if isMgmt(); }
 
     // layer farm daily work
     match /day/{id}            { allow read, write: if isLayer(); }
@@ -122,6 +122,9 @@ service cloud.firestore {
                                                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pay']))
                                                || isMgmt();
                                  allow delete: if isMgmt(); }
+    // accounts: office enters vouchers; only Management corrects or deletes; opening balances and mapping by Management
+    match /acv/{id}            { allow read: if isOffice(); allow create: if isOffice(); allow update, delete: if isMgmt(); }
+    match /settings/acc        { allow read: if isOffice(); allow write: if isMgmt(); }
     // running numbers (GE27/1, GI27/1, PAY27/1)
     match /seq/{id}            { allow read, write: if isStaff(); }
   }

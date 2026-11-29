@@ -16,6 +16,7 @@
     vh:'<path d="M2.5 6h11v10h-11z"/><path d="M13.5 9.5h4l3 3.5v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'};
   var href={layer:'../',fm:'../feedmill/',vh:'../vehicles/',erp:'../erp/'};
   var show=['layer'];if(M.fm||here==='fm')show.push('fm');if(M.vh||here==='vh')show.push('vh');if(M.erp||here==='erp')show.push('erp');
+  try{if(window.top!==window&&/\/erp\//.test(window.top.location.pathname))return}catch(e){}
   var css='#nsrMods{position:sticky;top:0;z-index:60;height:46px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 max(2vw,12px);background:'+BAR+';color:#e8eef6;font:700 12.5px Manrope,"Noto Sans Tamil",system-ui,sans-serif;box-shadow:inset 0 -3px 0 0 transparent}'+
     '#nsrMods::after{content:"";position:absolute;left:0;bottom:0;width:120px;height:3px;background:#c8283a}'+
     '#nsrMods .b{font-weight:800;letter-spacing:.06em;color:#fff;white-space:nowrap}#nsrMods .b small{font-weight:600;letter-spacing:0;color:#9fb3c8;margin-left:6px}'+

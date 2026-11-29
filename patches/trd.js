@@ -18,9 +18,10 @@ const tdR2=v=>Math.round(v*100)/100;
 const tdBill=s=>tdR2(lpN(s.trays)*TRAY*(lpN(s.paper)/100+(lpN(s.plus)-lpN(s.minus))/100));
 function tdConfVal(e,rate){let v=0,eg=0;TGR.forEach(([k])=>{const n=lpN((e.g||{})[k])*TRAY;v+=n*lpN((rate||{})[k])/100;eg+=n});const avg=eg?v/eg:0;return tdR2(v-lpN(e.waste)*avg)}
 /* customer balance and trays: opening + bills − cash; opening trays + trays sold − empty collected */
-function tdCustBal(c){const C=(tdC().cust||[]).find(x=>x.c===c)||{},S2=tdList('sale').filter(s=>s.cust===c);return {bal:tdR2(lpN(C.ob)+S2.reduce((a,s)=>a+lpN(s.bill)-lpN(s.cash),0)),trays:lpN(C.ot)+S2.reduce((a,s)=>a+lpN(s.trays)-lpN(s.empty),0)}}
+const tdRcpt=n=>typeof AC==='undefined'?0:Object.values(AC.docs).reduce((a,v)=>a+(v.lines||[]).filter(l=>l.k==='p:'+n).reduce((x,l)=>x+lpN(l.cr)-lpN(l.dr),0),0);
+function tdCustBal(c){const C=(tdC().cust||[]).find(x=>x.c===c)||{},S2=tdList('sale').filter(s=>s.cust===c);return {bal:tdR2(lpN(C.ob)+S2.reduce((a,s)=>a+lpN(s.bill)-lpN(s.cash),0)-tdRcpt(C.n)),trays:lpN(C.ot)+S2.reduce((a,s)=>a+lpN(s.trays)-lpN(s.empty),0)}}
 function tdAgeing(c){const C=(tdC().cust||[]).find(x=>x.c===c)||{},S2=tdList('sale').filter(s=>s.cust===c).sort((a,b)=>(a.ts||0)-(b.ts||0));
- const bills=[];if(lpN(C.ob)>0)bills.push({d:C.obd||'2026-04-01',amt:lpN(C.ob)});let cash=S2.reduce((a,s)=>a+lpN(s.cash),0)+(lpN(C.ob)<0?-lpN(C.ob):0);S2.forEach(s=>bills.push({d:s.date,amt:lpN(s.bill)}));
+ const bills=[];if(lpN(C.ob)>0)bills.push({d:C.obd||'2026-04-01',amt:lpN(C.ob)});let cash=S2.reduce((a,s)=>a+lpN(s.cash),0)+(lpN(C.ob)<0?-lpN(C.ob):0)+tdRcpt(C.n);S2.forEach(s=>bills.push({d:s.date,amt:lpN(s.bill)}));
  const b={a:0,b:0,c:0,d:0};bills.forEach(x=>{const use=Math.min(cash,x.amt);cash-=use;const left=x.amt-use;if(left<=0)return;const age=Math.round((new Date(today()+'T12:00:00')-new Date(x.d+'T12:00:00'))/864e5);b[age<=7?'a':age<=15?'b':age<=30?'c':'d']+=left});return b}
 function tdStock(m){const o={};TGR.forEach(([k])=>o[k]=0);const add=(g,s)=>TGR.forEach(([k])=>o[k]+=s*lpN((g||{})[k]));
  tdList(['tin','pur']).filter(e=>e.mandal===m).forEach(e=>add(e.g,1));tdList('load').filter(e=>e.mandal===m).forEach(e=>{add(e.g,-1);if(e.ret)add(e.ret.g,1)});return o}
@@ -129,7 +130,7 @@ bindRet(L){const r=TD.ret,el=this.el;tdBindG(el,r);[['trE','empty'],['trKm','km'
   try{TD.busy='1';await lpPut('trd',L.id,{...L,ret:{g,empty:lpN(r.empty),km:lpN(r.km),diesel:lpN(r.diesel),other:lpN(r.other),cash:lpN(r.cash),ts:Date.now(),by:S.user.name},state:'Returned'});TD.ret=null;TD.dt='sale';TD.busy='';toast(L.no+L2(' returned · office will settle',' திரும்பியது'))}catch(e){TD.busy='';toast('Not saved: '+(e.message||e.code||e))}this.draw()}}};
 
 /* ---------- trading office (web): rate confirmation · trips & cash · sales · customers & ageing · masters ---------- */
-V.trade={mount(el){this.el=el;tdWatch();this.draw()},update(){},
+V.trade={mount(el){this.el=el;tdWatch();if(typeof acWatch==='function')acWatch();this.draw()},update(){},
 draw(){const el=this.el||$('#view'),n=tdList(['tin','pur'],'To confirm').length,r=tdList('load','Returned').length,u=tdList('sale').filter(s=>!(s.otp&&s.otp.ok)&&!s.chk).length;
  const tabs=[['conf',L2('Rate confirmation','விலை உறுதி')+(n?' ('+n+')':'')],['trip',L2('Trips & cash','பயணம் & பணம்')+(r?' ('+r+')':'')],['sales',L2('Egg sales','முட்டை விற்பனை')+(u?' ('+u+')':'')],['cust',L2('Customers · ageing','வாடிக்கையாளர் · நிலுவை')],['stk',L2('Depot stock','டிப்போ இருப்பு')],['mst',L2('Masters','மாஸ்டர்')]];
  el.innerHTML=`<div class="card"><h2>🥚 ${L2('Trading','வர்த்தகம்')}</h2><div class="muted">${L2('Lifting and driver entries from the app, confirmed and settled here.','செயலியின் பதிவுகள் இங்கு உறுதி செய்யப்படும்.')}</div><div class="tabs" style="margin-top:10px;flex-wrap:wrap">${tabs.map(([k,l])=>`<button data-tdo="${k}" class="${TD.tab===k?'on':''}">${l}</button>`).join('')}</div></div>${this[TD.tab]()}`;

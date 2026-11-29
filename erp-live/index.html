@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NSR ERP</title><link rel="icon" href="../icons/icon-192.png"><link rel="manifest" href="../manifest.json">
+<script>(function(){var ok=false;try{ok=!!(sessionStorage.getItem('lf-session')||(localStorage.getItem('lf-remember')==='1'&&localStorage.getItem('lf-session')))}catch(e){}if(!ok)location.replace('../');try{localStorage.removeItem('nsr-classic')}catch(e){}})();</script>
+<link rel="stylesheet" href="../corp.css">
+<style>
+:root{--navy:#14233a;--navy2:#1c3150;--red:#be1f2e;--gold:#c9a25b;--ink:#17202c;--muted:#64748b;--line:#e3e8ef;--soft:#eef2f8;--bg:#f4f6fa}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:14px/1.45 "Manrope","Noto Sans Tamil",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+.hd{display:flex;align-items:center;gap:16px;padding:0 18px;height:60px;background:var(--navy);color:#fff;flex-shrink:0;box-shadow:0 2px 12px rgba(0,0,0,.18);position:relative}
+.hd::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:160px;background:linear-gradient(90deg,var(--red),var(--gold))}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}.brand img{height:36px;background:#fff;border-radius:7px;padding:3px 6px}.brand b{font:800 18px "Manrope",sans-serif;letter-spacing:.3px}
+.divs{display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
+.divs button{border:0;background:none;color:#cdd9e7;font:700 12.5px "Manrope",sans-serif;padding:7px 13px;border-radius:6px;cursor:pointer}.divs button:hover{background:rgba(255,255,255,.08);color:#fff}.divs button.on{background:#fff;color:var(--navy)}
+.sp{flex:1}.who{text-align:right;font-size:13px;line-height:1.25}.who small{display:block;color:#9fb1c7;font-size:11px}
+.hb{border:1px solid rgba(255,255,255,.25);background:none;color:#fff;border-radius:8px;padding:6px 10px;font:700 12px "Manrope",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}.hb:hover{background:rgba(255,255,255,.1)}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:8px;overflow:hidden}.lang button{border:0;background:none;color:#cdd9e7;font:700 12px sans-serif;padding:6px 9px;cursor:pointer}.lang button.on{background:#fff;color:var(--navy)}
+.pt{flex:1;display:flex;min-height:0}
+nav{width:262px;flex-shrink:0;overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:10px 10px 30px}
+nav i{display:block;font:800 10.5px "Manrope",sans-serif;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;padding:14px 10px 6px;font-style:normal}
+nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px;cursor:pointer}
+nav a:hover{background:var(--soft)}nav a.on{background:var(--soft);color:var(--navy);font-weight:800;box-shadow:inset 3px 0 0 var(--red)}nav a small{color:var(--muted);font-weight:600;font-size:11px}
+main{flex:1;min-width:0;position:relative}iframe{border:0;width:100%;height:100%;display:block;background:var(--bg)}
+.ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);pointer-events:none}
+#msel{display:none}
+@media(max-width:900px){nav{display:none}#msel{display:block;margin:0 10px;max-width:46vw;padding:6px;border-radius:8px;border:0;font:600 13px sans-serif}.divs{display:none}.who{display:none}}
+</style></head>
+<body>
+<div class="hd"><a class="brand" href="./"><img src="../brand/nsr-logo.png" alt="NSR"><b>NSR ERP</b></a>
+ <div class="divs" id="divs"></div><select id="msel" aria-label="Menu"></select><span class="sp"></span>
+ <div class="who" id="who"></div><div class="lang" id="lang"><button data-l="en">EN</button><button data-l="ta">தமிழ்</button></div>
+ <a class="hb" id="classic" href="../" title="Phone-style app">📱 <span id="clT">App view</span></a><button class="hb" id="out">⎋ <span id="outT">Log out</span></button></div>
+<div class="pt"><nav id="nav" aria-label="Menu"></nav><main><div class="ld" id="ld">Loading…</div><iframe id="fr" title="NSR ERP"></iframe></main></div>
+<script>
+var M={};try{M=JSON.parse(localStorage.getItem('lf-mods')||'{}')}catch(e){}
+var LANG=M.lang||'en',DIV='ALL';try{DIV=localStorage.getItem('erp-div')||'ALL'}catch(e){}
+var T=function(en,ta){return LANG==='ta'&&ta?ta:en};
+/* menu: [key, English, Tamil, target]. A target with # opens that live screen of the NSR app; mod: needs that module */
+var NAV=[
+ ['*','Today','இன்று',[['cf','Live cash flow','பண ஓட்டம்','acc:cf'],['apv','Purchase vouchers · approve','கொள்முதல் ஒப்புதல்','pur:pv'],['asv','Egg sales vouchers · approve','விற்பனை ஒப்புதல்','sales:sv'],['arc','Trading rate confirmation','வர்த்தக விலை உறுதி','trade:conf'],['pay','Payments to suppliers','விற்பனையாளர் பணம்','pay'],['home','Farm dashboard','பண்ணை டாஷ்போர்டு','home']]],
+ ['OFF','Office · accounts','அலுவலகம் · கணக்குகள்',[['vch','Vouchers','வவுச்சர்கள்','acc:vch'],['day','Day book','நாள் புத்தகம்','acc:day'],['led','Ledger','லெட்ஜர்','acc:led'],['tb','Trial balance','இருப்பு நிலை','acc:tb'],['pl','Profit & loss by division','பிரிவு லாப நஷ்டம்','acc:pl'],['plg','Party ledger','நபர் கணக்கு','sales:led'],['pay2','Payments','பணம் செலுத்துதல்','pay'],['mst','Masters (from HenKart)','மாஸ்டர்கள்','mst'],['aset','Opening & account mapping','தொடக்கம் & இணைப்பு','acc:set']]],
+ ['OFF','Office · fleet','அலுவலகம் · வாகனம்',[['flt','Vehicles, trips, service','வாகனங்கள்','../vehicles/','vh']]],
+ ['FM','Feed mill','தீவன ஆலை',[['fm','Production, formulas & stock','உற்பத்தி & இருப்பு','../feedmill/','fm'],['fmg','Raw material gate & approval','மூலப்பொருள் கேட் & ஒப்புதல்','../feedmill/#gate','fm'],['fpo','Purchase order','கொள்முதல் ஆணை','pur:po:FM'],['fgr','GRN','GRN','pur:grn:FM'],['fpv','Purchase voucher','கொள்முதல் வவுச்சர்','pur:pv:FM'],['fst','Store received','பெற்ற இருப்பு','pur:stk:FM'],['lven','Approved vendors','அங்கீகரித்த விற்பனையாளர்','lven']]],
+ ['LY','Layer','லேயர்',[['rep','Daily report','தினசரி அறிக்கை','report'],['ent','Verify shed entries','ஷெட் பதிவு சரிபார்ப்பு','entry'],['sum','Summary','சுருக்கம்','summary'],['ana','Analysis','பகுப்பாய்வு','analysis'],['frep','Flock report','மந்தை அறிக்கை','frep'],['bat','Batches & batch P&L','பேட்ச் & லாப நஷ்டம்','batch'],['pnl','Daily P&L','தினசரி லாப நஷ்டம்','pnl'],['lso','Egg direct sales','முட்டை நேரடி விற்பனை','sales:so'],['lcs','Culls & manure sale','கல்ஸ் & எரு','lsale'],['sop','Sales plan','விற்பனை திட்டம்','sop'],['lpo','Purchase · PO / GRN / PV','கொள்முதல்','pur:po:LY'],['gate','Gate entry','கேட் பதிவு','gate'],['hlt','Vaccine & health','தடுப்பூசி','health'],['wt','Body weights','உடல் எடை','wt'],['silo','Silos','சைலோ','silo']]],
+ ['TR','Trading','வர்த்தகம்',[['tconf','Rate confirmation','விலை உறுதி','trade:conf'],['trip','Trips & driver cash','பயணம் & பணம்','trade:trip'],['tsal','Egg sales','முட்டை விற்பனை','trade:sales'],['tcus','Customer dues & ageing','நிலுவை','trade:cust'],['tstk','Depot stock','டிப்போ இருப்பு','trade:stk'],['tmst','Customers, vendors, mandals','மாஸ்டர்','trade:mst'],['tlift','Lifting supervisor screen','லிஃப்டிங் திரை','tlift'],['tdrv','Driver screen','ஓட்டுநர் திரை','tdrv']]],
+ ['*','People','பணியாளர்கள்',[['hr','HR · attendance & wages','மனிதவளம்','hr'],['trk','Staff movement','நடமாட்டம்','track']]],
+ ['*','Admin','நிர்வாகம்',[['set','Settings & users','அமைப்புகள் & பயனர்கள்','settings']]]];
+var DIVS=[['ALL','All divisions','அனைத்து பிரிவுகள்'],['OFF','Office','அலுவலகம்'],['FM','Feed mill','தீவன ஆலை'],['LY','Layer','லேயர்'],['TR','Trading','வர்த்தகம்']];
+var allow=M.nav||[];
+function ok(it){var t=it[3];if(it[4])return !!M[it[4]];if(t.indexOf('../')===0)return true;return allow.indexOf(t.split(':')[0])>=0}
+function url(t){return t.indexOf('../')===0?t:'../?embed=1#'+t}
+function groups(){return NAV.filter(function(g){return g[0]==='*'||DIV==='ALL'||g[0]===DIV}).map(function(g){return [g,g[3].filter(ok)]}).filter(function(x){return x[1].length})}
+var cur=(location.hash||'').slice(1)||'';
+function draw(){
+ document.getElementById('divs').innerHTML=DIVS.map(function(d){return '<button data-d="'+d[0]+'" class="'+(DIV===d[0]?'on':'')+'">'+T(d[1],d[2])+'</button>'}).join('');
+ var G=groups(),all=[];G.forEach(function(x){x[1].forEach(function(it){all.push(it)})});
+ if(!all.some(function(it){return it[0]===cur}))cur=(all[0]||[''])[0];
+ document.getElementById('nav').innerHTML=G.map(function(x){return '<i>'+T(x[0][1],x[0][2])+'</i>'+x[1].map(function(it){return '<a data-k="'+it[0]+'" class="'+(it[0]===cur?'on':'')+'">'+T(it[1],it[2])+(it[3].indexOf('../')===0?' <small>↗</small>':'')+'</a>'}).join('')}).join('');
+ document.getElementById('msel').innerHTML=G.map(function(x){return '<optgroup label="'+T(x[0][1],x[0][2])+'">'+x[1].map(function(it){return '<option value="'+it[0]+'"'+(it[0]===cur?' selected':'')+'>'+T(it[1],it[2])+'</option>'}).join('')+'</optgroup>'}).join('');
+ document.getElementById('who').innerHTML=(M.name||'')+'<small>'+({admin:T('Management','மேலாண்மை'),chk:T('Administrator','நிர்வாகி')}[M.role]||M.role||'')+'</small>';
+ Array.prototype.forEach.call(document.querySelectorAll('#lang button'),function(b){b.className=b.getAttribute('data-l')===LANG?'on':''});
+ document.getElementById('clT').textContent=T('App view','செயலி');document.getElementById('outT').textContent=T('Log out','வெளியேறு');document.getElementById('ld').textContent=T('Loading…','ஏற்றுகிறது…')}
+function open_(k){var it=null;NAV.forEach(function(g){g[3].forEach(function(x){if(x[0]===k)it=x})});if(!it)return;cur=k;try{history.replaceState(null,'','#'+k)}catch(e){}
+ var fr=document.getElementById('fr'),u=url(it[3]);document.getElementById('ld').style.display='flex';
+ var same=fr.src&&fr.src.indexOf('embed=1')>0&&u.indexOf('embed=1')>0;
+ if(same){try{fr.contentWindow.location.hash=u.split('#')[1];document.getElementById('ld').style.display='none'}catch(e){fr.src=u}}else fr.src=u;draw()}
+document.getElementById('fr').onload=function(){document.getElementById('ld').style.display='none'};
+document.addEventListener('click',function(e){var a=e.target.closest('[data-k]');if(a){open_(a.getAttribute('data-k'));return}var d=e.target.closest('[data-d]');if(d){DIV=d.getAttribute('data-d');try{localStorage.setItem('erp-div',DIV)}catch(x){}draw();var G=groups();if(G.length&&!G.some(function(x){return x[1].some(function(it){return it[0]===cur})}))open_(G[0][1][0][0]);return}
+ var l=e.target.closest('[data-l]');if(l){LANG=l.getAttribute('data-l');M.lang=LANG;try{localStorage.setItem('lf-mods',JSON.stringify(M));localStorage.setItem('lf-lang',LANG)}catch(x){}draw();var fr=document.getElementById('fr');try{fr.contentWindow.setLang?fr.contentWindow.setLang(LANG):fr.contentWindow.location.reload()}catch(x){}}});
+document.getElementById('msel').onchange=function(e){open_(e.target.value)};
+document.getElementById('classic').onclick=function(){try{localStorage.setItem('nsr-classic','1')}catch(e){}};
+document.getElementById('out').onclick=function(){var fr=document.getElementById('fr');try{if(fr.contentWindow.logout){fr.contentWindow.logout();setTimeout(function(){location.replace('../')},300);return}}catch(e){}try{sessionStorage.removeItem('lf-session');localStorage.removeItem('lf-session')}catch(e){}location.replace('../')};
+draw();open_(cur);
+</script></body></html>

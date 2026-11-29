@@ -89,3 +89,13 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - Driver: load LD27/n (mandal, vehicle, trays by size, cash advance, km) → sales SB27/n (customer, size, trays, paper rate ₹/100 − minus + plus paise, empty trays, cash, photo) with customer OTP → load return (egg trays, empty trays, diesel, other, cash handed) → office settles (short/excess).
 - settings/trade: mandals (default Mandal, Sivakasi, Kovilpatti, Kerala, WB), customers (mandal, mobile, opening balance and trays), egg vendors. Customer balance, ageing 0–7/8–15/16–30/30+, trays with customer, depot stock per mandal.
 - OTP: /api/sms-otp (netlify/functions/sms-otp.mjs), stateless HMAC bound to the sale figures, 10-minute expiry. Netlify env: SMS_PROVIDER (msg91 | fast2sms | textlocal | generic), SMS_API_KEY, SMS_SENDER, SMS_TEMPLATE_ID, SMS_TEXT (exact DLT text with {otp} {name} {eggs} {trays} {cash} {empty}), optional SMS_OTP_SECRET. Until set, drivers save "without OTP" with a reason and Management marks them checked.
+
+## Accounts (v108) — step 4 of the HenKart merge
+- Finance & admin → Accounts (office/Management). Vouchers `acv`: Receipt RV, Payment PY, Journal JV, Contra CV (accounts: system heads, parties, HenKart accounts from Masters). Office creates; Management corrects/deletes.
+- The books (acEntries) are built live from: egg direct sales, culls & manure (+ broker commission), purchase vouchers (purchase head by category + GST input, creditor), raw-material gate approvals, payments, trading transfers (Layer income / Trading cost), egg purchases, driver sales (debtor, cash), trip settlements (expenses, short/excess), opening cash/bank (settings/acc) and customer opening balances.
+- Reports: day book, ledger with opening, trial balance (grouped), P&L by division (Layer, Feed mill, Trading, Office; purchases expensed, no closing stock yet), live cash flow (cash/bank, to collect, to pay). Receipts reduce trading customer dues and ageing.
+
+## NSR ERP is the live front (v108)
+- The trial (erp-preview, sample data) is removed. `erp-live/index.html` → app/erp/: header with division switch (All / Office / Feed mill / Layer / Trading), HenKart-style menu, each item opens the live screen in an iframe (`../?embed=1#view:tab[:dept]`; Feed mill and Fleet open their own apps).
+- Office and Management on a computer (≥1024 px) are taken to NSR ERP after login; "App view" switches back (localStorage nsr-classic=1, cleared when NSR ERP is opened). Phones keep the app.
+- Menu entries are filtered by the logged-in role (lf-mods.nav written by the app).
