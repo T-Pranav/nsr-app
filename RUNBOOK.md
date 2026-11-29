@@ -65,3 +65,8 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - Layer approved vendors (farm medicine, vaccine, DOC chicks): Layer app → Approved vendors, `settings/lvendors`, Management only.
 - Payments (Office: Checker and Management): every approved purchase; Mark paid writes `pay` (PAY27/n) on the entry. Rules let the office add only `pay`.
 - Next: department PO / GRN / PV web screens that pull the GI entries (invoice PDF, bill vs received qty, discount, GST, godown/mill, Management approve or hold, debit/credit notes).
+
+## Layer direct sales (v102)
+- **Eggs** (`dsale`): Lifting · egg direct sale (app, sup/admin) LS27/n → Egg direct sales (web, office): Sales order SO27/n → Sales invoice SI27/n (rate ₹/100 per type, discount, last rate shown) → Sales voucher: Management Pass = posted SV27/n; Hold = back to invoice with reason, revise, resend (rev count kept).
+- **Culls & manure** (`lsale`, direct, posts on save): CS27/n culls — flock code, shed, birds, 1st/2nd weighment, add/less water loss, net kg, avg/bird, ₹/kg. MS27/n manure — vendor, optional broker + commission (₹/kg or fixed), 1st/2nd weighment, tare, ₹/kg. Only Management can correct/delete.
+- Posting: Party ledger tab (customer Dr, broker Cr commission); daily P&L row "Cull & manure sales"; batch P&L income lines Cull/Manure + broker commission as expense.

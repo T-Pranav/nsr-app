@@ -972,7 +972,7 @@ flockHelp2:'Enter each shed’s figures at the START of the start date (= previo
 parties:'Parties (customers)',partiesHelp:'Short names separated by commas, e.g. SI, KL',saveParties:'Save parties',
 stdCurve:'Breed standard',stdHelp:'One line per week: week, cumulative HHP, hen-day production %, feed g/bird/day.',saveStd:'Save standard'
 });
-Object.assign(I18N.ta,{nav_gate:'கேட் பதிவு',nav_lven:'அங்கீகரிக்கப்பட்ட விற்பனையாளர்',nav_pay:'பணம் செலுத்துதல்',pd_gate:'தீவன ஆலை, லேயருக்கு வரும் பொருட்கள்',pd_lven:'பண்ணை மருந்து, தடுப்பூசி, குஞ்சு விற்பனையாளர்',pd_pay:'அலுவலகம் செலுத்தும் பணம்'});
+Object.assign(I18N.ta,{nav_lift:'ஏற்றுதல் · முட்டை நேரடி விற்பனை',nav_sales:'முட்டை நேரடி விற்பனை',nav_lsale:'கல்ஸ் & எரு விற்பனை',pd_lsale:'கல் கோழி, எரு: எடை, நிகரம், மதிப்பு',pnlOther:'கல்ஸ் & எரு விற்பனை (கமிஷன் நீங்கலாக)',pd_lift:'வாடிக்கையாளருக்கு ஏற்றிய முட்டை',pd_sales:'விற்பனை ஆணை, பில், நிர்வாக ஒப்புதல்',nav_gate:'கேட் பதிவு',nav_lven:'அங்கீகரிக்கப்பட்ட விற்பனையாளர்',nav_pay:'பணம் செலுத்துதல்',pd_gate:'தீவன ஆலை, லேயருக்கு வரும் பொருட்கள்',pd_lven:'பண்ணை மருந்து, தடுப்பூசி, குஞ்சு விற்பனையாளர்',pd_pay:'அலுவலகம் செலுத்தும் பணம்'});
 Object.assign(I18N.ta,{
 nav_report:'தினசரி அறிக்கை',nav_entry:'பதிவு',nav_summary:'சுருக்கம்',nav_checkin:'வருகை',nav_health:'தடுப்பூசி',nav_settings:'அமைப்பு',
 tabEggs:'முட்டை & விற்பனை',tabBirds:'கோழிகள்',birdSold:'விற்ற கோழிகள்',birdIn:'சேர்த்த கோழிகள்',saveBirds:'கோழி பதிவை சேமி',saveEggs:'முட்டை பதிவை சேமி',
@@ -1864,14 +1864,14 @@ function afterLogin(){if(!applySession())return showLogin();if(!S.user.role){if(
 function logout(){PNL.key=null;PNL.docs={};PNL.cost={};setSess(null);S.user=null;S.me=null;hideModal();if(SEC.on()&&SEC.authed()){SEC.out();return}showLogin()}
 
 /* ================= NAV ================= */
-const NAVS={sup:['entry','gate','myrep','checkin','wt','health'],chk:['entry','report','sop','batch','track','summary','analysis','frep','wt','silo','health','lven','pay','hr'],admin:['home','report','entry','gate','sop','batch','track','summary','analysis','frep','wt','silo','lven','pay','pnl','hr','health','settings'],hr:['hr'],emp:['duty']};
-const NAVINFO={home:['home','nav_home'],frep:['egg','nav_frep'],batch:['hen','nav_batch'],wt:['scale','nav_wt'],silo:['silo','nav_silo'],sop:['truck','nav_sop'],report:['report','nav_report'],entry:['edit','nav_entry'],summary:['up','nav_summary'],analysis:['bars','nav_analysis'],track:['compass','nav_track'],checkin:['pin','nav_checkin'],health:['syringe','nav_health'],gate:['truck','nav_gate'],lven:['cart','nav_lven'],pay:['rupee','nav_pay'],settings:['gear','nav_settings'],myrep:['report','nav_myrep'],pnl:['lock','nav_pnl'],hr:['users','nav_hr'],duty:['clock','nav_duty']};
+const NAVS={sup:['entry','gate','lift','lsale','myrep','checkin','wt','health'],chk:['entry','report','sop','sales','lsale','batch','track','summary','analysis','frep','wt','silo','health','lven','pay','hr'],admin:['home','report','entry','gate','lift','sop','sales','lsale','batch','track','summary','analysis','frep','wt','silo','lven','pay','pnl','hr','health','settings'],hr:['hr'],emp:['duty']};
+const NAVINFO={home:['home','nav_home'],frep:['egg','nav_frep'],batch:['hen','nav_batch'],wt:['scale','nav_wt'],silo:['silo','nav_silo'],sop:['truck','nav_sop'],report:['report','nav_report'],entry:['edit','nav_entry'],summary:['up','nav_summary'],analysis:['bars','nav_analysis'],track:['compass','nav_track'],checkin:['pin','nav_checkin'],health:['syringe','nav_health'],gate:['truck','nav_gate'],lift:['egg','nav_lift'],lsale:['hen','nav_lsale'],sales:['report','nav_sales'],lven:['cart','nav_lven'],pay:['rupee','nav_pay'],settings:['gear','nav_settings'],myrep:['report','nav_myrep'],pnl:['lock','nav_pnl'],hr:['users','nav_hr'],duty:['clock','nav_duty']};
 /* menu for this user; P&L is added for anyone Management has switched it on for */
 const pnlOk=()=>{if(role()==='admin')return true;const st=S.user&&S.staff&&staffById(S.user.id);return !!((st&&st.pnl)||(S.user&&S.user.pnl))};
 function navOf(){const r=role();const L=[...(NAVS[r]||[])];if(r!=='admin'&&['chk','sup','hr'].includes(r)&&pnlOk()&&!L.includes('pnl')){const i=L.indexOf('hr');L.splice(i>=0?i:L.length,0,'pnl')}return L}
 /* side menu groups (big screens): a header that opens/closes its items; the bottom bar on phones stays one row */
-const NAVGROUPS=[['grpOver','bars',['home','report','summary','analysis','frep']],['grpOps','edit',['entry','gate','myrep','checkin','wt','health','silo']],['grpFlock','hen',['batch','sop']],['grpPeople','users',['track','hr','duty']],['grpFinAdm','lock',['lven','pay','pnl','settings']]];
-Object.assign(I18N.en,{nav_gate:'Gate entry',nav_lven:'Approved vendors',nav_pay:'Payments',pd_gate:'All goods coming in for the Feed mill and the Layer',pd_lven:'Vendors for farm medicine, vaccines and DOC chicks',pd_pay:'Approved purchases, paid by the Office',thTitle:'Theme',thColour:'Colour',acc_navy:'Navy',acc_charcoal:'Charcoal',acc_forest:'Forest green',acc_maroon:'Maroon',acc_classic:'Classic brown & gold',thNote:'Saved on this phone. Feed mill and Fleet use the same theme.',grpOver:'Overview',grpOps:'Operations',grpFinAdm:'Finance & admin',nav_report:'Daily report',nav_sop:'Sales plan',nav_settings:'Settings',
+const NAVGROUPS=[['grpOver','bars',['home','report','summary','analysis','frep']],['grpOps','edit',['entry','gate','myrep','checkin','wt','health','silo']],['grpFlock','hen',['batch','lift','sop','sales','lsale']],['grpPeople','users',['track','hr','duty']],['grpFinAdm','lock',['lven','pay','pnl','settings']]];
+Object.assign(I18N.en,{nav_lift:'Lifting · egg direct sale',nav_sales:'Egg direct sales',nav_lsale:'Culls & manure sale',pd_lsale:'Cull birds and manure: weighment, net, value – posts to ledgers and P&L',pnlOther:'Cull & manure sales (net of commission)',pd_lift:'Eggs lifted for a direct-sale customer',pd_sales:'Sales order, invoice and Management voucher for direct egg sales',nav_gate:'Gate entry',nav_lven:'Approved vendors',nav_pay:'Payments',pd_gate:'All goods coming in for the Feed mill and the Layer',pd_lven:'Vendors for farm medicine, vaccines and DOC chicks',pd_pay:'Approved purchases, paid by the Office',thTitle:'Theme',thColour:'Colour',acc_navy:'Navy',acc_charcoal:'Charcoal',acc_forest:'Forest green',acc_maroon:'Maroon',acc_classic:'Classic brown & gold',thNote:'Saved on this phone. Feed mill and Fleet use the same theme.',grpOver:'Overview',grpOps:'Operations',grpFinAdm:'Finance & admin',nav_report:'Daily report',nav_sop:'Sales plan',nav_settings:'Settings',
  pd_home:'Farm performance at a glance – today against yesterday and the BV300 standard',pd_report:'Shed-wise production, mortality, feed and egg stock for the day',pd_entry:'Check the supervisors’ figures, correct them and post the day',pd_entrySup:'Enter today’s figures for your shed',
  pd_myrep:'Entries you have sent',pd_checkin:'Supervisor rounds with location and photos',pd_summary:'Totals for all sheds over any period',pd_analysis:'Trends and comparisons over time',pd_frep:'Production and performance by flock',
  pd_wt:'Body weight register and uniformity',pd_health:'Vaccination and medication schedule',pd_silo:'Live silo weights and feed refills',pd_batch:'Flocks, placements and bird sales',pd_sop:'Sales order projection – egg plan by destination',
@@ -2387,6 +2387,148 @@ async pay(id){if(!lpOff())return;const r=this.rows().find(x=>x.id===id);if(!r||r
  if(mode!=='Cash'&&!ref)return toast(L2('Enter the UTR / cheque no.','குறிப்பு எண்ணை உள்ளிடவும்'));
  try{const no=await lpSeq('pay','PAY'),pay={no,mode,ref,date,amt:Math.round(r.amt*100)/100,by:S.user.name,ts:Date.now()};await lpPut(r.src,id,{pay},true);this.f={};toast(no+' · '+lpR(pay.amt)+' → '+r.vendor)}catch(e){toast('Not saved: '+(e.message||e.code||e))}this.draw()}};
 
+
+
+
+/* ================= LAYER DIRECT SALES: lifting (app) → sales order → sales invoice → sales voucher (Management) =================
+   Collection `dsale`. States: Lifted → SO → Waiting management → Posted, or Hold (back to invoice for revision). */
+const DS={tab:'so',f:{},inv:{},why:'',docs:{},sub:null,busy:''};
+const DSC=[['t','catT'],['s','catS'],['d','catD'],['dt','catDirty']];
+function dsWatch(){if(!DS.sub&&db&&db.collection)DS.sub=db.collection('dsale').onSnapshot(q=>{const o={};q.docs.forEach(d=>o[d.id]=d.data());DS.docs=o;if(['lift','sales'].includes(cur)){const el=$('#view'),a=document.activeElement;if(!(a&&el.contains(a)&&['INPUT','SELECT','TEXTAREA'].includes(a.tagName)))V[cur].draw()}},e=>console.warn(e))}
+const dsList=st=>Object.values(DS.docs).filter(e=>!st||[].concat(st).includes(e.state)).sort((a,b)=>(b.ts||0)-(a.ts||0));
+const dsEggs=l=>Math.max(0,lpN(l.trays)*TRAY-lpN(l.waste));
+function dsVal(e){let g=0;(e.lines||[]).forEach(l=>{g+=dsEggs(l)*lpN((e.rate||{})[l.c])/100});const disc=lpN(e.disc);return {gross:Math.round(g*100)/100,disc,net:Math.round((g-disc)*100)/100}}
+function dsLastRate(cust,c,skip){const P=dsList('Posted').filter(e=>e.cust===cust&&e.id!==skip&&(e.rate||{})[c]);return P.length?{rate:P[0].rate[c],date:P[0].date,no:P[0].sv&&P[0].sv.no}:null}
+function dsQty(e){return `<table class="lp-t"><tr><th>${L2('Type','வகை')}</th><th>${L2('Trays','அட்டை')}</th><th>${L2('Wastage (eggs)','வீணானவை')}</th><th>${L2('Billed eggs','பில் முட்டை')}</th></tr>${(e.lines||[]).map(l=>`<tr><td>${t(DSC.find(c=>c[0]===l.c)[1])}</td><td>${lpN(l.trays).toLocaleString('en-IN')}</td><td>${lpN(l.waste).toLocaleString('en-IN')}</td><td><b>${dsEggs(l).toLocaleString('en-IN')}</b></td></tr>`).join('')}</table>`}
+function dsHead(e){return `<div class="row" style="justify-content:space-between;flex-wrap:wrap"><h3 style="margin:0">${esc(e.cust)}</h3>${lpChip(e.state)}</div><div class="muted">${esc(e.no)}${e.so?' · '+esc(e.so.no):''}${e.si?' · '+esc(e.si.no):''}${e.sv?' · '+esc(e.sv.no):''} · ${esc(fmtDate(e.date))} · ${L2('Shed','ஷெட்')} ${esc(e.shed)}${e.veh?' · '+esc(e.veh):''} · ${L2('lifted by','ஏற்றியவர்')} ${esc(e.by)}</div>`}
+
+/* ---------- lifting supervisor (app) ---------- */
+V.lift={mount(el){this.el=el;dsWatch();this.draw()},update(){},
+draw(){const el=this.el||$('#view'),f=DS.f,P=(S.parties||[]).slice().sort();f.lines=f.lines||{};
+ el.innerHTML=`<div class="card"><h2>🥚 ${L2('Lifting · direct sale','ஏற்றுதல் · நேரடி விற்பனை')}</h2><div class="muted">${L2('Record the eggs lifted for a customer. The office makes the sales order and invoice; Management verifies.','வாடிக்கையாளருக்கு ஏற்றிய முட்டைகளைப் பதிவு செய்யவும்.')}</div>
+ <label class="f">${L2('Customer','வாடிக்கையாளர்')}</label><select id="dsCust"><option value="">—</option>${P.map(p=>`<option${f.cust===p?' selected':''}>${esc(p)}</option>`).join('')}</select>${P.length?'':`<div class="alert a">${L2('No customers yet. The office adds them in Settings → Parties.','வாடிக்கையாளர் இல்லை.')}</div>`}
+ <div class="row"><div><label class="f">${L2('Shed','ஷெட்')}</label><select id="dsShed"><option value="">—</option>${SHEDS.map(s=>`<option${f.shed===s?' selected':''}>${s}</option>`).join('')}</select></div><div><label class="f">${L2('Vehicle no.','வாகன எண்')}</label><input id="dsVeh" value="${esc(f.veh||'')}"></div></div>
+ <table class="lp-t" style="margin-top:10px"><tr><th>${L2('Type','வகை')}</th><th>${L2('Trays','அட்டை')}</th><th>${L2('Wastage (eggs)','வீணானவை')}</th></tr>${DSC.map(([c,k])=>`<tr><td><b>${t(k)}</b></td><td><input type="number" inputmode="decimal" data-dsl="${c}|trays" value="${esc((f.lines[c]||{}).trays||'')}" style="width:100%"></td><td><input type="number" inputmode="numeric" data-dsl="${c}|waste" value="${esc((f.lines[c]||{}).waste||'')}" style="width:100%"></td></tr>`).join('')}</table>
+ <button class="wide" id="dsSave" style="margin-top:12px" ${DS.busy?'disabled':''}>💾 ${L2('Save','சேமி')}</button></div>
+ <div class="card"><h3>${L2('Today','இன்று')}</h3>${dsList().filter(e=>e.date===today()).map(e=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0"><span><b>${esc(e.no)}</b> ${esc(e.cust)}<br><small class="muted">${L2('Shed','ஷெட்')} ${esc(e.shed)} · ${(e.lines||[]).reduce((a,l)=>a+lpN(l.trays),0).toLocaleString('en-IN')} ${L2('trays','அட்டை')}</small></span>${lpChip(e.state)}</div>`).join('')||'<div class="muted">—</div>'}</div>`;
+ $('#dsCust').onchange=e=>{f.cust=e.target.value};$('#dsShed').onchange=e=>{f.shed=e.target.value};$('#dsVeh').oninput=e=>{f.veh=e.target.value};
+ el.querySelectorAll('[data-dsl]').forEach(i=>i.oninput=()=>{const [c,k]=i.dataset.dsl.split('|');(f.lines[c]=f.lines[c]||{})[k]=i.value});
+ $('#dsSave').onclick=()=>this.save()},
+async save(){const f=DS.f,lines=DSC.map(([c])=>({c,trays:lpN((f.lines[c]||{}).trays),waste:lpN((f.lines[c]||{}).waste)})).filter(l=>l.trays||l.waste),miss=[];
+ if(!f.cust)miss.push(L2('customer','வாடிக்கையாளர்'));if(!f.shed)miss.push(L2('shed','ஷெட்'));if(!lines.some(l=>l.trays))miss.push(L2('trays','அட்டை'));if(lines.some(l=>l.waste>l.trays*TRAY))miss.push(L2('wastage more than eggs','வீணானவை அதிகம்'));
+ if(miss.length)return toast(L2('Missing: ','விடுபட்டது: ')+miss.join(', '));
+ try{DS.busy='1';const no=await lpSeq('ls','LS'),id=no.replace(/\//g,'-');await lpPut('dsale',id,{id,no,date:today(),ts:Date.now(),by:S.user.name,cust:f.cust,shed:f.shed,veh:(f.veh||'').toUpperCase(),lines,state:'Lifted'});DS.f={};DS.busy='';toast(no+L2(' saved · sent to the office',' சேமிக்கப்பட்டது'))}catch(e){DS.busy='';toast('Not saved: '+(e.message||e.code||e))}this.draw()}};
+
+/* ---------- office: sales order, sales invoice, sales voucher (Management), register ---------- */
+V.sales={mount(el){this.el=el;dsWatch();lsWatch();this.draw()},update(){},
+draw(){const el=this.el||$('#view'),n=s=>dsList(s).length;
+ const tabs=[['so',L2('Sales order','விற்பனை ஆணை')+(n('Lifted')?' ('+n('Lifted')+')':'')],['inv',L2('Sales invoice','விற்பனை பில்')+(n(['SO','Hold'])?' ('+n(['SO','Hold'])+')':'')],['sv',L2('Sales voucher','விற்பனை வவுச்சர்')+(n('Waiting management')?' ('+n('Waiting management')+')':'')],['reg',L2('Register','பதிவேடு')],['led',L2('Party ledger','கணக்கு புத்தகம்')]];
+ el.innerHTML=`<div class="card"><h2>🧾 ${L2('Direct sales · Layer','நேரடி விற்பனை · லேயர்')}</h2><div class="muted">${L2('Lifting (app) → sales order → sales invoice (price, discount) → sales voucher: Management passes and it posts, or holds it back for revision.','ஏற்றுதல் → ஆணை → பில் → நிர்வாக ஒப்புதல்.')}</div>
+ <div class="tabs" style="margin-top:10px">${tabs.map(([k,l])=>`<button data-dst="${k}" class="${DS.tab===k?'on':''}">${l}</button>`).join('')}</div></div>${this[DS.tab]()}`;
+ el.querySelectorAll('[data-dst]').forEach(b=>b.onclick=()=>{DS.tab=b.dataset.dst;this.draw()});this.bind(el)},
+so(){const L=dsList('Lifted');return L.map(e=>`<div class="card">${dsHead(e)}${dsQty(e)}<button data-dsso="${esc(e.id)}" style="margin-top:8px">${L2('Make sales order','விற்பனை ஆணை உருவாக்கு')}</button></div>`).join('')||`<div class="card muted">${L2('No lifting entries waiting.','காத்திருக்கும் பதிவு இல்லை.')}</div>`},
+inv(){const L=dsList(['SO','Hold']);return L.map(e=>{const hk=e.hold?e.hold.ts:0,r=DS.inv[e.id]=DS.inv[e.id]&&DS.inv[e.id].hk===hk?DS.inv[e.id]:{hk,rate:{...(e.rate||{})},disc:e.disc||''},v=dsVal({...e,rate:r.rate,disc:r.disc});
+ return `<div class="card">${dsHead(e)}${e.state==='Hold'?`<div class="alert a">${L2('Held by Management','நிர்வாகம் நிறுத்தியது')}: ${esc(e.hold&&e.hold.why||'')}</div>`:''}
+ <table class="lp-t"><tr><th>${L2('Type','வகை')}</th><th>${L2('Billed eggs','பில் முட்டை')}</th><th>${L2('Rate ₹/100','விலை ₹/100')}</th><th>${L2('Last rate','கடைசி விலை')}</th><th>${L2('Value','மதிப்பு')}</th></tr>
+ ${(e.lines||[]).map(l=>{const lr=dsLastRate(e.cust,l.c,e.id);return `<tr><td>${t(DSC.find(c=>c[0]===l.c)[1])}</td><td>${dsEggs(l).toLocaleString('en-IN')}</td><td><input type="number" step="any" inputmode="decimal" data-dsr="${esc(e.id)}|${l.c}" value="${esc(r.rate[l.c]||'')}" style="width:100px"></td><td>${lr?'₹'+lpN(lr.rate)+' <small class="muted">'+esc(fmtDate(lr.date))+'</small>':'—'}</td><td data-dsv="${esc(e.id)}|${l.c}">${lpR(dsEggs(l)*lpN(r.rate[l.c])/100)}</td></tr>`}).join('')}</table>
+ <div class="row" style="margin-top:8px;align-items:flex-end"><div><label class="f">${L2('Discount ₹','தள்ளுபடி ₹')}</label><input type="number" step="any" inputmode="decimal" data-dsd="${esc(e.id)}" value="${esc(r.disc)}"></div><div style="text-align:right"><small class="muted">${L2('Gross','மொத்தம்')} ${lpR(v.gross)} − ${L2('discount','தள்ளுபடி')} ${lpR(v.disc)}</small><br><b style="font-size:20px" data-dsn="${esc(e.id)}">${lpR(v.net)}</b></div></div>
+ <button data-dsinv="${esc(e.id)}" style="margin-top:8px">${e.state==='Hold'?L2('Revise · send to Management again','திருத்தி மீண்டும் அனுப்பு'):L2('Save invoice · send to Management','பில் சேமித்து நிர்வாகத்திற்கு அனுப்பு')}</button></div>`}).join('')||`<div class="card muted">${L2('No sales order waiting for an invoice.','பில் காத்திருக்கும் ஆணை இல்லை.')}</div>`},
+sv(){const L=dsList('Waiting management'),mg=lpMg();return (mg?'':`<div class="alert a">${L2('Only Management can pass or hold.','நிர்வாகம் மட்டுமே.')}</div>`)+(L.map(e=>{const v=dsVal(e);
+ return `<div class="card">${dsHead(e)}
+ <table class="lp-t"><tr><th>${L2('Type','வகை')}</th><th>${L2('Trays','அட்டை')}</th><th>${L2('Wastage','வீணானவை')}</th><th>${L2('Billed eggs','பில் முட்டை')}</th><th>${L2('Rate ₹/100','விலை')}</th><th>${L2('Last rate','கடைசி விலை')}</th><th>${L2('Value','மதிப்பு')}</th></tr>
+ ${(e.lines||[]).map(l=>{const lr=dsLastRate(e.cust,l.c,e.id),rt=lpN(e.rate[l.c]),d=lr?rt-lpN(lr.rate):null;return `<tr><td>${t(DSC.find(c=>c[0]===l.c)[1])}</td><td>${lpN(l.trays).toLocaleString('en-IN')}</td><td>${lpN(l.waste).toLocaleString('en-IN')}</td><td>${dsEggs(l).toLocaleString('en-IN')}</td><td><b>₹${rt}</b></td><td>${lr?'₹'+lpN(lr.rate)+(d?` <small style="color:${d<0?'var(--red,#b3362b)':'inherit'}">${d>0?'+':''}${d}</small>`:''):'—'}</td><td>${lpR(dsEggs(l)*rt/100)}</td></tr>`}).join('')}</table>
+ <div class="lp-3"><div><small>${L2('Gross','மொத்தம்')}</small><b>${lpR(v.gross)}</b></div><div><small>${L2('Discount','தள்ளுபடி')}</small><b>${lpR(v.disc)}</b></div><div><small>${L2('Net','நிகரம்')}</small><b>${lpR(v.net)}</b></div></div>
+ <div class="muted">${L2('Invoice by','பில் செய்தவர்')} ${esc(e.si&&e.si.by||'')}${e.hold?` · ${L2('earlier hold','முன்பு நிறுத்தியது')}: ${esc(e.hold.why)}`:''}</div>
+ ${mg?`<div class="row" style="margin-top:8px"><button data-dspass="${esc(e.id)}">✓ ${L2('Pass & post','ஒப்புதல் · பதிவு')}</button>${DS.why===e.id?`<input id="dsWhy" placeholder="${L2('Reason','காரணம்')}"><button class="ghost" data-dsholdok="${esc(e.id)}">${L2('Hold','நிறுத்து')}</button>`:`<button class="ghost" data-dshold="${esc(e.id)}">${L2('Hold · send back','நிறுத்து · திருப்பு')}</button>`}</div>`:''}</div>`}).join('')||`<div class="card muted">${L2('Nothing waiting for Management.','நிர்வாகத்திற்கு எதுவும் இல்லை.')}</div>`)},
+reg(){const P=dsList('Posted'),tot=P.reduce((a,e)=>a+dsVal(e).net,0),by={};P.forEach(e=>by[e.cust]=(by[e.cust]||0)+dsVal(e).net);
+ return `<div class="card"><div class="lp-3"><div><small>${L2('Posted sales','பதிவான விற்பனை')}</small><b>${lpR(tot)}</b><small>${P.length} ${L2('vouchers','வவுச்சர்')}</small></div><div><small>${L2('Customers','வாடிக்கையாளர்கள்')}</small><b>${Object.keys(by).length}</b><small>${Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c,a])=>esc(c)+' '+lpR(a)).join(' · ')}</small></div><div><small>${L2('Eggs sold','விற்ற முட்டை')}</small><b>${P.reduce((a,e)=>a+(e.lines||[]).reduce((x,l)=>x+dsEggs(l),0),0).toLocaleString('en-IN')}</b></div></div></div>
+ <div class="card" style="overflow:auto"><table class="lp-t"><tr><th>${L2('Voucher','வவுச்சர்')}</th><th>${L2('Date','தேதி')}</th><th>${L2('Customer','வாடிக்கையாளர்')}</th><th>${L2('Shed','ஷெட்')}</th><th>${L2('Eggs','முட்டை')}</th><th>${L2('Net','நிகரம்')}</th><th>${L2('Passed by','ஒப்புதல்')}</th></tr>${P.map(e=>`<tr><td><b>${esc(e.sv.no)}</b><br><small class="muted">${esc(e.si.no)} · ${esc(e.so.no)} · ${esc(e.no)}</small></td><td>${esc(fmtDate(e.date))}</td><td>${esc(e.cust)}</td><td>${esc(e.shed)}</td><td>${(e.lines||[]).reduce((x,l)=>x+dsEggs(l),0).toLocaleString('en-IN')}</td><td><b>${lpR(dsVal(e).net)}</b></td><td>${esc(e.sv.by)}</td></tr>`).join('')||'<tr><td colspan="7" class="muted">—</td></tr>'}</table></div>`},
+led(){const L=partyLedger(),ps=Object.keys(L).sort();DS.lp=DS.lp&&L[DS.lp]?DS.lp:ps[0];
+ const bal=p=>L[p].reduce((a,r)=>a+r.dr-r.cr,0);
+ return `<div class="card"><div class="muted">${L2('Customers are debited with posted egg, cull and manure sales; brokers are credited with commission. Receipts and payments come with the accounts module.','வாடிக்கையாளர் பற்று; தரகர் வரவு.')}</div>
+ <div style="overflow:auto"><table class="lp-t" style="margin-top:8px"><tr><th>${L2('Party','பெயர்')}</th><th>${L2('Debit','பற்று')}</th><th>${L2('Credit','வரவு')}</th><th>${L2('Balance','இருப்பு')}</th></tr>${ps.map(p=>{const dr=L[p].reduce((a,r)=>a+r.dr,0),cr=L[p].reduce((a,r)=>a+r.cr,0),b=dr-cr;return `<tr data-dslp="${esc(p)}" style="cursor:pointer${p===DS.lp?';background:var(--pri-soft,#eef)':''}"><td><b>${esc(p)}</b></td><td>${dr?lpR(dr):'—'}</td><td>${cr?lpR(cr):'—'}</td><td><b>${lpR(Math.abs(b))} ${b>=0?'Dr':'Cr'}</b></td></tr>`}).join('')||'<tr><td colspan="4" class="muted">—</td></tr>'}</table></div></div>
+ ${DS.lp?`<div class="card" style="overflow:auto"><h3>${esc(DS.lp)}</h3><table class="lp-t"><tr><th>${L2('Date','தேதி')}</th><th>${L2('Voucher','வவுச்சர்')}</th><th>${L2('Particulars','விவரம்')}</th><th>${L2('Debit','பற்று')}</th><th>${L2('Credit','வரவு')}</th><th>${L2('Balance','இருப்பு')}</th></tr>${(()=>{let b=0;return L[DS.lp].map(r=>{b+=r.dr-r.cr;return `<tr><td>${esc(fmtDate(r.date))}</td><td>${esc(r.no)}</td><td>${esc(r.what)}</td><td>${r.dr?lpR(r.dr):''}</td><td>${r.cr?lpR(r.cr):''}</td><td>${lpR(Math.abs(b))} ${b>=0?'Dr':'Cr'}</td></tr>`}).join('')})()}</table></div>`:''}`},
+bind(el){const me=this;el.querySelectorAll('[data-dslp]').forEach(r=>r.onclick=()=>{DS.lp=r.dataset.dslp;me.draw()});
+ el.querySelectorAll('[data-dsr]').forEach(i=>i.oninput=()=>{const [id,c]=i.dataset.dsr.split('|');DS.inv[id].rate[c]=i.value});
+ el.querySelectorAll('[data-dsd]').forEach(i=>i.oninput=()=>{DS.inv[i.dataset.dsd].disc=i.value});
+ const tot=id=>{const e=DS.docs[id],r=DS.inv[id],v=dsVal({...e,rate:r.rate,disc:r.disc});(e.lines||[]).forEach(l=>{const c=el.querySelector(`[data-dsv="${id}|${l.c}"]`);if(c)c.textContent=lpR(dsEggs(l)*lpN(r.rate[l.c])/100)});const n=el.querySelector(`[data-dsn="${id}"]`);if(n)n.textContent=lpR(v.net)};
+ el.querySelectorAll('[data-dsr]').forEach(i=>i.addEventListener('input',()=>tot(i.dataset.dsr.split('|')[0])));el.querySelectorAll('[data-dsd]').forEach(i=>i.addEventListener('input',()=>tot(i.dataset.dsd)));
+ el.querySelectorAll('[data-dsso]').forEach(b=>b.onclick=async()=>{if(!lpOff())return;const e=DS.docs[b.dataset.dsso];const no=await lpSeq('so','SO');await lpPut('dsale',e.id,{...e,so:{no,by:S.user.name,ts:Date.now()},state:'SO'});DS.tab='inv';toast(no+L2(' made',' உருவாக்கப்பட்டது'));me.draw()});
+ el.querySelectorAll('[data-dsinv]').forEach(b=>b.onclick=async()=>{if(!lpOff())return;const e=DS.docs[b.dataset.dsinv],r=DS.inv[e.id],rate={};let miss=false;(e.lines||[]).forEach(l=>{const v=lpN(r.rate[l.c]);if(!(v>0)&&dsEggs(l))miss=true;rate[l.c]=v});
+  if(miss)return toast(L2('Enter the rate for every type','ஒவ்வொரு வகைக்கும் விலை'));const disc=lpN(r.disc),v=dsVal({...e,rate,disc});if(v.net<0)return toast(L2('Discount is more than the value','தள்ளுபடி அதிகம்'));
+  const si=e.si&&e.si.no?{...e.si,rev:(e.si.rev||0)+(e.state==='Hold'?1:0),by:S.user.name,ts:Date.now()}:{no:await lpSeq('si','SI'),by:S.user.name,ts:Date.now(),rev:0};
+  await lpPut('dsale',e.id,{...e,rate,disc,si,state:'Waiting management'});delete DS.inv[e.id];toast(si.no+L2(' sent to Management',' நிர்வாகத்திற்கு அனுப்பப்பட்டது'));me.draw()});
+ el.querySelectorAll('[data-dspass]').forEach(b=>b.onclick=async()=>{if(!lpMg())return;const e=DS.docs[b.dataset.dspass],no=await lpSeq('sv','SV');await lpPut('dsale',e.id,{...e,sv:{no,by:S.user.name,ts:Date.now(),net:dsVal(e).net},state:'Posted'});toast(no+L2(' passed · posted',' ஒப்புதல் · பதிவு'));me.draw()});
+ el.querySelectorAll('[data-dshold]').forEach(b=>b.onclick=()=>{DS.why=b.dataset.dshold;me.draw()});
+ el.querySelectorAll('[data-dsholdok]').forEach(b=>b.onclick=async()=>{const why=($('#dsWhy').value||'').trim();if(!why)return toast(L2('Reason?','காரணம்?'));const e=DS.docs[b.dataset.dsholdok];await lpPut('dsale',e.id,{...e,hold:{why,by:S.user.name,ts:Date.now()},state:'Hold'});DS.why='';toast(e.si.no+L2(' held · back to invoice',' நிறுத்தப்பட்டது'));me.draw()})}};
+
+/* ================= LAYER DIRECT SALES: culls and manure (direct posting, no SO/invoice) =================
+   Collection `lsale`. Posting = customer ledger (Dr), broker ledger (Cr commission), daily P&L income, batch P&L income. */
+const LQ={tab:'cull',f:{cull:{},manure:{}},docs:{},sub:null,busy:''};
+function lsWatch(){if(!LQ.sub&&db&&db.collection)LQ.sub=db.collection('lsale').onSnapshot(q=>{const o={};q.docs.forEach(d=>o[d.id]=d.data());LQ.docs=o;if(['lsale','sales'].includes(cur)){const el=$('#view'),a=document.activeElement;if(!(a&&el.contains(a)&&['INPUT','SELECT','TEXTAREA'].includes(a.tagName)))V[cur].draw()}},e=>{LQ.sub=null;console.warn('lsale',e)})}
+const lsPosted=()=>Object.values(LQ.docs).filter(e=>e.state==='Posted').sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.ts||0)-(a.ts||0));
+const lsR2=v=>Math.round(v*100)/100;
+/* culls: net kg = |1st − 2nd weighment| ± water loss; avg = net ÷ birds; value = net × ₹/kg */
+function lsCull(f){const g=Math.abs(lpN(f.w1)-lpN(f.w2)),wl=lpN(f.wl)*(f.wlm==='add'?1:-1),net=Math.max(0,g+wl),b=lpN(f.birds),val=lsR2(net*lpN(f.rate));return {gross:g,wl,net:lsR2(net),avg:b?net/b:0,val,net2:val}}
+/* manure: net kg = |1st − 2nd weighment| − tare; value = net × ₹/kg; broker commission ₹/kg or fixed ₹ */
+function lsMan(f){const g=Math.abs(lpN(f.w1)-lpN(f.w2)),net=Math.max(0,g-lpN(f.tare)),val=lsR2(net*lpN(f.rate)),com=f.broker?lsR2(f.cm==='fix'?lpN(f.com):net*lpN(f.com)):0;return {gross:g,net:lsR2(net),val,com,net2:lsR2(val-com)}}
+const lsCalc=e=>e.kind==='manure'?lsMan(e):lsCull(e);
+/* income for the daily P&L and the batch P&L */
+function lsIncomeOn(d){let cull=0,man=0,com=0;lsPosted().forEach(e=>{if(e.date!==d)return;const c=lsCalc(e);if(e.kind==='cull')cull+=c.val;else{man+=c.val;com+=c.com}});return {cull,man,com,net:cull+man-com}}
+function lsBatchEntries(code,from,to){const E=[];lsPosted().forEach(e=>{if(e.flock!==code||!e.date||e.date<=(from||'')||e.date>to)return;const c=lsCalc(e);
+  E.push({d:e.date,cat:e.kind==='cull'?'cull':'manure',sh:e.shed,amt:c.val,qty:c.net,unit:'kg',rate:lpN(e.rate),item:e.cust+' · '+e.no+(e.kind==='cull'?' · '+lpN(e.birds)+' '+t('birds'):''),auto:1,src:'lsale'});
+  if(c.com)E.push({d:e.date,cat:'exp',sh:e.shed,amt:c.com,item:L2('Broker commission','தரகர் கமிஷன்')+' · '+e.broker+' · '+e.no,auto:1,src:'lsale'})});return E}
+function lsFlocks(){return btList().filter(b=>!b.closed).map(b=>b.code)}
+function lsShedsOf(code){const s=code&&typeof btSheds==='function'?btSheds(code).map(x=>x.sh):[];return s.length?s:SHEDS}
+const lsKg=v=>lpN(v).toLocaleString('en-IN',{maximumFractionDigits:2})+' kg';
+
+V.lsale={mount(el){this.el=el;lsWatch();this.draw()},update(){},
+draw(){const el=this.el||$('#view');
+ el.innerHTML=`<div class="card"><h2>🐔 ${L2('Culls & manure sale','கல்ஸ் & எரு விற்பனை')}</h2><div class="muted">${L2('Direct sale: saving posts the value to the customer ledger, the broker ledger (manure), the P&L and the batch P&L.','நேரடி விற்பனை: சேமித்தவுடன் வாடிக்கையாளர் கணக்கு, தரகர் கணக்கு, லாப நஷ்டம், மந்தை லாப நஷ்டத்தில் பதிவாகும்.')}</div>
+ <div class="tabs" style="margin-top:10px">${[['cull',L2('Cull birds','கல் கோழி')],['manure',L2('Manure','எரு')],['reg',L2('Register','பதிவேடு')]].map(([k,l])=>`<button data-lst="${k}" class="${LQ.tab===k?'on':''}">${l}</button>`).join('')}</div></div>${LQ.tab==='reg'?this.reg():this.form(LQ.tab)}`;
+ el.querySelectorAll('[data-lst]').forEach(b=>b.onclick=()=>{LQ.tab=b.dataset.lst;this.draw()});
+ el.querySelectorAll('[data-lsf]').forEach(i=>{const k=i.dataset.lsf,ev=i.tagName==='SELECT'?'onchange':'oninput';i[ev]=()=>{LQ.f[LQ.tab][k]=i.value;if(i.tagName==='SELECT')this.draw();else this.calc()}});
+ const s=$('#lsSave');if(s)s.onclick=()=>this.save();this.calc()},
+form(kind){const f=LQ.f[kind],P=(S.parties||[]).slice().sort(),fl=lsFlocks(),man=kind==='manure';
+ const inp=(k,l,tp='number')=>`<div><label class="f">${l}</label><input type="${tp}" ${tp==='number'?'step="any" inputmode="decimal"':''} data-lsf="${k}" value="${esc(f[k]||'')}"></div>`;
+ const sel=(k,l,opts,blank=true)=>`<div><label class="f">${l}</label><select data-lsf="${k}">${blank?'<option value="">—</option>':''}${opts.map(o=>{const [v,tx]=Array.isArray(o)?o:[o,o];return `<option value="${esc(v)}"${f[k]===v?' selected':''}>${esc(tx)}</option>`}).join('')}</select></div>`;
+ return `<div class="card">
+ <div class="row">${sel('flock',L2('Flock code','மந்தை குறியீடு'),fl)}${sel('shed',L2('Shed','ஷெட்'),lsShedsOf(f.flock))}</div>
+ ${fl.length?'':`<div class="alert a">${L2('No flock codes yet. Create them in Batches.','மந்தை குறியீடு இல்லை.')}</div>`}
+ <div class="row">${sel('cust',man?L2('Vendor (buyer)','வாங்குபவர்'):L2('Customer','வாடிக்கையாளர்'),P)}${man?sel('broker',L2('Broker (if any)','தரகர் (இருந்தால்)'),P):inp('birds',L2('Number of birds','கோழி எண்ணிக்கை'))}</div>
+ ${P.length?'':`<div class="alert a">${L2('No parties yet. The office adds them in Settings → Parties.','பெயர்கள் இல்லை.')}</div>`}
+ <div class="row">${inp('veh',L2('Vehicle no.','வாகன எண்'),'text')}${inp('date',L2('Date','தேதி'),'date')}</div>
+ <div class="row">${inp('w1',L2('1st weighment kg','முதல் எடை கிலோ'))}${inp('w2',L2('2nd weighment kg','இரண்டாம் எடை கிலோ'))}</div>
+ ${man?`<div class="row">${inp('tare',L2('Tare kg (less)','டேர் கிலோ (கழி)'))}${inp('rate',L2('Price ₹/kg','விலை ₹/கிலோ'))}</div>
+   ${f.broker?`<div class="row">${sel('cm',L2('Commission basis','கமிஷன் முறை'),[['kg',L2('₹ per kg','₹ / கிலோ')],['fix',L2('Fixed ₹','நிலையான ₹')]],false)}${inp('com',f.cm==='fix'?L2('Commission ₹','கமிஷன் ₹'):L2('Commission ₹/kg','கமிஷன் ₹/கிலோ'))}</div>`:''}`
+  :`<div class="row">${sel('wlm',L2('Water loss','நீர் இழப்பு'),[['less',L2('Less','கழி')],['add',L2('Add','கூட்டு')]],false)}${inp('wl',L2('Water loss kg','நீர் இழப்பு கிலோ'))}</div><div class="row">${inp('rate',L2('Price ₹/kg','விலை ₹/கிலோ'))}<div></div></div>`}
+ <div id="lsCalc" class="lp-3" style="margin-top:10px"></div>
+ <button class="wide" id="lsSave" style="margin-top:12px" ${LQ.busy?'disabled':''}>💾 ${L2('Save & post','சேமித்து பதிவு செய்')}</button></div>
+ <div class="card"><h3>${L2('Recent','சமீபத்தியவை')}</h3>${lsPosted().filter(e=>e.kind===kind).slice(0,8).map(e=>{const c=lsCalc(e);return `<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0"><span><b>${esc(e.no)}</b> ${esc(e.cust)}<br><small class="muted">${esc(fmtDate(e.date))} · ${esc(e.flock)} · ${esc(e.shed)} · ${lsKg(c.net)}${kind==='cull'?' · '+lpN(e.birds)+' '+L2('birds','கோழி'):''}</small></span><b>${lpR(c.val)}</b></div>`}).join('')||'<div class="muted">—</div>'}</div>`},
+calc(){const box=$('#lsCalc');if(!box)return;const k=LQ.tab,f=LQ.f[k];
+ if(k==='cull'){const c=lsCull(f);box.innerHTML=`<div><small>${L2('Gross kg','மொத்த கிலோ')}</small><b>${lsKg(c.gross)}</b><small>${c.wl?(c.wl>0?'+ ':'− ')+lsKg(Math.abs(c.wl))+' '+L2('water','நீர்'):''}</small></div><div><small>${L2('Net kg','நிகர கிலோ')}</small><b>${lsKg(c.net)}</b><small>${L2('Avg / bird','சராசரி / கோழி')} ${c.avg?c.avg.toFixed(3)+' kg':'—'}</small></div><div><small>${L2('Net value','நிகர மதிப்பு')}</small><b>${lpR(c.val)}</b><small>${c.avg&&lpN(f.rate)?L2('₹/bird ','₹/கோழி ')+(c.val/lpN(f.birds)).toFixed(2):''}</small></div>`}
+ else{const c=lsMan(f);box.innerHTML=`<div><small>${L2('Gross kg','மொத்த கிலோ')}</small><b>${lsKg(c.gross)}</b><small>${lpN(f.tare)?'− '+lsKg(f.tare)+' '+L2('tare','டேர்'):''}</small></div><div><small>${L2('Net kg','நிகர கிலோ')}</small><b>${lsKg(c.net)}</b><small>${L2('Value','மதிப்பு')} ${lpR(c.val)}</small></div><div><small>${L2('Net income','நிகர வருமானம்')}</small><b>${lpR(c.net2)}</b><small>${c.com?L2('after commission ','கமிஷன் பின் ')+lpR(c.com):''}</small></div>`}},
+async save(){const k=LQ.tab,f=LQ.f[k],man=k==='manure',c=lsCalc({...f,kind:k}),miss=[];
+ if(!f.flock)miss.push(L2('flock code','மந்தை'));if(!f.shed)miss.push(L2('shed','ஷெட்'));if(!f.cust)miss.push(man?L2('vendor','வாங்குபவர்'):L2('customer','வாடிக்கையாளர்'));
+ if(!man&&!(lpN(f.birds)>0))miss.push(L2('birds','கோழி'));if(!lpN(f.w1)||!lpN(f.w2))miss.push(L2('both weighments','இரு எடைகள்'));if(!(lpN(f.rate)>0))miss.push(L2('price','விலை'));
+ if(man&&f.broker&&!(lpN(f.com)>0))miss.push(L2('commission','கமிஷன்'));if(man&&f.broker&&f.broker===f.cust)miss.push(L2('broker is the same as vendor','தரகர் = வாங்குபவர்'));
+ if(!(c.net>0))miss.push(L2('net kg','நிகர கிலோ'));if(miss.length)return toast(L2('Missing: ','விடுபட்டது: ')+miss.join(', '));
+ const date=f.date||today();if(date>today())return toast(L2('Date is in the future','எதிர்கால தேதி'));
+ try{LQ.busy='1';const no=await lpSeq(man?'ms':'cs',man?'MS':'CS'),id=no.replace(/\//g,'-');
+  const o={id,no,kind:k,date,ts:Date.now(),by:S.user.name,flock:f.flock,shed:f.shed,cust:f.cust,veh:(f.veh||'').toUpperCase(),w1:lpN(f.w1),w2:lpN(f.w2),rate:lpN(f.rate),netKg:c.net,value:c.val,state:'Posted'};
+  if(man)Object.assign(o,{tare:lpN(f.tare),broker:f.broker||'',cm:f.broker?(f.cm||'kg'):'',com:f.broker?lpN(f.com):0,comAmt:c.com});else Object.assign(o,{birds:lpN(f.birds),wl:lpN(f.wl),wlm:f.wlm||'less',avg:lsR2(c.avg*1000)/1000});
+  await lpPut('lsale',id,o);LQ.f[k]={};LQ.busy='';toast(no+L2(' posted',' பதிவானது'))}catch(e){LQ.busy='';toast('Not saved: '+(e.message||e.code||e))}this.draw()},
+reg(){const P=lsPosted(),sum=k=>P.filter(e=>e.kind===k).reduce((a,e)=>a+lsCalc(e).val,0),com=P.reduce((a,e)=>a+(e.kind==='manure'?lsCalc(e).com:0),0);
+ return `<div class="card"><div class="lp-3"><div><small>${L2('Cull sales','கல் விற்பனை')}</small><b>${lpR(sum('cull'))}</b><small>${P.filter(e=>e.kind==='cull').reduce((a,e)=>a+lpN(e.birds),0).toLocaleString('en-IN')} ${L2('birds','கோழி')}</small></div><div><small>${L2('Manure sales','எரு விற்பனை')}</small><b>${lpR(sum('manure'))}</b><small>${L2('commission','கமிஷன்')} ${lpR(com)}</small></div><div><small>${L2('Net income','நிகர வருமானம்')}</small><b>${lpR(sum('cull')+sum('manure')-com)}</b></div></div></div>
+ <div class="card" style="overflow:auto"><table class="lp-t"><tr><th>${L2('No.','எண்')}</th><th>${L2('Date','தேதி')}</th><th>${L2('Flock · shed','மந்தை · ஷெட்')}</th><th>${L2('Customer / broker','வாடிக்கையாளர் / தரகர்')}</th><th>${L2('Net kg','நிகர கிலோ')}</th><th>${L2('Birds · avg','கோழி · சராசரி')}</th><th>₹/kg</th><th>${L2('Value','மதிப்பு')}</th><th>${L2('Commission','கமிஷன்')}</th></tr>
+ ${P.map(e=>{const c=lsCalc(e);return `<tr><td><b>${esc(e.no)}</b><br><small class="muted">${e.kind==='cull'?L2('Culls','கல்ஸ்'):L2('Manure','எரு')}</small></td><td>${esc(fmtDate(e.date))}</td><td>${esc(e.flock)} · ${esc(e.shed)}</td><td>${esc(e.cust)}${e.broker?'<br><small class="muted">'+esc(e.broker)+'</small>':''}</td><td>${lsKg(c.net)}</td><td>${e.kind==='cull'?lpN(e.birds).toLocaleString('en-IN')+' · '+(c.avg?c.avg.toFixed(3):'—'):'—'}</td><td>${lpN(e.rate)}</td><td><b>${lpR(c.val)}</b></td><td>${c.com?lpR(c.com):'—'}</td></tr>`}).join('')||'<tr><td colspan="9" class="muted">—</td></tr>'}</table></div>`}};
+
+/* party ledger across egg direct sales, culls and manure (customer Dr; broker Cr) */
+function partyLedger(){const L={};const add=(p,r)=>{(L[p]=L[p]||[]).push(r)};
+ dsList('Posted').forEach(e=>add(e.cust,{date:e.date,no:e.sv.no,what:L2('Egg sale','முட்டை விற்பனை'),dr:dsVal(e).net,cr:0}));
+ lsPosted().forEach(e=>{const c=lsCalc(e);add(e.cust,{date:e.date,no:e.no,what:e.kind==='cull'?L2('Cull birds','கல் கோழி'):L2('Manure','எரு'),dr:c.val,cr:0});if(c.com)add(e.broker,{date:e.date,no:e.no,what:L2('Manure commission','எரு கமிஷன்'),dr:0,cr:c.com})});
+ Object.values(L).forEach(a=>a.sort((x,y)=>(x.date||'').localeCompare(y.date||'')));return L}
+
 /* ================= ENTRY: supervisor ================= */
 V.entry={sh:'B-1',mode:null,photos:{},
 mount(el){if(role()!=='admin'||!this.mode)this.mode=role()==='sup'?'sup':'chk';
@@ -2869,9 +3011,10 @@ function pnlCalc(d,inp){const rows=[],grow=[];const necc=num(inp.necc);const C=c
   const sum=(a,k)=>a.reduce((x,r)=>x+(num(r[k])||0),0);
   const op=opTotal(opAt(d,inp.op));
   const layers=sum(rows,'birds'),eggs=sum(rows,'eggs'),rev=sum(rows,'eggVal'),feedL=sum(rows,'feedCost'),feedG=sum(grow,'feedCost'),feed=feedL+feedG;
-  const netCost=feed+op,profit=rev-netCost;
+  const oth=typeof lsIncomeOn==='function'?lsIncomeOn(d):{net:0},other=oth.net;
+  const netCost=feed+op,profit=rev+other-netCost;
   const grp=pre=>{const g=grow.filter(r=>r.s.startsWith(pre));return{birds:sum(g,'birds'),fi:sum(g,'totFI'),cost:sum(g,'feedCost')}};
-  return{rows,grow,layers,growers:grp('G').birds,brooders:grp('C').birds,G:grp('G'),Cg:grp('C'),eggs,trays:eggs/TRAY,rev,feedL,feedG,feed,op,netCost,profit,
+  return{other,oth,rows,grow,layers,growers:grp('G').birds,brooders:grp('C').birds,G:grp('G'),Cg:grp('C'),eggs,trays:eggs/TRAY,rev,feedL,feedG,feed,op,netCost,profit,
     totFI:sum(rows,'totFI')+sum(grow,'totFI'),fiL:sum(rows,'totFI'),hdep:layers?eggs/layers:null,perEgg:eggs?profit/eggs:null,costEgg:eggs?netCost/eggs:null,
     costLayer:layers?netCost/layers:null,gross:sum(rows,'gross'),value:sum([...rows,...grow],'value'),missing:rows.filter(r=>r.eggs==null).map(r=>r.s),
     noRate:!necc,noCpk:[...rows,...grow].filter(r=>!r.cpk).map(r=>r.s)}}
@@ -2985,6 +3128,7 @@ function bplCalc(code,to){const B=btGet(code),doc=bplDoc(code),C=bplCfg(),meta=d
     (r.lines||[]).forEach(l=>{let eggs=0,amt=0,est=false;SK.forEach(k=>{const tr=num(l[k]);if(!tr)return;eggs+=tr*TRAY;let rt=num(l[RATE_OF[k]]);
         if(!rt&&RATE_OF[k]!=='rw'){rt=num(inp.necc)?eggRate(inp,p):0;est=true;if(!rt)warn.necc++}amt+=tr*TRAY*rt});
       if(est)warn.unpriced++;A(d,sh,'egg',amt,{qty:eggs,unit:'eggs',rate:eggs?amt/eggs:0,item:(l.p||t('party'))+(est?' *':'')})})}});
+  if(typeof lsBatchEntries==='function')E.push(...lsBatchEntries(code,'',to));
   E.forEach(e=>{e.ph=bplPh(e,trDate);e.inc=BPL_INCSET.has(e.cat)});E.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
   const sum=f=>E.filter(f).reduce((a,e)=>a+num(e.amt),0);
   const exp=sum(e=>!e.inc),inc=sum(e=>e.inc),net=inc-exp;
@@ -3204,7 +3348,7 @@ results(){const box=$('#pnlRes');if(!box)return;const R=pnlCalc(this.date,this.i
   ${R.grow.length?`<div class="card"><h3>🐣 ${t('pnlGrowers')}</h3><div class="scroll"><table class="tbl sc"><tr><th>${t('shed')}</th><th class="n">${t('week')}</th><th class="n">${t('birds')}</th><th class="n">FI/${t('pnlBird')}</th><th class="n">${t('pnlTotFI')}</th><th class="n">₹/kg</th><th class="n">${t('pnlFeedCost')}</th><th class="n">₹/${t('pnlBird')}</th><th class="n">${t('pnlValue')}</th></tr>
     ${R.grow.map(r=>`<tr><td><b>${r.s}</b></td><td class="n">${r.age||'–'}</td><td class="n">${fmtN(r.birds)}</td><td class="n">${r.fiBird.toFixed(3)}</td><td class="n">${fmtN(Math.round(r.totFI))}${r.est?'*':''}</td><td class="n">${r.cpk?r.cpk.toFixed(2):'–'}${r.cpkFM?'<div class="tiny muted">FM</div>':''}</td><td class="n">${rs0(r.feedCost)}</td><td class="n">${r.bv!=null?rs0(r.bv):'–'}</td><td class="n">${rs0(r.value)}</td></tr>`).join('')}</table></div></div>`:''}
   <div class="card"><h3>⚖️ ${t('pnlStatement')}</h3><div class="scroll"><table class="tbl sc"><tr><th></th><th class="n">${t('pnlDay')}</th><th class="n">${t('pnlMonthH')}</th></tr>
-    ${[['pnlFeedLayers',R.feedL],['pnlFeedGrowers',R.feedG],['pnlOpCost',R.op],['pnlNetCost',R.netCost],['pnlRevenue',R.rev]].map(([k,v])=>`<tr><td>${t(k)}</td><td class="n">${rs(v)}</td><td class="n">${rs0(v*30)}</td></tr>`).join('')}
+    ${[['pnlFeedLayers',R.feedL],['pnlFeedGrowers',R.feedG],['pnlOpCost',R.op],['pnlNetCost',R.netCost],['pnlRevenue',R.rev],...(R.other?[['pnlOther',R.other]]:[])].map(([k,v])=>`<tr><td>${t(k)}</td><td class="n">${rs(v)}</td><td class="n">${rs0(v*30)}</td></tr>`).join('')}
     <tr><td><b>${t('pnlProfitDay')}</b></td><td class="n ${neg(R.profit)}"><b>${rs(R.profit)}</b></td><td class="n ${neg(R.profit)}"><b>${rs0(R.profit*30)}</b></td></tr>
     <tr><td>${t('pnlProfitEggL')}</td><td class="n ${neg(R.perEgg)}">${rs(R.perEgg)}</td><td></td></tr><tr><td>${t('pnlCostEgg')}</td><td class="n">${rs(R.costEgg)}</td><td></td></tr>
     <tr><td>${t('pnlCostLayer')}</td><td class="n">${rs(R.costLayer)}</td><td></td></tr></table></div>
@@ -4319,6 +4463,7 @@ async function boot(){
   db.collection('duty').where('date','>=',addDays(today(),-31)).onSnapshot(s=>{S.duty=map(s);later()},err);
   db.doc('settings/farm').onSnapshot(s=>{S.farm=s.exists?s.data():{};later()},err);
   db.doc('settings/flock').onSnapshot({includeMetadataChanges:true},s=>{if(s.metadata&&!s.metadata.fromCache)window.__srvAt=Date.now();S.flock=s.exists?s.data():{};later()},err);
+  try{lsWatch()}catch(e){}
   db.doc('settings/batches').onSnapshot(s=>{S.bt=s.exists?s.data():{list:[],mv:[]};later()},err);
   db.doc('settings/cost').onSnapshot(s=>{S.cost=s.exists?s.data():{};later()},err);
   db.doc('settings/std').onSnapshot(s=>{S.std=s.exists?(s.data().text||''):'';later()},err);
