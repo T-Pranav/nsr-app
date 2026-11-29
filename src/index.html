@@ -730,6 +730,43 @@ body.light nav a.on .ic,body.dark nav a.on .ic{background:var(--pri-soft)!import
 .hkbb{display:flex;justify-content:flex-end;gap:2px;background:#262171;padding:5px 8px;margin-top:12px}.hkbb button{background:#e8603a;color:#fff;border:1px solid #ffb79a;border-radius:0;min-height:28px;padding:3px 16px;font:13px Verdana,sans-serif}.hkbb button:hover{background:#f05a28}
 .hkhome{display:grid;grid-template-columns:1fr 260px;gap:14px}.hkhome .hkcols2{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.hkmc{background:#fff;border:1px solid #ddd}.hkside{background:#fff;border:1px solid #ddd;align-self:start}
 @media(max-width:900px){.hkhome{grid-template-columns:1fr}}
+/* HenKart start screen: main heads only; sub-heads open to the side when pointed at (tap on phones) */
+.hkmc{overflow:visible!important;position:relative}.hkgrp{position:relative}
+.hkgh{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-bottom:1px solid #e3e3ee;cursor:pointer;font:13.5px Verdana,sans-serif;color:#1d1d3a;background:#fff}
+.hkgh b{font-size:9px;color:#262171}.hkgrp:hover>.hkgh,.hkgrp.open>.hkgh{background:#f05a28;color:#fff;outline:0}.hkgrp:hover>.hkgh b,.hkgrp.open>.hkgh b{color:#fff}
+.hkkids{display:none;position:absolute;left:100%;top:0;min-width:270px;z-index:30;background:#262171;box-shadow:4px 4px 12px rgba(0,0,0,.3)}
+.hkgrp:hover>.hkkids,.hkgrp.open>.hkkids{display:block}
+.hkkids .hkgh{background:#262171;color:#fff;border-bottom:1px solid rgba(255,255,255,.18)}.hkkids .hkgh b{color:#fff}
+.hkkids .hkm{color:#fff!important;border-bottom:1px solid rgba(255,255,255,.18);padding:7px 10px!important}.hkkids .hkm small{color:#b8bde8}.hkkids .hkm:hover{background:#f05a28!important}.hkkids .hkm:hover small{color:#fff}
+.hkmc>.hkm{border-bottom:1px solid #e3e3ee}
+.hkcols2>.hkmc:nth-child(3) .hkkids{left:auto;right:100%}
+@media(max-width:900px){.hkkids{position:static;box-shadow:none;padding-left:10px}}
+/* modern, smooth – same HenKart layout */
+body.hkmode .hkw,body.hkmode .hkform,body.hkmode .hkmc,body.hkmode .hkside,body.hkmode .card{font-family:Manrope,"Noto Sans Tamil",sans-serif}
+body.hkmode .hkmc,body.hkmode .hkside,body.hkmode .card,body.hkmode .hkp{border:0!important;border-radius:14px!important;box-shadow:0 6px 22px rgba(38,33,113,.09)!important;background:#fff!important}
+body.hkmode .hkmc,body.hkmode .hkside{overflow:visible!important}
+body.hkmode .hksec{background:linear-gradient(90deg,#2e2888,#3a33a3);border-radius:10px;margin:8px 8px 6px;padding:8px 12px;font:800 13.5px Manrope,sans-serif;letter-spacing:.2px}
+body.hkmode .hkmc>.hksec,body.hkmode .hkside>.hksec{margin:0 0 6px;border-radius:14px 14px 0 0}
+body.hkmode .hkgh{border-bottom:0;border-radius:8px;margin:2px 8px;font:600 14px Manrope,sans-serif;transition:background .16s,color .16s,padding .16s}
+body.hkmode .hkgrp:hover>.hkgh{padding-left:14px;box-shadow:0 4px 12px rgba(240,90,40,.3)}
+body.hkmode .hkkids{display:block;visibility:hidden;opacity:0;transform:translateX(-8px);transition:opacity .18s ease,transform .18s ease,visibility .18s;border-radius:12px;padding:6px;box-shadow:0 16px 36px rgba(15,12,60,.32)}
+body.hkmode .hkgrp:hover>.hkkids,body.hkmode .hkgrp.open>.hkkids{visibility:visible;opacity:1;transform:none}
+body.hkmode .hkcols2>.hkmc:nth-child(3) .hkkids{transform:translateX(8px)}body.hkmode .hkcols2>.hkmc:nth-child(3) .hkgrp:hover>.hkkids{transform:none}
+body.hkmode .hkkids .hkm,body.hkmode .hkkids .hkgh{border-bottom:0!important;border-radius:7px;margin:1px 0;font:600 13.5px Manrope,sans-serif}
+body.hkmode .hkm{border-radius:8px;margin:2px 8px;transition:background .15s,padding .15s}body.hkmode .hkmc>.hkm{border-bottom:0}body.hkmode .hkm:hover{padding-left:14px}
+body.hkmode .hkt2{background:linear-gradient(90deg,#2e2888,#3a33a3)!important;border-radius:14px 14px 0 0!important;padding:10px 16px!important}body.hkmode .hkt2 b{font:800 16px Manrope,sans-serif!important}
+body.hkmode .hkt2:only-child{border-radius:14px!important}body.hkmode .hktb{background:#fff!important;border-radius:0 0 14px 14px!important;box-shadow:0 6px 22px rgba(38,33,113,.09)}
+body.hkmode .hkp{padding:16px!important;margin-top:-1px;border-radius:0 0 14px 14px!important}
+body.hkmode .hkp .hkf label span{font:600 12.5px Manrope,sans-serif;color:#4a4a6a}
+body.hkmode .hkp input,body.hkmode .hkp select{border:1px solid #d6d6e6!important;border-radius:8px!important;transition:border-color .15s,box-shadow .15s}
+body.hkmode .hkp input:focus,body.hkmode .hkp select:focus{border-color:#f05a28!important;box-shadow:0 0 0 3px rgba(240,90,40,.15)!important;outline:0}
+body.hkmode .hkgw{border:0;border-radius:10px;background:#fbfaf3;box-shadow:inset 0 0 0 1px #ececf4}
+body.hkmode .hkbb{border-radius:12px;padding:8px;gap:6px;background:linear-gradient(90deg,#2e2888,#3a33a3)}
+body.hkmode .hkbb button,body.hkmode .hktb button{border-radius:8px!important;border:0!important;background:linear-gradient(180deg,#f46a3c,#e2552a)!important;font:700 13px Manrope,sans-serif!important;padding:6px 18px!important;transition:transform .12s,box-shadow .12s!important}
+body.hkmode .hkbb button:hover,body.hkmode .hktb button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(240,90,40,.35)!important}
+body.hkmode .lp-t th{font:700 12px Manrope,sans-serif!important;letter-spacing:.3px}body.hkmode .lp-t tr{transition:background .12s}body.hkmode .lp-t tr:hover td{background:#fff6f1}
+body.hkmode #view>*{animation:hkin .22s ease}@keyframes hkin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:900px){body.hkmode .hkkids{visibility:visible;opacity:1;transform:none;display:none}body.hkmode .hkgrp.open>.hkkids{display:block}}
 html.embed body.hkmode{background:#fcfaed!important}html.embed body.hkmode #pgHead{display:none!important}body.hkmode .hksec button{background:#fff!important;color:#262171!important;border:0!important;min-height:22px!important;padding:2px 14px!important;font:12px Verdana,sans-serif!important;box-shadow:none!important}
 body.hkmode .hkbb button{background:#e8603a!important;color:#fff!important;border:1px solid #ffb79a!important;border-radius:0!important;min-height:28px!important;padding:3px 18px!important;font:13px Verdana,sans-serif!important;box-shadow:none!important}body.hkmode .hkbb button:hover{background:#f05a28!important}
 body.hkmode .hktb button{background:#e8603a!important;color:#fff!important;border-radius:0!important;border:1px solid #ffb79a!important;box-shadow:none!important;font:13px Verdana,sans-serif!important}body.hkmode .hkt2{border-radius:0!important;padding:6px 12px!important}body.hkmode .hkt2 b{font:700 15px Verdana,sans-serif!important}
@@ -3027,6 +3064,7 @@ const HKLIVE={RT010:'trade:conf',RT011:'trade:conf',RT008:'trade:sales',RT009:'t
  FT010:'../feedmill/',FT011:'../feedmill/',FT012:'../feedmill/',FR022:'../feedmill/',FR023:'../feedmill/',FR024:'../feedmill/',FR025:'../feedmill/',
  FT028:'../feedmill/',GT004:'../feedmill/',FT006:'../feedmill/',FT020:'../feedmill/',FT030:'../feedmill/',FT001:'../feedmill/',FT002:'../feedmill/',FT003:'../feedmill/',FT019:'../feedmill/'};
 
+
 /* ================= HENKART SCREENS: same menus, codes and fields as HenKart, running live on NSR data =================
    #hk:DIV            → that division's HenKart menu (Masters / Transactions / Custom Reports)
    #hk:DIV:CODE       → the screen (list ⇄ form for transactions and masters, filters → report for Custom Reports)
@@ -3153,11 +3191,12 @@ menu(dk){const D=HKD.div.find(x=>x[0]===dk)||HKD.div[0];const wf=[];
  if(typeof dsList==='function'&&(dk==='LYR'||dk==='INT')){const n=dsList('Waiting management').length;if(n)wf.push(['#sales:sv',L2('Egg Sales Voucher – approval','விற்பனை ஒப்புதல்'),n])}
  if(typeof tdList==='function'&&(dk==='TRD'||dk==='INT')){const n=tdList(['tin','pur'],'To confirm').length,r=tdList('load','Returned').length;if(n)wf.push(['#trade:conf',L2('PO / TIE Rate Confirmation','விலை உறுதி'),n]);if(r)wf.push(['#trade:trip',L2('Load Return – settle','லோடு முடிவு'),r])}
  if(typeof V!=='undefined'&&V.pay&&dk==='INT'){const n=V.pay.rows().filter(r=>!r.pay).length;if(n)wf.push(['#pay',L2('Payments due','செலுத்த வேண்டியவை'),n])}
- const info=[[L2('Accounts','கணக்குகள்'),msRows('accounts').length],[L2('Items','பொருட்கள்'),msRows('items').length],[L2('Vendors','விற்பனையாளர்'),msRows('vendors').length]];const tree=(n,depth)=>Array.isArray(n)?n.map(s=>{const i=s.indexOf(' '),c=s.slice(0,i),nm=s.slice(i+1);return `<a class="hkm" href="#hk:${D[0]}:${c}" style="padding-left:${10+depth*14}px"><span>${esc(nm)}</span><small>${c}</small></a>`}).join(''):Object.entries(n).map(([k,v])=>/^_+$/.test(k)?tree(v,depth):`<div class="hkmg" style="padding-left:${10+depth*14}px">${esc(k)}</div>${tree(v,depth+1)}`).join('');
+ const info=[[L2('Accounts','கணக்குகள்'),msRows('accounts').length],[L2('Items','பொருட்கள்'),msRows('items').length],[L2('Vendors','விற்பனையாளர்'),msRows('vendors').length]];const lv=t=>(typeof HKLIVE!=='undefined'&&HKLIVE[t]&&!HKLIVE[t].startsWith('../'))?'#'+HKLIVE[t]:null;
+ const tree=(n,depth)=>Array.isArray(n)?n.map(s=>{const i=s.indexOf(' '),c=s.slice(0,i),nm=s.slice(i+1);return `<a class="hkm" href="${lv(c)||'#hk:'+D[0]+':'+c}"><span>${esc(nm)}</span><small>${c}</small></a>`}).join(''):Object.entries(n).map(([k,v])=>/^_+$/.test(k)?tree(v,depth):`<div class="hkgrp"><div class="hkgh" tabindex="0"><span>${esc(k)}</span><b>▶</b></div><div class="hkkids">${tree(v,depth+1)}</div></div>`).join('');
  return `<div class="hkhome"><div class="hkcols2">${Object.entries(D[3]).map(([k,v])=>`<div class="hkmc"><div class="hksec"><span>${esc(k)}</span></div>${tree(v,0)}</div>`).join('')}</div>
  <div class="hkside"><div class="hksec"><span>Info</span></div>${info.map(([a,b])=>`<div class="hkm"><span>${a}</span><small>${b.toLocaleString('en-IN')}</small></div>`).join('')}
  <div class="hksec" style="margin-top:14px"><span>Work Flow</span></div>${wf.map(([h,n,c])=>`<a class="hkm" href="${h}"><span style="text-decoration:underline">${esc(n)}</span><small>${c}</small></a>`).join('')||`<div class="muted" style="padding:6px 10px">${L2('Nothing pending','நிலுவை இல்லை')}</div>`}</div></div>`},
-bindMenu(el){},
+bindMenu(el){el.querySelectorAll('.hkgh').forEach(g=>g.onclick=e=>{const p=g.parentElement,o=p.classList.contains('open');p.parentElement.querySelectorAll(':scope>.hkgrp.open').forEach(x=>x.classList.remove('open'));if(!o)p.classList.add('open');e.stopPropagation()})},
 list(dk,code,info){const sp=hkSpec(code),D=Object.values(HK.docs).filter(d=>d.code===code&&d.div===dk).sort((a,b)=>(b.ts||0)-(a.ts||0)),q=HK.q.toUpperCase(),L=q?D.filter(d=>JSON.stringify(d.h).toUpperCase().includes(q)||String(d.no).includes(q)):D,show=(sp.f||[]).filter(f=>hkType(f)!=='auto').slice(0,4);
  return this.head(dk,code,`${hkCan()?`<button id="hkNew">${L2('New','புதியது')}</button>`:''}<input id="hkQ" placeholder="${L2('Find…','தேடு…')}" value="${esc(HK.q)}" style="max-width:220px"><button class="ghost" id="hkCsv">⬇ Excel</button>`)+
  `<div class="card" style="overflow:auto"><table class="lp-t"><tr><th>${L2('Doc. No.','எண்')}</th><th>${L2('Date','தேதி')}</th>${show.map(f=>`<th>${esc(f)}</th>`).join('')}${sp.g&&!sp.vch?`<th>${L2('Lines','வரிகள்')}</th><th>${L2('Value','மதிப்பு')}</th>`:sp.vch&&sp.f.includes('Amount')?`<th>${L2('Amount','தொகை')}</th>`:''}<th>${L2('Status','நிலை')}</th></tr>
