@@ -3027,8 +3027,6 @@ const HKLIVE={RT010:'trade:conf',RT011:'trade:conf',RT008:'trade:sales',RT009:'t
  FT010:'../feedmill/',FT011:'../feedmill/',FT012:'../feedmill/',FR022:'../feedmill/',FR023:'../feedmill/',FR024:'../feedmill/',FR025:'../feedmill/',
  FT028:'../feedmill/',GT004:'../feedmill/',FT006:'../feedmill/',FT020:'../feedmill/',FT030:'../feedmill/',FT001:'../feedmill/',FT002:'../feedmill/',FT003:'../feedmill/',FT019:'../feedmill/',FT005:'../feedmill/'};
 
-
-
 /* ================= HENKART SCREENS: same menus, codes and fields as HenKart, running live on NSR data =================
    #hk:DIV            → that division's HenKart menu (Masters / Transactions / Custom Reports)
    #hk:DIV:CODE       → the screen (list ⇄ form for transactions and masters, filters → report for Custom Reports)
@@ -3051,8 +3049,19 @@ const HKT={
  wmt:{f:['Doc. No.','Doc. Date','Gate Entry No.','Vehicle No.','Supplier','Item','W.bridge','Wmt. Bill No.','Gross Wt (kgs)','Tare Wt (kgs)','Net Wt (kgs)','Time']},
  si:HKSI,sret:HKSI,
  rv:{...HKVCH,vch:1},pyv:{...HKVCH,vch:1},jv:{...HKVCH,vch:1},cv:{...HKVCH,vch:1},note:{...HKVCH,vch:1}};
-/* HenKart screens read live on 29 Nov 2026 replace the older readings */
-const HKFIX={BT062:'grn',BT067:'pv',BT006:'po',GT031:'po',BT042:'trout',BT069:'igt',FT015:'si',GT042:'sret'};
+Object.assign(HKT,{
+ house:{f:['Doc. No.','Doc. Date','Flock No.','Shed No','Birds','Birds Stk','Remarks'],g:['Flock Code','Flock Name','Hen House Date','Male Birds','Birds','Total Birds','Amount']},
+ vinsp:{f:['Doc. No.','Doc. Date','Vehicle No.','In Time','Insp. Time','Party','Party Ref. No.','Ref. Date','Insp. By','Result','Inpass No.','Godown','Remarks'],g:['Inward Doc. No.','Doc. Date','Item Code','Item Name','Purchase UOM','Inward Doc. Qty','Pend. Qty','Supp. Qty','Trans. Rej. Qty','Received Qty','Accept Qty','Reject Qty']},
+ wmt:{f:['Doc. No.','Doc. Date','Ref. No.','Ref. Date','Vehicle No.','Party','Godown','Shift','Gate Pass No.','Time','Gross Weight','Weight','Charges','Weighment Bill No.','Remarks'],g:['Item Code','Item Name','Purchase UOM','Quantity','Godown']},
+ unload:{f:['Doc. No.','Doc. Date','Token No.','Vehicle No.','1st Weighment','Godown','Supervisor','Cont. Labour','Shift','Remarks'],g:['Item Code','Item Name','DC Qty','DC Qty(Nos)','Recd. Qty(Nos)','Accpt. Qty(Nos)','Rej. Qty(Nos)','Container Name','Cont. Wt/Unit','Container(Nos)','Damage(Nos)','Excess(Nos)']},
+ lab:{f:['Doc. No.','Doc. Date','Trans. Type','Lab Name','Lab Type','Ref. Doc. No.','Ref. Doc. Date','Lab Ref. No.','Lab Ref. Date','Test Fees','Inspected By','Approved By','Reason'],g:['Item Code','Item Name','Doc. Qty','Sample Ref. No.','Sample Qty','Quality','Value','Guaranty','Result']},
+ rejlot:{f:['Doc. No.','Doc. Date','Inspection No.','Inspection Date','Approved By','Reason'],g:['Item Code','Item Name','Batch No.','Rate','Reject Qty','Accept Qty','Rework Qty']},
+ flock:{...HKTR,f:['Doc. No.','DC Date','Item Type','Flock','To Flock','From Godown','To Godown','From Branch','To Branch','Requested By','Approved By','Vehicle No.','Reason']}});
+/* HenKart screens read live on 29 Nov 2026 (all four divisions) replace the older readings */
+const HKFIX={BT062:'grn',HT005:'grn',GT034:'grn',BT061:'grn',BT067:'pv',HT006:'pv',GT035:'pv',BT066:'pv',BT006:'po',GT031:'po',HT002:'po',BT005:'po',
+ BT042:'trout',BT043:'trin',BT069:'igt',PT006:'eggout',PT007:'flock',PT008:'flock',PT015:'flock',FT008:'trout',FT015:'si',GT042:'sret',HT015:'si',
+ PT009:'house',PT012:'house',FT004:'lab',FT039:'lab',FT005:'rejlot'};
+const HKFIXK={FT008:'issue',PT007:'flockout',PT008:'flockin',FT004:'rec',FT039:'rec',FT005:'rec'};
 /* what each HenKart code does: template, posting kind, purchase/sales head */
 const HKK={HT002:['po'],PT001:['po'],BT006:['po'],GT031:['po'],BT005:['po'],GT004:['po'],FT028:['po'],
  HT005:['grn'],PT004:['grn'],BT062:['grn'],GT034:['grn'],BT061:['grn'],FT006:['grn'],
@@ -3069,7 +3078,7 @@ const HKK={HT002:['po'],PT001:['po'],BT006:['po'],GT031:['po'],BT005:['po'],GT00
 const HKMST={BM018:'items',BM024:'accounts',BM023:'groups',BM014:'godowns',BM047:'vendors',BM011:'flocks',BM025:'costCentres',BM040:'departments',BM044:'places',BM045:'vehicles',BM046:'reasonsDocs'};
 function hkWatch(){if(typeof acWatch==='function')acWatch();if(!db||!db.collection)return;if(!HK.sub)HK.sub=db.collection('hk').onSnapshot(q=>{const o={};q.docs.forEach(d=>{if(d.id==='_brs'){HK.brs=(d.data()||{}).map||{};return}o[d.id]=d.data()});HK.docs=o;if(cur==='hk'&&HK.view!=='form'){const a=document.activeElement;if(!(a&&$('#view').contains(a)&&['INPUT','SELECT','TEXTAREA'].includes(a.tagName)))V.hk.draw()}},e=>{HK.sub=null;console.warn('hk',e)})}
 function hkFind(code){for(const [dk,dn,br,menu] of HKD.div){let hit=null;const walk=(n,p)=>{if(hit)return;if(Array.isArray(n))n.forEach(s=>{const i=s.indexOf(' ');if(s.slice(0,i)===code)hit={dk,dn,br,name:s.slice(i+1),path:p}});else Object.entries(n).forEach(([k,v])=>walk(v,/^_+$/.test(k)?p:p.concat(k)))};walk(menu,[]);if(hit)return hit}return null}
-function hkSpec(code){const k=HKK[code],s=HKFIX[code]||(k&&HKT[k[0]]&&HKT[k[0]].vch)?null:HKD.scr[code];const base=s&&s.f&&s.f.length?s:(k&&HKT[k[0]])||(k&&HKT[{issue:'trout',ret:'trin',flockout:'flock',flockin:'flock',prod:'igt',phys:'igt',rec:'insp'}[k[0]]])||null;
+function hkSpec(code){const k=HKFIXK[code]?[HKFIXK[code]]:HKK[code],s=HKFIX[code]||(k&&HKT[k[0]]&&HKT[k[0]].vch)?null:HKD.scr[code];const base=s&&s.f&&s.f.length?s:(HKFIX[code]&&HKT[HKFIX[code]])||(k&&HKT[k[0]])||(k&&HKT[{issue:'trout',ret:'trin',flockout:'flock',flockin:'flock',prod:'igt',phys:'igt',rec:'insp'}[k[0]]])||null;
  if(!base&&HKMST[code])return {f:['Code','Name']};return base?{...base,kind:k?k[0]:HKMST[code]||(/^(BM|GM|FM|RM)/.test(code)?'master':'rec'),head:k&&k[1]}:{f:['Doc. No.','Doc. Date','Remarks'],kind:'rec'}}
 /* field types from the HenKart field name */
 function hkType(n){const s=String(n);if(/^(doc\.? ?no|voucher no|bill pass doc\. no|issue no|code$)/i.test(s))return 'auto';if(/^type$/i.test(s))return 'drcr';if(/^account code$/i.test(s))return 'acode';if(/^account head$/i.test(s))return 'ahead';if(/^pay mode$|^trans mode$/i.test(s))return 'paymode';
@@ -3078,7 +3087,7 @@ function hkType(n){const s=String(n);if(/^(doc\.? ?no|voucher no|bill pass doc\.
  if(/cash \/ bank|from \(cash|to \(cash/i.test(s))return 'cb';if(/^account$|purchase account|sales a\/c|a\/c$/i.test(s))return 'account';if(/department/i.test(s))return 'dept';if(/^flock/i.test(s))return 'flock';
  if(/vehicle|veh\. no/i.test(s))return 'veh';if(/shed/i.test(s)&&!/stk/i.test(s))return 'shed';if(/item type/i.test(s))return 'itype';if(/status/i.test(s))return 'status';
  if(/qty|quantity|weight|wt|amt|amount|rate|value|stock|birds|kgs|km|cost|price|%|discount|days|age|count|no\. of|variance|loss|cess|advance|debit|credit|limit|trays|eggs|total|round off|freight$/i.test(s)&&!/type|code|based|ref|form|no\.?$/i.test(s))return 'num';return 'text'}
-const hkQtyCol=g=>['Bill Qty','Acc Qty','Po Qty','DC Qty','Sales Qty','Received Qty','Issue Qty','Return Qty','Quantity','Total Qty','Qty','Culling Birds Qty','Birds Housed','Birds','Physical Stock','Net Weight','Net Wt(kgs)'].find(c=>g.includes(c));
+const hkQtyCol=g=>['Cons Qty(I) - Kgs','Birds','Bill Qty','Acc Qty','Po Qty','DC Qty','Sales Qty','Received Qty','Issue Qty','Return Qty','Quantity','Total Qty','Qty','Culling Birds Qty','Birds Housed','Birds','Physical Stock','Net Weight','Net Wt(kgs)'].find(c=>g.includes(c));
 /* stock ledger from HenKart documents: {d,no,code,item,name,godown,qty(+in −out),rate} */
 function hkStock(){const E=[];Object.values(HK.docs).filter(d=>d.state!=='Cancelled').forEach(d=>{const sp=hkSpec(d.code),k=sp.kind,h=d.h||{},g=sp.g||[];
  const qc=hkQtyCol(g),gd=h['Godown']||h['To Godown']||h['From Godown']||'—';
