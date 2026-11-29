@@ -106,3 +106,8 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - Postings: stock ledger from GRN, issues, returns, transfers, physical stock, production, sales (hkStock); accounts from authorised PV, sales, returns and A/c vouchers (Dr/Cr grid, HenKart CA/BA accounts = cash/bank) (hkGL → acEntries).
 - HKLIVE maps HenKart codes that already have a fuller NSR screen (rate confirmation, daily report, direct sales, culls, manure, chicks PO/GRN/PV, feed mill gate/production).
 - Test: /tmp/tall.py opens all 416 menu entries.
+
+## HenKart data import (v116)
+- HenKart reports run in the HenKart tab from frmtrialbal1.aspx / frmstockstmt1.aspx in a hidden frame; Excel export (Format=EXCELOPENXML) read in the browser. Saved as henkart_data_<date>.json (hkExport:1): sub-ledger trial balance per branch (9008, 4101, 4102, 2002, 7101) and stock statement per branch, as on 29 Nov 2026.
+- NSR → Masters → Import HenKart file: writes mst/hkbal_<branch>, mst/hkstk_<branch>, mst/hkinfo. acEntries posts "HenKart balance b/f" per branch (division by branch: 9008 Office, 4101/4102 Layer, 2001/2002 Feed mill, 7101 Trading); HenKart's own TB difference (₹24,80,82,195.80 Dr short, as in HenKart's company TB) goes to head hkdiff "HenKart TB difference (suspense)". hkStock adds HenKart closing stock (qty, rate) per branch as opening.
+- HenKart CA/BA accounts map to the cash/bank books; do not also enter opening cash/bank in Accounts → Opening when the HenKart file is loaded.

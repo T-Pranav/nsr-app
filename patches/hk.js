@@ -61,7 +61,7 @@ function hkType(n){const s=String(n);if(/^(doc\.? ?no|voucher no|bill pass doc\.
  if(/qty|quantity|weight|wt|amt|amount|rate|value|stock|birds|kgs|km|cost|price|%|discount|days|age|count|no\. of|variance|loss|cess|advance|debit|credit|limit|trays|eggs|total|round off|freight$/i.test(s)&&!/type|code|based|ref|form|no\.?$/i.test(s))return 'num';return 'text'}
 const hkQtyCol=g=>['Cons Qty(I) - Kgs','Birds','Bill Qty','Acc Qty','Po Qty','DC Qty','Sales Qty','Received Qty','Issue Qty','Return Qty','Quantity','Total Qty','Qty','Culling Birds Qty','Birds Housed','Birds','Physical Stock','Net Weight','Net Wt(kgs)'].find(c=>g.includes(c));
 /* stock ledger from HenKart documents: {d,no,code,item,name,godown,qty(+in −out),rate} */
-function hkStock(){const E=[];Object.values(HK.docs).filter(d=>d.state!=='Cancelled').forEach(d=>{const sp=hkSpec(d.code),k=sp.kind,h=d.h||{},g=sp.g||[];
+function hkStock(){const E=[];Object.keys(MS.docs||{}).filter(k=>/^hkstk_/.test(k)).forEach(k=>{const B=MS.docs[k];(B.rows||[]).forEach(r=>{if(+r.qty)E.push({d:B.asOf||'2026-11-29',no:'HK-STK-'+B.br,code:'HK',item:r.c,name:r.n,godown:r.godown||B.br,qty:+r.qty,rate:+r.rate||((+r.value&&+r.qty)?(+r.value)/(+r.qty):0)})})});Object.values(HK.docs).filter(d=>d.state!=='Cancelled').forEach(d=>{const sp=hkSpec(d.code),k=sp.kind,h=d.h||{},g=sp.g||[];
  const qc=hkQtyCol(g),gd=h['Godown']||h['To Godown']||h['From Godown']||'—';
  const mv=(l,godown,sign,qcol)=>{const q=lpN(l[qcol||qc]);if(!q||!(l['Item Code']||l['Item']))return;E.push({d:d.date,no:d.no,code:d.code,item:l['Item Code']||l['Item'],name:l['Item Name']||hkItemName(l['Item Code']||l['Item']),godown:godown||'—',qty:sign*q,rate:lpN(l['Rate']||l['Wt.Avg.Rate'])})};
  (d.lines||[]).forEach(l=>{

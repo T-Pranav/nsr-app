@@ -2604,6 +2604,7 @@ function partyLedger(){const L={};const add=(p,r)=>{(L[p]=L[p]||[]).push(r)};
  if(typeof AC!=='undefined')Object.values(AC.docs).forEach(v=>(v.lines||[]).forEach(l=>{if(String(l.k).startsWith('p:'))add(l.k.slice(2),{date:v.date,no:v.no,what:acVtN(v.t)+(v.narr?' · '+v.narr:''),dr:lpN(l.dr),cr:lpN(l.cr)})}));
  Object.values(L).forEach(a=>a.sort((x,y)=>(x.date||'').localeCompare(y.date||'')));return L}
 
+
 /* ================= MASTERS (from HenKart): accounts, groups, items, vendors, flocks, cost centres … =================
    Collection `mst/{type}` = {rows:[{c,n,…}], ts, by, src}. Import once from the HenKart masters file; then add/edit here. */
 const MS={tab:'accounts',q:'',docs:{},sub:null,edit:null,lim:150};
@@ -2636,7 +2637,7 @@ draw(){const el=this.el||$('#view'),k=MS.tab,R=msRows(k),q=MS.q.trim().toUpperCa
  const empty=!Object.keys(MS.docs).length;
  el.innerHTML=`<div class="card"><h2>🗂️ ${L2('Masters','மாஸ்டர்கள்')}</h2><div class="muted">${L2('Accounts, groups, items, vendors, flocks and other masters from HenKart – one list for every module.','HenKart மாஸ்டர்கள் – அனைத்து பகுதிகளுக்கும் ஒரே பட்டியல்.')}</div>
  ${empty?`<div class="alert a" style="margin-top:8px">${L2('No masters yet.','மாஸ்டர்கள் இல்லை.')} ${mg?L2('Import the HenKart masters file below.','கீழே HenKart கோப்பை இறக்கவும்.'):L2('Management imports them.','நிர்வாகம் இறக்கும்.')}</div>`:''}
- ${mg?`<div class="row" style="margin-top:8px;align-items:center"><label class="ghost btn" style="cursor:pointer">⬆️ ${L2('Import HenKart masters (.json)','HenKart மாஸ்டர் இறக்கு')}<input type="file" id="msFile" accept=".json,application/json" style="display:none"></label><small class="muted">${(MS.docs.accounts&&MS.docs.accounts.src)?esc(MS.docs.accounts.src):''}</small></div>`:''}
+ ${mg?`<div class="row" style="margin-top:8px;align-items:center"><label class="ghost btn" style="cursor:pointer">⬆️ ${L2('Import HenKart file (.json)','HenKart கோப்பு இறக்கு')}<input type="file" id="msFile" accept=".json,application/json" style="display:none"></label><small class="muted">${(MS.docs.accounts&&MS.docs.accounts.src)?esc(MS.docs.accounts.src):''}</small></div>`:''}
  <div class="tabs" style="margin-top:10px;flex-wrap:wrap">${MSTYPES.map(([t2,l])=>`<button data-mst="${t2}" class="${k===t2?'on':''}">${l} <small>${msRows(t2).length||''}</small></button>`).join('')}</div></div>
  <div class="card"><div class="row" style="align-items:flex-end"><div style="flex:3"><label class="f">${L2('Search','தேடு')}</label><input id="msQ" value="${esc(MS.q)}" placeholder="${L2('code or name','குறி அல்லது பெயர்')}"></div>${mg?`<div><button id="msAdd">＋ ${L2('Add','சேர்')}</button></div>`:''}</div>
  ${MS.edit?this.form(k):''}
@@ -2663,6 +2664,14 @@ async save(){if(!lpMg())return;const k=MS.tab,e=MS.edit,c=($('#msC').value||'').
    if(i>=0)rows[i]=o;else rows.push(o);rows.sort((a,b)=>a.c.localeCompare(b.c,'en',{numeric:true}));tx.set(ref,{...d,rows,ts:Date.now(),by:S.user.name})});
   if(typeof audit==='function')audit('master',k+':'+c,n);MS.edit=null;toast(L2('Saved','சேமிக்கப்பட்டது'));this.draw()}catch(er){toast(er.message||String(er))}},
 async imp(file){if(!file||!lpMg())return;let m;try{m=JSON.parse(await file.text())}catch(e){return toast(L2('Not a valid file','சரியான கோப்பு இல்லை'))}
+ if(m.hkExport){/* full HenKart export: balances per branch (sub-ledger trial balance) and stock per godown, plus masters when included */
+  if(!confirm(L2('Load HenKart balances and stock as on ','HenKart இருப்புகளை ஏற்றவா? ')+(m.asOf||'')+L2('? Earlier HenKart balances in NSR are replaced.','')))return;
+  try{const ts=Date.now(),by=S.user.name,src='HenKart · '+(m.pulled||'');
+   for(const [br,rows] of Object.entries(m.tb||{}))await lpPut('mst','hkbal_'+br,{br,asOf:m.asOf,rows,ts,by,src});
+   for(const [br,rows] of Object.entries(m.stock||{}))await lpPut('mst','hkstk_'+br,{br,asOf:m.asOf,rows,ts,by,src});
+   await lpPut('mst','hkinfo',{asOf:m.asOf,pulled:m.pulled,branches:Object.keys(m.tb||{}),stockBranches:Object.keys(m.stock||{}),ts,by,src,diff:m.diff||null});
+   if(m.masters&&m.masters.accounts){const out=msFromHenkart(m.masters);for(const [k,rows] of Object.entries(out)){await lpPut('mst',k,k==='lookups'?{map:rows,ts,by,src}:{rows,ts,by,src})}}
+   if(typeof audit==='function')audit('master','henkart import',src);toast(L2('HenKart data loaded','HenKart தரவு ஏற்றப்பட்டது'))}catch(e){toast('Import failed: '+(e.message||e.code||e))}return this.draw()}
  if(!m.accounts||!m.items||!m.vendors)return toast(L2('This is not the HenKart masters file','இது HenKart கோப்பு இல்லை'));
  const out=msFromHenkart(m),have=Object.keys(MS.docs).length;
  if(have&&!confirm(L2('Masters already exist. Replace all lists with this file? Rows added here since the last import will be lost.','ஏற்கனவே உள்ளது. மாற்றவா?')))return;
@@ -2670,7 +2679,6 @@ async imp(file){if(!file||!lpMg())return;let m;try{m=JSON.parse(await file.text(
  try{for(const [k,rows] of Object.entries(out)){const d=k==='lookups'?{map:rows,ts,by,src}:{rows,ts,by,src};await lpPut('mst',k,d)}
   if(typeof audit==='function')audit('master','import',src);toast(L2('Imported: ','இறக்கப்பட்டது: ')+out.accounts.length+' '+L2('accounts','கணக்குகள்')+', '+out.items.length+' '+L2('items','பொருட்கள்')+', '+out.vendors.length+' '+L2('vendors','விற்பனையாளர்கள்'))}
  catch(e){toast('Import failed: '+(e.message||e.code||e))}this.draw()}};
-
 
 /* ================= PURCHASE: gate inward (app) → PO (web) → GRN (web, invoice PDF) → PV (Management pass / hold) =================
    Feed medicine, chick crumble (Feed mill) · farm medicine, vaccine, DOC chicks (Layer). Collection `pur`, id = gate inward id.
@@ -2941,6 +2949,7 @@ bind(el){const me=this;
 
 
 
+
 /* ================= ACCOUNTS: vouchers · day book · ledger · trial balance · P&L by division · live cash flow =================
    The books are built from every live module (auto postings) plus manual vouchers (`acv`). settings/acc: opening cash & bank,
    head → HenKart account mapping. Purchases are expensed when posted (no closing stock valuation yet). */
@@ -2950,7 +2959,7 @@ const ACH=[['cash','Cash','A','OFF'],['bank','Bank','A','OFF'],['deb','Sundry de
  ['pMED','Farm medicine purchase','E','LY'],['pVAC','Vaccine purchase','E','LY'],['pDOC','DOC chicks purchase','E','LY'],
  ['pFMD','Feed medicine purchase','E','FM'],['pCC','Chick crumble purchase','E','FM'],['pRM','Feed raw material purchase','E','FM'],
  ['sEggT','Egg sales – Trading','I','TR'],['pEggT','Egg purchase – Trading','E','TR'],['pTie','Egg transfer from Layer','E','TR'],['trip','Trip expenses (diesel, other)','E','TR'],['short','Driver cash short / excess','E','TR'],
- ['pEGG','Egg purchase – Layer','E','LY'],['pMAT','Materials purchase','E','OFF'],['pAST','Fixed assets','A','OFF'],['pFEED','Feed purchase','E','FM'],['sFEED','Feed sales','I','FM'],['sGen','Other sales','I','OFF'],['frt','Freight','E','OFF']];
+ ['pEGG','Egg purchase – Layer','E','LY'],['pMAT','Materials purchase','E','OFF'],['pAST','Fixed assets','A','OFF'],['pFEED','Feed purchase','E','FM'],['sFEED','Feed sales','I','FM'],['sGen','Other sales','I','OFF'],['frt','Freight','E','OFF'],['hkdiff','HenKart TB difference (suspense)','L','OFF']];
 const ACDIV=[['LY',L2('Layer','லேயர்')],['FM',L2('Feed mill','தீவன ஆலை')],['TR',L2('Trading','வர்த்தகம்')],['OFF',L2('Office','அலுவலகம்')]];
 const ACVT=[['RV',L2('Receipt','ரசீது')],['PY',L2('Payment','பணம் செலுத்துதல்')],['JV',L2('Journal','ஜர்னல்')],['CV',L2('Contra (cash ↔ bank)','கான்ட்ரா')]];
 function acWatch(){if(typeof dsWatch==='function')dsWatch();if(typeof lsWatch==='function')lsWatch();if(typeof puWatch==='function')puWatch();if(typeof tdWatch==='function')tdWatch();if(typeof msWatch==='function')msWatch();if(!db||!db.collection)return;
@@ -2981,6 +2990,10 @@ function acEntries(){const E=[],J=(d,no,src,what,div,lines)=>lines.forEach(([k,d
   tdList('pur','Confirmed').forEach(e=>{const v=lpN(e.conf.value);J(e.conf.date,e.no,'trd',L2('Egg purchase · ','முட்டை கொள்முதல் · ')+e.vendN,'TR',[['h:pEggT',v,0],['p:'+e.vendN,0,v]]);if(e.pay)J(e.pay.date,e.pay.no,'pay',L2('Payment · ','பணம் · ')+e.vendN,'TR',[['p:'+e.vendN,lpN(e.pay.amt),0],[acCashKey(e.pay.mode),0,lpN(e.pay.amt)]])});
   tdList('sale').forEach(s=>J(s.date,s.no,'trd',L2('Egg sale · ','முட்டை விற்பனை · ')+s.custN,'TR',[['p:'+s.custN,lpN(s.bill),lpN(s.cash)],['h:sEggT',0,lpN(s.bill)],['h:cash',lpN(s.cash),0]]));
   tdList('load','Settled').forEach(x=>{const ex=lpN(x.ret.diesel)+lpN(x.ret.other),d=lpN(x.settle.diff);J(x.ret.date||fmtISO(x.ret.ts),x.no,'trd',L2('Trip · ','பயணம் · ')+x.by,'TR',[['h:trip',ex,0],['h:cash',d>0?d:0,ex+(d<0?-d:0)],['h:short',d<0?-d:0,d>0?d:0]])})}
+ /* HenKart balances brought forward (sub-ledger trial balance per branch). HenKart's own TB difference goes to a suspense head */
+ const HKBRDIV={'9008':'OFF','4101':'LY','4102':'LY','2001':'FM','2002':'FM','7101':'TR'};
+ Object.keys(MS.docs||{}).filter(k=>/^hkbal_/.test(k)).forEach(k=>{const B=MS.docs[k],br=B.br,div=HKBRDIV[br]||'OFF';let dr=0,cr=0;const L=(B.rows||[]).map(r=>{dr+=+r.dr||0;cr+=+r.cr||0;const ac=msRows('accounts').find(x=>x.c===r.c);const key=ac&&ac.t==='CA'?'h:cash':ac&&ac.t==='BA'?'h:bank':ac?'a:'+r.c:'p:'+String(r.n||r.c).toUpperCase();return [key,+r.dr||0,+r.cr||0]});
+  const d=Math.round((dr-cr)*100)/100;if(d)L.push(['h:hkdiff',d<0?-d:0,d>0?d:0]);J(B.asOf||'2026-11-29','HK-BF-'+br,'hkbf',L2('HenKart balance b/f · branch ','HenKart இருப்பு · கிளை ')+br,div,L)});
  if(typeof hkGL==='function')hkGL(J);
  Object.values(AC.docs).forEach(v=>J(v.date,v.no,'acv',v.narr||acVtN(v.t),v.div||'OFF',(v.lines||[]).map(l=>[l.k,lpN(l.dr),lpN(l.cr)])));
  return E.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
@@ -3072,6 +3085,7 @@ const HKLIVE={RT010:'trade:conf',RT011:'trade:conf',RT008:'trade:sales',RT009:'t
 
 
 
+
 /* ================= HENKART SCREENS: same menus, codes and fields as HenKart, running live on NSR data =================
    #hk:DIV            → that division's HenKart menu (Masters / Transactions / Custom Reports)
    #hk:DIV:CODE       → the screen (list ⇄ form for transactions and masters, filters → report for Custom Reports)
@@ -3134,7 +3148,7 @@ function hkType(n){const s=String(n);if(/^(doc\.? ?no|voucher no|bill pass doc\.
  if(/qty|quantity|weight|wt|amt|amount|rate|value|stock|birds|kgs|km|cost|price|%|discount|days|age|count|no\. of|variance|loss|cess|advance|debit|credit|limit|trays|eggs|total|round off|freight$/i.test(s)&&!/type|code|based|ref|form|no\.?$/i.test(s))return 'num';return 'text'}
 const hkQtyCol=g=>['Cons Qty(I) - Kgs','Birds','Bill Qty','Acc Qty','Po Qty','DC Qty','Sales Qty','Received Qty','Issue Qty','Return Qty','Quantity','Total Qty','Qty','Culling Birds Qty','Birds Housed','Birds','Physical Stock','Net Weight','Net Wt(kgs)'].find(c=>g.includes(c));
 /* stock ledger from HenKart documents: {d,no,code,item,name,godown,qty(+in −out),rate} */
-function hkStock(){const E=[];Object.values(HK.docs).filter(d=>d.state!=='Cancelled').forEach(d=>{const sp=hkSpec(d.code),k=sp.kind,h=d.h||{},g=sp.g||[];
+function hkStock(){const E=[];Object.keys(MS.docs||{}).filter(k=>/^hkstk_/.test(k)).forEach(k=>{const B=MS.docs[k];(B.rows||[]).forEach(r=>{if(+r.qty)E.push({d:B.asOf||'2026-11-29',no:'HK-STK-'+B.br,code:'HK',item:r.c,name:r.n,godown:r.godown||B.br,qty:+r.qty,rate:+r.rate||((+r.value&&+r.qty)?(+r.value)/(+r.qty):0)})})});Object.values(HK.docs).filter(d=>d.state!=='Cancelled').forEach(d=>{const sp=hkSpec(d.code),k=sp.kind,h=d.h||{},g=sp.g||[];
  const qc=hkQtyCol(g),gd=h['Godown']||h['To Godown']||h['From Godown']||'—';
  const mv=(l,godown,sign,qcol)=>{const q=lpN(l[qcol||qc]);if(!q||!(l['Item Code']||l['Item']))return;E.push({d:d.date,no:d.no,code:d.code,item:l['Item Code']||l['Item'],name:l['Item Name']||hkItemName(l['Item Code']||l['Item']),godown:godown||'—',qty:sign*q,rate:lpN(l['Rate']||l['Wt.Avg.Rate'])})};
  (d.lines||[]).forEach(l=>{
