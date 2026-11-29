@@ -58,3 +58,10 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - Shown in the top bar as **ERP preview** for Management only; it needs a farm login on the phone.
 - Real modules replace parts of it one by one as they are built into the app.
 - Approved vendors (Gate & approval → Approved vendors): Management keeps, per product, the vendors it may be bought from — Raw materials and Feed medicines from the feed mill item list, Farm medicine & vaccine typed in. Stored in `fm_cfg/vendors` (only Management can write it). The gate can only pick an approved vendor; approval refuses a vendor not on the list. Farm medicine/vaccine purchases are recorded but not added to feed mill stock.
+
+## Common gate entry (Layer app → Gate entry; Supervisor and Management)
+- Raw material: same two saves as the feed mill gate, written to `fm_gate` (Feed mill → Register / Price approval continue from there).
+- Feed medicine, chick crumble (Feed mill) and farm medicine, vaccine, DOC chicks (Layer): vendor from the approved list, product lines with quantity, "Add product", "New product", two photos per product (product · batch code & expiry). Saved to `gin/GI27-n`, photos in Storage `gin/`.
+- Layer approved vendors (farm medicine, vaccine, DOC chicks): Layer app → Approved vendors, `settings/lvendors`, Management only.
+- Payments (Office: Checker and Management): every approved purchase; Mark paid writes `pay` (PAY27/n) on the entry. Rules let the office add only `pay`.
+- Next: department PO / GRN / PV web screens that pull the GI entries (invoice PDF, bill vs received qty, discount, GST, godown/mill, Management approve or hold, debit/credit notes).

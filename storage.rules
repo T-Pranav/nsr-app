@@ -18,7 +18,9 @@ service firebase.storage {
                                 allow write: if staff() && vehOk() && (request.resource == null ||
                                   (request.resource.size < 10 * 1024 * 1024 && request.resource.contentType.matches('image/.*|application/pdf'))); }
     // mill gate photos (vehicle, invoice, weighment slip, inspection, after unloading): feed mill staff and Management
-    function millOk() { return role() == 'admin' || firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.get('mill', '') in ['staff', 'admin']; }
+    function millOk() { return role() in ['sup', 'chk', 'admin'] || firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.get('mill', '') in ['staff', 'admin']; }
+    match /gin/{rest=**} { allow read: if staff() && millOk();
+                           allow write: if staff() && millOk() && photoOk(); }
     match /gate/{rest=**} { allow read: if staff() && millOk();
                             allow write: if staff() && millOk() && photoOk(); }
     // Aadhaar cards: HR and Management only

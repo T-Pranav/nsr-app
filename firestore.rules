@@ -72,14 +72,24 @@ service cloud.firestore {
     match /fm_reg/{id}         { allow read: if isStaff(); allow write: if isMill(); }
     match /fm_led/{id}         { allow read: if isMill(); allow write: if isMill(); }
     match /fm_rmin/{id}       { allow read: if isStaff(); allow write: if isMill(); }
-    match /fm_cfg/{id}         { allow read: if isMill(); allow write: if isMill() && (id != 'vendors' || isMgmt()); }   // approved vendor list: Management only
+    match /fm_cfg/{id}         { allow read: if isMill() || (id == 'vendors' && (isLayer() || isOffice())); allow write: if isMill() && (id != 'vendors' || isMgmt()); }   // approved vendor list: Management only
     // mill gate entries: mill staff create and unload; a price can be set by the mill admin or Management;
     // only Management can approve, and an approved entry can no longer be changed
-    match /fm_gate/{id}        { allow read: if isMill();
-                                 allow create: if isMill() && request.resource.data.state in ['Waiting unloading', 'Rejected'];
-                                 allow update: if isMill() && resource.data.state != 'Approved'
+    match /fm_gate/{id}        { allow read: if isMill() || isLayer() || isOffice();
+                                 allow create: if (isMill() || isLayer()) && request.resource.data.state in ['Waiting unloading', 'Rejected'];
+                                 allow update: if (isLayer() && resource.data.state == 'Waiting unloading' && request.resource.data.state == 'Unloaded')
+                                   || (isOffice() && resource.data.state == 'Approved' && !('pay' in resource.data)
+                                     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pay']))
+                                   || isMill() && resource.data.state != 'Approved'
                                    && (request.resource.data.state != 'Waiting approval' || mill() == 'admin' || isMgmt())
                                    && (request.resource.data.state != 'Approved' || isMgmt());
                                  allow delete: if isMgmt(); }
+    // gate inward of medicines, vaccines, chick crumble, DOC chicks (lines with photos); departments make POs from them
+    match /gin/{id}            { allow read: if isLayer() || isMill() || isOffice();
+                                 allow create: if (isLayer() || isMill()) && request.resource.data.state == 'Received';
+                                 allow update: if isOffice() || isMill() || isMgmt();
+                                 allow delete: if isMgmt(); }
+    // running numbers (GE27/1, GI27/1, PAY27/1)
+    match /seq/{id}            { allow read, write: if isStaff(); }
   }
 }

@@ -11,28 +11,28 @@ const gSt={'Waiting unloading':'wn','Unloaded':'wn','Waiting approval':'wn','App
 const gChip=e=>`<span class="gchip ${gSt[e.state]||''}">${h(e.state)}</span>`;
 const gList=()=>Object.values(S.gate||{}).sort((a,b)=>(b.ts||0)-(a.ts||0));
 const gItems=()=>Object.values(S.items).map(i=>i.n).filter(Boolean).sort((a,b)=>a.localeCompare(b));
-const GCAT=[['RM','Raw material'],['FMD','Feed medicine'],['VAC','Farm medicine & vaccine']];
+const GCAT=[['RM','Raw material'],['FMD','Feed medicine'],['CC','Chick crumble']];
 const gAV=()=>(S.cfg.vendors&&S.cfg.vendors.map)||{};
-const gCatOf=n=>{const it=S.items[id(n)];return it?(it.t=='MD'?'FMD':'RM'):'VAC'};
+const gCatOf=n=>{const x=gAV()[id(n)];if(x)return x.cat;const it=S.items[id(n)];return it?(it.t=='MD'?'FMD':'RM'):'CC'};
 function gProds(){const m=gAV();return Object.values(m).filter(x=>(x.vendors||[]).length).sort((a,b)=>a.cat.localeCompare(b.cat)||a.prod.localeCompare(b.prod))}
 const gApproved=(p,v)=>{const x=gAV()[id(p)];return !!(x&&(x.vendors||[]).some(y=>key(y)==key(v)))};
 async function gAVsave(m){await put('cfg','vendors',{map:m,ts:Date.now(),by:gWho()})}
 function gVendv(){const m=gAV(),mg=gIsMg(),f=G.av=G.av||{cat:'RM'},miss=Object.values(S.items).filter(i=>(i.t=='RM'||i.t=='MD')&&!((m[id(i.n)]||{}).vendors||[]).length).map(i=>i.n).sort();
- const opts=f.cat=='VAC'?[...new Set(Object.values(m).filter(x=>x.cat=='VAC').map(x=>x.prod))]:Object.values(S.items).filter(i=>f.cat=='FMD'?i.t=='MD':i.t!='MD').map(i=>i.n).sort();
+ const opts=f.cat=='CC'?[...new Set(Object.values(m).filter(x=>x.cat=='CC').map(x=>x.prod).concat(Object.values(S.items).filter(i=>/crumb/i.test(i.n)).map(i=>i.n)))]:Object.values(S.items).filter(i=>f.cat=='FMD'?i.t=='MD':i.t!='MD').map(i=>i.n).sort();
  return `<div class="bn" style="border-color:var(--bd);color:var(--mu)">Every product bought must have at least one approved vendor. The gate can only choose from this list. ${mg?'Management adds and removes vendors here.':'<b>Only Management can change this list.</b>'}</div>
  ${miss.length?`<div class="bn">No approved vendor yet for ${miss.length} feed mill item${miss.length>1?'s':''}: ${miss.slice(0,12).map(h).join(', ')}${miss.length>12?' …':''}. These cannot be received at the gate until one is added.</div>`:''}
  ${mg?`<div class="panel gpan" style="max-width:none"><h3>Add an approved vendor</h3><div class="row" style="gap:10px;align-items:flex-end;flex-wrap:wrap">
   <label>Category<select data-avf="cat">${GCAT.map(([k,l])=>`<option value="${k}"${f.cat==k?' selected':''}>${l}</option>`).join('')}</select></label>
-  <label>Product<input data-avf="prod" list="gavp" value="${h(f.prod||'')}" placeholder="${f.cat=='VAC'?'e.g. Lasota vaccine':'Pick an item'}"><datalist id="gavp">${opts.map(o=>`<option value="${h(o)}">`).join('')}</datalist></label>
+  <label>Product<input data-avf="prod" list="gavp" value="${h(f.prod||'')}" placeholder="${f.cat=='CC'?'e.g. Chick crumble':'Pick an item'}"><datalist id="gavp">${opts.map(o=>`<option value="${h(o)}">`).join('')}</datalist></label>
   <label>Vendor<input data-avf="vendor" list="gavv" value="${h(f.vendor||'')}" placeholder="Vendor name"><datalist id="gavv">${gVendors().map(v=>`<option value="${h(v)}">`).join('')}</datalist></label>
   <button class="pri" data-avadd="1">Approve vendor</button></div>
-  ${f.cat!='VAC'?'<small class="gnote">Raw materials and feed medicines come from the feed mill item list. Add a new item in Stock first if it is missing.</small>':'<small class="gnote">Farm medicines and vaccines are typed here; their purchases are recorded at the gate but not added to feed mill stock.</small>'}</div>`:''}
+  <small class="gnote">Raw materials and feed medicines come from the feed mill item list (add a missing one in Stock first); chick crumble can be typed. Farm medicine, vaccines and DOC chicks are approved in the Layer app.</small></div>`:''}
  ${GCAT.map(([c,l])=>{const R=Object.values(m).filter(x=>x.cat==c&&(x.vendors||[]).length).sort((a,b)=>a.prod.localeCompare(b.prod));return `<h3 style="margin-top:16px">${l} <small style="color:var(--mu)">(${R.length})</small></h3><div class="sc"><table><tr><th>Product</th><th>Approved vendors</th></tr>${R.map(x=>`<tr><td><b>${h(x.prod)}</b></td><td>${x.vendors.map(v=>`<span class="gchip ok" style="margin:2px">${h(v)}${mg?` <button data-avdel="${h(id(x.prod))}|${h(v)}" title="Remove" aria-label="Remove ${h(v)}" style="padding:0 6px;border:0;background:none;color:inherit;cursor:pointer">✕</button>`:''}</span>`).join(' ')}</td></tr>`).join('')||'<tr><td colspan="2">None yet</td></tr>'}</table></div>`}).join('')}`}
 function gVendors(item){const v=new Set();Object.values(S.led).forEach(e=>{if(e.type=='P'&&e.party&&(!item||id(e.item)==id(item)))v.add(String(e.party).trim())});gList().forEach(e=>{if(e.vendor&&(!item||id(e.prod)==id(item)))v.add(e.vendor)});return [...v].sort((a,b)=>a.localeCompare(b))}
 function gLast(item,skipRef){return Object.entries(S.led).filter(([k,e])=>e.type=='P'&&id(e.item)==id(item)&&e.ref!==skipRef).map(([k,e])=>e).sort((a,b)=>String(b.date).localeCompare(String(a.date))||num(b.ts)-num(a.ts))}
 function gShrink(file,max=1280,q=.72){return new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(file);im.onload=()=>{const z=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',q))};im.onerror=()=>no(new Error('Not an image'));im.src=u})}
 async function gUp(path,data){if(!(window.firebase&&firebase.storage))throw new Error('Photo storage is not available on this phone');const r=firebase.storage().ref(path);await r.putString(data,'data_url',{contentType:'image/jpeg'});return r.getDownloadURL()}
-async function gNo(){const F=db._f,ref=F.doc('fm_cfg/gateSeq'),fy=gFY();return F.runTransaction(async tx=>{const s=await tx.get(ref),d=s.exists?s.data():{},n=num(d[fy])+1;tx.set(ref,{...d,[fy]:n});return 'GE'+fy+'/'+n})}
+async function gNo(){const F=db._f,ref=F.doc('seq/gate'),fy=gFY();return F.runTransaction(async tx=>{const s=await tx.get(ref),d=s.exists?s.data():{},n=num(d[fy])+1;tx.set(ref,{...d,[fy]:n});return 'GE'+fy+'/'+n})}
 const gKey=no=>no.replace(/\//g,'-');
 function gPh(k,lab,v,multi){const has=multi?(v||[]).length:!!v;return `<label class="gph${has?' ok':''}"><span>📷 ${lab}${multi?' <small>(1–3)</small>':''}</span><b>${has?'✓':'Required'}</b><input type="file" accept="image/*" capture="environment" data-gph="${k}" hidden>${multi?(v||[]).map(u=>`<img src="${u}" alt="">`).join(''):v?`<img src="${v}" alt="">`:''}</label>`}
 function gTabs(){const w=gList().filter(e=>e.state=='Waiting unloading').length,p=gList().filter(e=>e.state=='Waiting approval').length;
@@ -42,7 +42,7 @@ function gatev(){if(!db)return '<div class="bn">Gate entries need the shared dat
  if(G.sub=='new'){const f=G.f,vs=f.prod?((gAV()[id(f.prod)]||{}).vendors||[]):[];
   b+=`<div class="panel gpan"><h3>Gate entry · save 1</h3>
   ${gProds().length?'':'<div class="bn">No approved vendors yet. Management must add them under Approved vendors before goods can be received.</div>'}
-  <label>Product<select data-gf="prod"><option value="">— choose —</option>${GCAT.map(([c,l])=>{const P=gProds().filter(x=>x.cat==c);return P.length?`<optgroup label="${l}">${P.map(x=>`<option${f.prod==x.prod?' selected':''}>${h(x.prod)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>
+  <label>Product<select data-gf="prod"><option value="">— choose —</option>${GCAT.filter(([c])=>c=='RM').map(([c,l])=>{const P=gProds().filter(x=>x.cat==c);return P.length?`<optgroup label="${l}">${P.map(x=>`<option${f.prod==x.prod?' selected':''}>${h(x.prod)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>
   <label>Approved vendor<select data-gf="vendor" ${vs.length?'':'disabled'}><option value="">${f.prod?'— choose —':'Choose the product first'}</option>${vs.map(v=>`<option${f.vendor==v?' selected':''}>${h(v)}</option>`).join('')}</select></label>
   <label>Vehicle no.<input data-gf="veh" value="${h(f.veh||'')}" placeholder="TN 69 AB 1234" autocapitalize="characters"></label>
   <label>Net weight on the weighment slip (kg)<input data-gf="wt" type="number" inputmode="decimal" value="${h(f.wt||'')}" placeholder="10000"></label>
@@ -71,7 +71,7 @@ function gatev(){if(!db)return '<div class="bn">Gate entries need the shared dat
 function gGal(e){const P=[['Vehicle',e.ph&&e.ph.veh],['Invoice',e.ph&&e.ph.inv],['Weighment slip',e.ph&&e.ph.wb],...((e.ph&&e.ph.vi)||[]).map((u,i)=>['Visual inspection '+(i+1),u]),...(e.uph||[]).map((u,i)=>['After unloading '+(i+1),u])].filter(x=>x[1]);
  return `<div class="ggal">${P.map(([n,u])=>`<a href="${h(u)}" target="_blank" rel="noopener"><img src="${h(u)}" alt="${h(n)}" loading="lazy"><small>${h(n)}</small></a>`).join('')||'<small>No photos</small>'}</div>`}
 function gApprv(){const L=gList().filter(e=>e.state=='Waiting approval'),done=gList().filter(e=>e.state=='Approved'||e.back).slice(0,15),mg=gIsMg();
- return `<div class="bn" style="border-color:var(--bd);color:var(--mu)">Management approves the price of each raw-material purchase. Quantity comes locked from the gate entry. Approve and the purchase is entered by itself, so stock and value update at once.${mg?'':' <b>Only Management can approve.</b>'}</div>
+ return `<div class="bn" style="border-color:var(--bd);color:var(--mu)">Management approves the price of each raw-material purchase. Quantity comes locked from the gate entry. Approve and the purchase is entered by itself, so stock and value update at once, and the bill goes to the Office for payment (Layer app → Payments).${mg?'':' <b>Only Management can approve.</b>'}</div>
  ${L.map(e=>{const H=gLast(e.prod,e.no),l=H[0],dp=l&&num(l.rate)?(e.rate-num(l.rate))/num(l.rate)*100:null;
   return `<div class="panel gapr"><div class="row" style="justify-content:space-between"><h3>${h(e.no)} · ${h(e.prod)} · ${h(e.vendor)} ${gApproved(e.prod,e.vendor)?'<span class="gchip ok">Approved vendor</span>':'<span class="gchip bad">Vendor not approved</span>'}</h3>${gChip(e)}</div>
   <div class="g3">
@@ -98,7 +98,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  if(D.gdt0){G.dt='';render();return}
  if(D.gback){G.rej=D.gback;render();return}
  if(D.avadd){if(!gIsMg())return say('Only Management can approve vendors');const f=G.av,p=(f.prod||'').trim(),v=(f.vendor||'').trim();if(!p||!v)return say('Product and vendor?');
-  if(f.cat!='VAC'&&!S.items[id(p)])return say(p+' is not in the feed mill item list. Add it in Stock first.');const it=S.items[id(p)],nm=it?it.n:p,cat=it?(it.t=='MD'?'FMD':'RM'):'VAC';
+  if(f.cat!='CC'&&!S.items[id(p)])return say(p+' is not in the feed mill item list. Add it in Stock first.');const it=S.items[id(p)],nm=it?it.n:p,cat=f.cat=='CC'?'CC':(it.t=='MD'?'FMD':'RM');
   const m=JSON.parse(JSON.stringify(gAV())),x=m[id(nm)]=m[id(nm)]||{cat,prod:nm,vendors:[]};if(x.vendors.some(y=>key(y)==key(v)))return say(v+' is already approved for '+nm);x.vendors.push(v);x.cat=cat;
   await gAVsave(m);G.av={cat:f.cat};say(v+' approved for '+nm);return}
  if(D.avdel){if(!gIsMg())return;const [k,v]=D.avdel.split('|');const m=JSON.parse(JSON.stringify(gAV()));if(m[k]){m[k].vendors=m[k].vendors.filter(y=>y!==v);await gAVsave(m);say(v+' removed')}return}
@@ -117,7 +117,7 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('button')
  if(D.gapp){if(!gIsMg())return say('Only Management can approve');const e=S.gate[gKey(D.gapp)];if(!e||e.state!=='Waiting approval')return;
   if(!gApproved(e.prod,e.vendor))return say(e.vendor+' is not an approved vendor for '+e.prod+'. Add it under Approved vendors first.');
   try{if(S.items[id(e.prod)])await put('led','ge_'+gKey(e.no),{date:td(),type:'P',item:e.prod,qty:num(e.wt),rate:num(e.rate),party:e.vendor,dest:e.dest||'G',inc:true,ref:e.no,ts:Date.now(),by:gWho()});
-   await gSave({...e,state:'Approved',appr:{by:gWho(),ts:Date.now()}});say(e.no+(S.items[id(e.prod)]?' approved · purchase entered, stock updated':' approved · recorded (farm medicine/vaccine, not feed mill stock)'))}catch(x){say('Not approved: '+(x.message||x.code||x))}return}
+   await gSave({...e,state:'Approved',appr:{by:gWho(),ts:Date.now()}});say(e.no+(S.items[id(e.prod)]?' approved · purchase entered, stock updated':' approved · recorded (not a feed mill stock item) · sent to the Office for payment'))}catch(x){say('Not approved: '+(x.message||x.code||x))}return}
  if(D.gbackok){const e=S.gate[gKey(D.gbackok)],why=((document.querySelector('[data-gwhy]')||{}).value||'').trim();if(!why)return say('Reason?');
   await gSave({...e,state:'Sent back',back:why,backBy:gWho()});G.rej='';say(e.no+' sent back to the office');return}
 },true);
