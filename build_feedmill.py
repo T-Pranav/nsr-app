@@ -160,6 +160,7 @@ rep("@media(min-width:861px){.fmmob{display:none!important}}","@media(min-width:
  ".gchip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--sf2)}.gchip.ok{background:var(--okbg);color:var(--ac)}.gchip.wn{background:var(--wnbg);color:var(--wn)}.gchip.bad{background:var(--badbg);color:var(--bad)}"
  ".ggal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}.ggal a{text-decoration:none;color:var(--mu)}.ggal img{width:100%;height:100px;object-fit:cover;border-radius:8px;border:1px solid var(--bd);display:block}.ggal small{font-size:11.5px}"
  ".gapr{margin-bottom:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.g3>div{background:var(--sf2);border-radius:10px;padding:10px}.g3 small{display:block;color:var(--mu)}.g3 b{display:block;font-size:16px}.gbad{color:var(--bad)}.gwn{color:var(--wn)}.gok{color:var(--ac)}@media(max-width:760px){.g3{grid-template-columns:1fr}}")
+s=s.replace('</head>','<link rel="stylesheet" href="../corp.css"></head>',1)
 os.makedirs('app/feedmill',exist_ok=True)
 try:
   _UPD=UPD.replace('__SWPATH__','../sw.js');_V2=re.search(r"nsr-v\d+",open('static/sw.js').read()).group(0)

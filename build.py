@@ -81,6 +81,7 @@ const APP_VER='__APPVER__';
 _i=s.rfind('</script>');s=s[:_i]+UPD.replace('__SWPATH__','sw.js')+'\n'+s[_i:]
 assert "APP_VER" in s
 
+s=s.replace('</head>','<link rel="stylesheet" href="corp.css"></head>',1)
 out='app'
 shutil.rmtree(out,ignore_errors=True)
 shutil.copytree('static',out)  # config, manifest, sw.js, icons
@@ -93,6 +94,6 @@ _f=open('app/feedmill/index.html').read();open('app/feedmill/index.html','w').wr
 os.makedirs(out+'/erp',exist_ok=True)
 shutil.copy('erp-preview/index.html',out+'/erp/index.html')
 os.makedirs(out+'/vehicles',exist_ok=True)
-open(out+'/vehicles/index.html','w').write(open('vehicles-src/index.html').read().replace('</head>','<script src="../modbar.js"></script></head>',1))
+open(out+'/vehicles/index.html','w').write(open('vehicles-src/index.html').read().replace('</head>','<script src="../modbar.js"></script><link rel="stylesheet" href="../corp.css"></head>',1))
 shutil.copy('vehicles-src/sfparse.js',out+'/vehicles/sfparse.js')
 shutil.copytree('vehicles-src/vendor',out+'/vehicles/vendor',dirs_exist_ok=True)

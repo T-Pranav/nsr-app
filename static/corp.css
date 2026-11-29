@@ -1,0 +1,51 @@
+/* NSR corporate look – loaded last by every module (Layer, Feed mill, Fleet, ERP preview).
+   Bold sans headings, navy and white, crisp cards, strong tables, NSR logo blended on every screen. */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap');
+
+/* ---------- NSR logo: blended across the screen + in the corner ---------- */
+html body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;
+  background:url('brand/nsr-logo.png') center 55%/min(62vw,620px) auto no-repeat;opacity:.045;mix-blend-mode:multiply}
+html body::before{content:"";position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:74px;height:40px;
+  pointer-events:none;z-index:2147483001;background:url('brand/nsr-logo.png') center/contain no-repeat;opacity:.5;filter:saturate(.9)}
+@media(max-width:860px){html body::before{bottom:calc(132px + env(safe-area-inset-bottom));right:6px;width:46px;height:25px;opacity:.3}}
+@media(prefers-color-scheme:dark){html body:not(.light)::after{mix-blend-mode:screen;opacity:.06;filter:grayscale(1) brightness(2.2)}html body:not(.light)::before{filter:brightness(1.6);opacity:.42}}
+html body.dark::after,html[data-theme=dark] body::after{mix-blend-mode:screen;opacity:.06;filter:grayscale(1) brightness(2.2)}
+html body.dark::before,html[data-theme=dark] body::before{filter:brightness(1.6);opacity:.42}
+@media print{html body::after,html body::before{display:none!important}}
+
+/* ---------- type ---------- */
+html body{font-family:"Manrope","Noto Sans Tamil",system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.003em}
+html body h1,html body h2,html body h3,html body .ph h1,html body .panel h3,html body .card h3{font-family:"Manrope","Noto Sans Tamil",system-ui,sans-serif!important;letter-spacing:-.015em}
+html body h1{font-weight:800}
+html body h2,html body h3{font-weight:800}
+
+/* ---------- Layer app ---------- */
+#pgHead h1,#pgHead .pg-title{font-size:28px!important;font-weight:800!important;letter-spacing:-.02em}
+#pgHead{border-bottom:0!important;position:relative;padding-bottom:16px!important}
+#pgHead::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:2px;background:linear-gradient(90deg,#c8283a 0 50%,#b8892f 50% 100%)}
+#pgHead .pg-crumb{text-transform:uppercase;letter-spacing:.09em;font-size:11px!important;font-weight:800!important}
+body .card{border-radius:12px!important;box-shadow:0 1px 2px rgba(15,27,45,.05),0 12px 28px -22px rgba(15,27,45,.45)}
+body .card>h2:first-child,body .card>h3:first-child{font-size:18px}
+body .kpi{border-radius:12px!important;border-left:4px solid var(--pri)!important;box-shadow:0 1px 2px rgba(15,27,45,.05)}
+body .kpi .v{font-weight:800!important;letter-spacing:-.02em}
+body nav a{font-weight:600}
+body nav a.on{font-weight:800!important}
+body button:not(.ghost):not(.lp-x):not([class*=lang]),body .btn:not(.ghost){font-weight:700;letter-spacing:.01em}
+body .tabs button.on{font-weight:800}
+body label.f{font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+body input,body select,body textarea{border-width:1.5px}
+body input:focus,body select:focus,body textarea:focus{outline:none;border-color:var(--pri)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 18%,transparent)}
+body table th{text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;font-weight:800}
+body .lp-t th{background:var(--pri);color:var(--pri-ink,#fff)!important;padding:8px 8px}
+body .lp-t tr:first-child th:first-child{border-top-left-radius:8px}body .lp-t tr:first-child th:last-child{border-top-right-radius:8px}
+
+/* ---------- Feed mill ---------- */
+.shell .ph h1{font-size:30px;font-weight:800;letter-spacing:-.02em;position:relative;padding-bottom:10px}
+.shell .ph h1::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:4px;border-radius:2px;background:linear-gradient(90deg,#c8283a 0 50%,#b8892f 50% 100%)}
+.shell .ph p{font-weight:600}
+.shell .panel,.shell .kpi,.shell .card{border-radius:12px;box-shadow:0 1px 2px rgba(15,27,45,.05),0 12px 28px -22px rgba(15,27,45,.45)}
+.shell .ni{font-weight:600}.shell .ni.on{font-weight:800}
+.shell .sc table th,.shell table th{background:var(--br,#1d3a5c);color:#fff;font-weight:800;letter-spacing:.06em}
+.shell .sc table tr:first-child th:first-child{border-top-left-radius:10px}.shell .sc table tr:first-child th:last-child{border-top-right-radius:10px}
+.shell button.pri,.shell .btn.pri{font-weight:800;letter-spacing:.01em}
+.shell .panel h3{font-size:17px}
