@@ -99,6 +99,9 @@ service cloud.firestore {
     match /lsale/{id}          { allow read: if isLayer() || isOffice();
                                  allow create: if (isLayer() || isOffice()) && request.resource.data.state == 'Posted';
                                  allow update, delete: if isMgmt(); }
+    // masters imported from HenKart (accounts, groups, items, vendors …): staff read, Management writes
+    match /mst/{id}            { allow read: if isLayer() || isOffice() || isMill();
+                                 allow write: if isMgmt(); }
     // running numbers (GE27/1, GI27/1, PAY27/1)
     match /seq/{id}            { allow read, write: if isStaff(); }
   }
