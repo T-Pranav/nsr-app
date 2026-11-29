@@ -27,7 +27,7 @@ function lpWatch(){if(!db||!db.collection)return;
  lpSub('lv',db.doc('settings/lvendors'),d=>{LP.lv=d.exists?d.data():{};lpRedraw()});
  lpSub('fm',db.collection('fm_gate'),q=>{const o={};q.docs.forEach(d=>o[d.id]=d.data());LP.fm=o;lpRedraw()});
  lpSub('gin',db.collection('gin'),q=>{const o={};q.docs.forEach(d=>o[d.id]=d.data());LP.gin=o;lpRedraw()})}
-function lpRedraw(){if(!['gate','lven','pay'].includes(cur))return;const el=$('#view'),a=document.activeElement;if(a&&el.contains(a)&&['INPUT','SELECT','TEXTAREA'].includes(a.tagName))return;V[cur].draw()}
+function lpRedraw(){if(!['gate','lven','pay','pur'].includes(cur))return;const el=$('#view'),a=document.activeElement;if(a&&el.contains(a)&&['INPUT','SELECT','TEXTAREA'].includes(a.tagName))return;V[cur].draw()}
 function lpPh(k,lab,v,multi){const has=multi?(v||[]).length:!!v;return `<label class="lp-ph${has?' ok':''}"><span>📷 ${lab}${multi?' <small>(1–3)</small>':''}</span><b>${has?'✓':L2('Required','தேவை')}</b><input type="file" accept="image/*" capture="environment" data-lph="${k}" hidden>${multi?(v||[]).map(u=>`<img src="${u}" alt="">`).join(''):v?`<img src="${v}" alt="">`:''}</label>`}
 const lpChip=s=>`<span class="lp-chip ${/Reject|back/i.test(s)?'r':/Approved|Unloaded|Received|PO done|Paid/.test(s)?'g':'a'}">${esc(s)}</span>`;
 
@@ -113,9 +113,9 @@ draw(){const el=this.el||$('#view'),m=lpLyMap(),mg=lpMg(),f=LP.av,LC=LPCAT.filte
 
 /* ---------- Office payments: every approved purchase ---------- */
 V.pay={tab:'due',f:{},
-mount(el){this.el=el;lpWatch();this.draw()},
+mount(el){this.el=el;lpWatch();if(typeof puWatch==='function')puWatch();this.draw()},
 update(){lpRedraw()},
-rows(){return Object.entries(LP.fm).filter(([k,e])=>e.state==='Approved').map(([k,e])=>({src:'fm_gate',id:k,no:e.no,div:L2('Feed mill','தீவன ஆலை'),ap:e.appr&&e.appr.ts,prod:e.prod,vendor:e.vendor,qty:e.wt,unit:'kg',rate:e.rate,amt:lpN(e.wt)*lpN(e.rate),pay:e.pay})).sort((a,b)=>(a.ap||0)-(b.ap||0))},
+rows(){return Object.entries(LP.fm).filter(([k,e])=>e.state==='Approved').map(([k,e])=>({src:'fm_gate',id:k,no:e.no,div:L2('Feed mill','தீவன ஆலை'),ap:e.appr&&e.appr.ts,prod:e.prod,vendor:e.vendor,qty:e.wt,unit:'kg',rate:e.rate,amt:lpN(e.wt)*lpN(e.rate),pay:e.pay})).concat(typeof puList==='function'?puList('Posted').map(e=>({src:'pur',id:e.id,no:e.pv.no,div:(e.dept==='FM'?L2('Feed mill','தீவன ஆலை'):L2('Layer','லேயர்'))+' · '+e.grn.no+(e.note?' · '+e.note.no:''),ap:e.pv.ts,prod:e.grn.lines.map(l=>l.prod).join(', '),vendor:e.vendor,qty:e.grn.lines.reduce((a,l)=>a+lpN(l.recv),0),unit:e.grn.lines.length>1?L2('items','பொருட்கள்'):(e.grn.lines[0]||{}).unit||'',rate:e.grn.lines.length>1?0:lpN((e.grn.lines[0]||{}).po),amt:lpN(e.pv.acc),pay:e.pay})):[]).sort((a,b)=>(a.ap||0)-(b.ap||0))},
 draw(){const el=this.el||$('#view'),R=this.rows(),due=R.filter(r=>!r.pay),paid=R.filter(r=>r.pay).sort((a,b)=>(b.pay.ts||0)-(a.pay.ts||0)),tot=due.reduce((a,r)=>a+r.amt,0);
  el.innerHTML=`<div class="card"><h2>💳 ${L2('Payments to suppliers','விற்பனையாளர் பணம்')}</h2><div class="muted">${L2('Approved purchases of every department. The Office pays from here.','அனைத்து பிரிவின் ஒப்புதல் பெற்ற கொள்முதல். அலுவலகம் செலுத்தும்.')}</div>
  <div class="lp-3" style="margin-top:10px"><div><small>${L2('To pay','செலுத்த வேண்டியது')}</small><b>${lpR(tot)}</b><small>${due.length} ${L2('bills','பில்கள்')}</small></div><div><small>${L2('Paid','செலுத்தப்பட்டது')}</small><b>${lpR(paid.reduce((a,r)=>a+lpN(r.pay.amt),0))}</b><small>${paid.length} ${L2('bills','பில்கள்')}</small></div><div><small>${L2('Oldest unpaid','பழைய நிலுவை')}</small><b>${due.length?Math.round((Date.now()-(due[0].ap||Date.now()))/864e5)+' '+L2('days','நாள்'):'—'}</b></div></div>

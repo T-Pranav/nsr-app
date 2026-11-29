@@ -29,7 +29,7 @@ async save(){const f=DS.f,lines=DSC.map(([c])=>({c,trays:lpN((f.lines[c]||{}).tr
  try{DS.busy='1';const no=await lpSeq('ls','LS'),id=no.replace(/\//g,'-');await lpPut('dsale',id,{id,no,date:today(),ts:Date.now(),by:S.user.name,cust:f.cust,shed:f.shed,veh:(f.veh||'').toUpperCase(),lines,state:'Lifted'});DS.f={};DS.busy='';toast(no+L2(' saved · sent to the office',' சேமிக்கப்பட்டது'))}catch(e){DS.busy='';toast('Not saved: '+(e.message||e.code||e))}this.draw()}};
 
 /* ---------- office: sales order, sales invoice, sales voucher (Management), register ---------- */
-V.sales={mount(el){this.el=el;dsWatch();lsWatch();this.draw()},update(){},
+V.sales={mount(el){this.el=el;dsWatch();lsWatch();puWatch();this.draw()},update(){},
 draw(){const el=this.el||$('#view'),n=s=>dsList(s).length;
  const tabs=[['so',L2('Sales order','விற்பனை ஆணை')+(n('Lifted')?' ('+n('Lifted')+')':'')],['inv',L2('Sales invoice','விற்பனை பில்')+(n(['SO','Hold'])?' ('+n(['SO','Hold'])+')':'')],['sv',L2('Sales voucher','விற்பனை வவுச்சர்')+(n('Waiting management')?' ('+n('Waiting management')+')':'')],['reg',L2('Register','பதிவேடு')],['led',L2('Party ledger','கணக்கு புத்தகம்')]];
  el.innerHTML=`<div class="card"><h2>🧾 ${L2('Direct sales · Layer','நேரடி விற்பனை · லேயர்')}</h2><div class="muted">${L2('Lifting (app) → sales order → sales invoice (price, discount) → sales voucher: Management passes and it posts, or holds it back for revision.','ஏற்றுதல் → ஆணை → பில் → நிர்வாக ஒப்புதல்.')}</div>

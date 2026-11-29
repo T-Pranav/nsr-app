@@ -75,3 +75,10 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - Finance & admin → Masters (office/admin). Collection `mst/{type}` with rows `{c,n,…}`; lookups in `mst/lookups.map`.
 - Management imports the HenKart masters file once (masters.json, pulled 28 Nov 2026 — kept out of git); after that add/edit here. Account group = first 7 digits of the code; main group = longest prefix match.
 - Plan agreed 29 Nov 2026: build live module by module (masters → purchase PO/GRN/PV → trading → accounts), run HenKart in parallel for one month, then switch off.
+
+## Purchase PO → GRN → PV (v105) — step 2 of the HenKart merge
+- Finance & admin → Purchase · PO / GRN / PV (office/admin), tabs Feed mill / Layer. Collection `pur`, id = gate inward (`gin`) id.
+- PO: pick list of gate inward entries (state Received) → invoice no/date, product (Masters item list), bill qty, PO rate; last purchase of the same product shown. Gate inward becomes "PO done".
+- GRN: invoice PDF/photo (Storage pur/**, 10 MB; with storage off only a photo is accepted), bill vs received qty, invoice rate, discount %, GST %, storage (FM: Godown/Feed mill; LY: Layer store/Godown).
+- PV (Management): pass → PV27/n, plus DN27/n or CN27/n for (invoice − received × PO rate). Feed mill lines whose product exists in fm_items post to fm_led (dest G/M) at PO rate less discount. Hold → back to GRN with reason, resubmit.
+- Payable = accepted value → Office payments; vendor ledger in Egg direct sales → Party ledger (also covers approved raw-material gate purchases).

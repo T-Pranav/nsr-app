@@ -102,6 +102,13 @@ service cloud.firestore {
     // masters imported from HenKart (accounts, groups, items, vendors …): staff read, Management writes
     match /mst/{id}            { allow read: if isLayer() || isOffice() || isMill();
                                  allow write: if isMgmt(); }
+    // purchase PO → GRN → PV: office prepares, Management passes (posts) or holds; office may add only the payment to a posted voucher
+    match /pur/{id}            { allow read: if isLayer() || isOffice() || isMill();
+                                 allow create: if isOffice() && request.resource.data.state == 'PO';
+                                 allow update: if (isOffice() && resource.data.state != 'Posted'
+                                                   && (!(request.resource.data.state in ['Posted', 'Hold']) || isMgmt()))
+                                               || (isOffice() && resource.data.state == 'Posted' && !('pay' in resource.data)
+                                                   && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pay'])); }
     // running numbers (GE27/1, GI27/1, PAY27/1)
     match /seq/{id}            { allow read, write: if isStaff(); }
   }
