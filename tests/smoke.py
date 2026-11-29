@@ -23,7 +23,7 @@ try:
       if len(errs)>n:bad.append(f'layer {v}: '+errs[-1][:200])
       elif len(txt.strip())<10:bad.append(f'layer {v}: page is blank')
       print('layer',v,'ok' if len(errs)==n else 'ERROR')
-    for path in ['feedmill/','vehicles/']:
+    for path in ['feedmill/','vehicles/','erp/']:
       n=len(errs);pg.goto(base+path);pg.wait_for_timeout(2000)
       if len(errs)>n:bad.append(path+': '+errs[-1][:200])
       print(path,'ok' if len(errs)==n else 'ERROR')

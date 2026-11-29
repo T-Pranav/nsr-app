@@ -1,6 +1,6 @@
 /* NSR – one bar on top of every module: Layer · Feed mill · Fleet management */
 (function(){
-  var here=/\/feedmill\//.test(location.pathname)?'fm':/\/vehicles\//.test(location.pathname)?'vh':'layer';
+  var here=/\/feedmill\//.test(location.pathname)?'fm':/\/vehicles\//.test(location.pathname)?'vh':/\/erp\//.test(location.pathname)?'erp':'layer';
   var M={};try{M=JSON.parse(localStorage.getItem('lf-mods')||'{}')}catch(e){}
   var ta=M.lang==='ta';
   var A={navy:['#10243b','#1d3a5c','#3d6593','#eaf0f7','#e4e4e6'],charcoal:['#1c1f24','#2b2f36','#4a505a','#eceef1','#e4e4e6'],forest:['#143d28','#1f5b3a','#3a7d56','#e7f2eb','#7fcf9a'],maroon:['#4a121a','#7a1f2b','#9e3a46','#f6e9eb','#ec8f98'],classic:['#3a2617','#6b4a31','#c6955a','#f3e7d6','#e3c393']};
@@ -9,12 +9,13 @@
   if(mode==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=mode;
   document.documentElement.style.colorScheme=dark?'dark':'light';
   try{var tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=BAR}catch(e){}
-  var L={layer:ta?'லேயர்':'Layer',fm:ta?'தீவன ஆலை':'Feed mill',vh:ta?'வாகன மேலாண்மை':'Fleet management'},SL={layer:L.layer,fm:L.fm,vh:ta?'வாகனம்':'Fleet'};
+  var L={layer:ta?'லேயர்':'Layer',fm:ta?'தீவன ஆலை':'Feed mill',vh:ta?'வாகன மேலாண்மை':'Fleet management'},SL={layer:L.layer,fm:L.fm,vh:ta?'வாகனம்':'Fleet',erp:'ERP'};L.erp='ERP preview';
   var I={layer:'<circle cx="8.5" cy="7.5" r="2.6"/><path d="M6 10c-1.8 1.4-2.5 3.5-2 5.5.7 3 3.8 4.5 7 4.5 4.5 0 8-3 8-7.5 0-1.5-.4-2.7-1-3.7"/><path d="M11 9.5l2.5 1"/>',
     fm:'<path d="M12 21V8"/><path d="M12 8c-2.5 0-3.5-2-3.5-4 2.5 0 3.5 2 3.5 4zM12 8c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4z"/><path d="M12 13c-2.5 0-3.5-2-3.5-4 2.5 0 3.5 2 3.5 4zM12 13c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4z"/>',
+    erp:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
     vh:'<path d="M2.5 6h11v10h-11z"/><path d="M13.5 9.5h4l3 3.5v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'};
-  var href={layer:'../',fm:'../feedmill/',vh:'../vehicles/'};
-  var show=['layer'];if(M.fm||here==='fm')show.push('fm');if(M.vh||here==='vh')show.push('vh');
+  var href={layer:'../',fm:'../feedmill/',vh:'../vehicles/',erp:'../erp/'};
+  var show=['layer'];if(M.fm||here==='fm')show.push('fm');if(M.vh||here==='vh')show.push('vh');if(M.erp||here==='erp')show.push('erp');
   var css='#nsrMods{position:sticky;top:0;z-index:60;height:46px;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:0 max(2vw,12px);background:'+BAR+';color:#e8eef6;font:700 12.5px Manrope,"Noto Sans Tamil",system-ui,sans-serif;box-shadow:inset 0 -3px 0 0 transparent}'+
     '#nsrMods::after{content:"";position:absolute;left:0;bottom:0;width:120px;height:3px;background:#c8283a}'+
     '#nsrMods .b{font-weight:800;letter-spacing:.06em;color:#fff;white-space:nowrap}#nsrMods .b small{font-weight:600;letter-spacing:0;color:#9fb3c8;margin-left:6px}'+

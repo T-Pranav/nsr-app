@@ -52,3 +52,8 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - Price approval: Management sees the load beside the last purchase of the same product (qty, rate, date, vendor) and approves or sends back. Approval adds a normal purchase entry (`fm_led/ge_<no>`), so stock and value update.
 - Numbers: GE + financial year + running number (GE27/1), counter in `fm_cfg/gateSeq`. Entries in `fm_gate`, photos in Storage `gate/<no>/`.
 - Who: anyone with Feed mill access can do gate and unloading; price entry needs Feed mill admin or Management; approval needs Management.
+
+## ERP training preview
+- `erp-preview/index.html` is copied to `/erp/`. It is the full merged-system trial (phone apps + web portal with all HenKart divisions) on sample data, saved only in that browser. Nothing reaches the farm books.
+- Shown in the top bar as **ERP preview** for Management only; it needs a farm login on the phone.
+- Real modules replace parts of it one by one as they are built into the app.

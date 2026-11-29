@@ -1880,10 +1880,10 @@ Object.assign(I18N.ta,{thTitle:'தீம்',thColour:'நிறம்',acc_nav
  pd_wt:'உடல் எடை பதிவு, சீர்மை',pd_health:'தடுப்பூசி, மருந்து அட்டவணை',pd_silo:'சைலோ எடை, தீவன நிரப்பல்',pd_batch:'மந்தைகள், இடமாற்றம், கோழி விற்பனை',pd_sop:'விற்பனை ஆர்டர் கணிப்பு – இடம் வாரியாக முட்டை திட்டம்',
  pd_track:'பணியாளர் நடமாட்டம், பணி இடங்கள்',pd_hr:'தொழிலாளர், வருகை, முன்பணம், சம்பளம்',pd_duty:'உங்கள் பணியை தொடங்கவும் முடிக்கவும்',pd_pnl:'நாள், மந்தை, பேட்ச் வாரியாக லாப நஷ்டம்',pd_settings:'பண்ணை, மந்தைகள், பயனர், ஆப் அமைப்புகள்',sortHint:'வரிசைப்படுத்த தலைப்பை தொடவும்'});
 /* the three businesses, side by side in the header */
-function modsRender(here){const m=$('#mods');if(!m)return;const fm=S.user&&S.user.mill&&HOSTED(),vh=S.user&&(S.user.role==='admin'||S.user.veh)&&HOSTED();
+function modsRender(here){const m=$('#mods');if(!m)return;const fm=S.user&&S.user.mill&&HOSTED(),vh=S.user&&(S.user.role==='admin'||S.user.veh)&&HOSTED();const erp=S.user&&S.user.role==='admin'&&HOSTED();
   if(!S.user||(!fm&&!vh)){m.hidden=true;m.innerHTML='';document.body.classList.remove('hasmods');return}m.hidden=false;document.body.classList.add('hasmods');
-  try{localStorage.setItem('lf-mods',JSON.stringify({fm:!!fm,vh:!!vh,lang:LANG}))}catch(e){}
-  m.innerHTML=`<a href="./" class="${here==='layer'?'on':''}" id="lyLink">${IC.hen}<span>${t('nav_layer')}</span></a>${fm?`<a href="feedmill/" id="fmLink">${IC.wheat}<span>${t('nav_fm')}</span></a>`:''}${vh?`<a href="vehicles/" id="vhLink">${IC.truck}<span class="ll">${t('nav_vh')}</span><span class="sl">${t('nav_vhS')}</span></a>`:''}`}
+  try{localStorage.setItem('lf-mods',JSON.stringify({fm:!!fm,vh:!!vh,erp:!!erp,lang:LANG}))}catch(e){}
+  m.innerHTML=`<a href="./" class="${here==='layer'?'on':''}" id="lyLink">${IC.hen}<span>${t('nav_layer')}</span></a>${fm?`<a href="feedmill/" id="fmLink">${IC.wheat}<span>${t('nav_fm')}</span></a>`:''}${vh?`<a href="vehicles/" id="vhLink">${IC.truck}<span class="ll">${t('nav_vh')}</span><span class="sl">${t('nav_vhS')}</span></a>`:''}${erp?`<a href="erp/" id="erpLink"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg><span>ERP preview</span></a>`:''}`}
 /* page header: where you are, what the page is for, today's date */
 function pgHead(v){const h=$('#pgHead');if(!h)return;if(!v||!NAVINFO[v]){h.innerHTML='';h.hidden=true;return}h.hidden=false;
   const g=NAVGROUPS.find(x=>x[2].includes(v)),r=role(),ti=t(v==='entry'&&r!=='sup'?'nav_verify':NAVINFO[v][1]),d=t(v==='entry'&&r==='sup'?'pd_entrySup':'pd_'+v);
