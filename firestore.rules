@@ -14,6 +14,7 @@ service cloud.firestore {
     function isMgmt()    { return layer() == 'admin'; }
     function isLayer()   { return layer() in ['sup', 'chk', 'admin']; }
     function isOffice()  { return layer() in ['chk', 'admin']; }
+    function isTrd()     { return layer() in ['lift', 'drv', 'chk', 'admin']; }
     // P&L: Management, plus users Management has given P&L access to
     function canPnl()    { return isMgmt() || (isStaff() && me().get('pnl', false) == true); }
     function isHR()      { return layer() in ['hr', 'chk', 'admin']; }
@@ -109,6 +110,18 @@ service cloud.firestore {
                                                    && (!(request.resource.data.state in ['Posted', 'Hold']) || isMgmt()))
                                                || (isOffice() && resource.data.state == 'Posted' && !('pay' in resource.data)
                                                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pay'])); }
+    // trading: lifting supervisor and drivers enter from the app; the trading office confirms rates and settles trips
+    match /settings/trade      { allow read: if isTrd(); allow write: if isOffice(); }
+    match /trd/{id}            { allow read: if isTrd();
+                                 allow create: if isTrd() && ((request.resource.data.type in ['tin', 'pur'] && request.resource.data.state == 'To confirm')
+                                                              || (request.resource.data.type == 'load' && request.resource.data.state == 'Open')
+                                                              || (request.resource.data.type == 'sale' && request.resource.data.state == 'Posted'));
+                                 allow update: if (isTrd() && resource.data.type == 'load' && resource.data.state == 'Open' && request.resource.data.state in ['Open', 'Returned'])
+                                               || (isOffice() && resource.data.state in ['To confirm', 'Returned'])
+                                               || (isOffice() && resource.data.type == 'pur' && resource.data.state == 'Confirmed' && !('pay' in resource.data)
+                                                   && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pay']))
+                                               || isMgmt();
+                                 allow delete: if isMgmt(); }
     // running numbers (GE27/1, GI27/1, PAY27/1)
     match /seq/{id}            { allow read, write: if isStaff(); }
   }

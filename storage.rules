@@ -27,6 +27,9 @@ service firebase.storage {
     match /pur/{rest=**} { allow read: if staff() && role() in ['chk', 'admin'];
                            allow write: if staff() && role() in ['chk', 'admin'] && request.resource.size < 10 * 1024 * 1024
                                            && request.resource.contentType.matches('image/.*|application/pdf'); }
+    // trading photos (lifting, driver sale bills): trading staff and office
+    match /trd/{rest=**} { allow read: if staff() && role() in ['lift', 'drv', 'chk', 'admin'];
+                           allow write: if staff() && role() in ['lift', 'drv', 'chk', 'admin'] && photoOk(); }
     // Aadhaar cards: HR and Management only
     match /aadhaar/{rest=**} { allow read, write: if staff() && role() in ['hr', 'chk', 'admin'] && (request.resource == null || photoOk()); }
   }

@@ -82,3 +82,10 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - GRN: invoice PDF/photo (Storage pur/**, 10 MB; with storage off only a photo is accepted), bill vs received qty, invoice rate, discount %, GST %, storage (FM: Godown/Feed mill; LY: Layer store/Godown).
 - PV (Management): pass → PV27/n, plus DN27/n or CN27/n for (invoice − received × PO rate). Feed mill lines whose product exists in fm_items post to fm_led (dest G/M) at PO rate less discount. Hold → back to GRN with reason, resubmit.
 - Payable = accepted value → Office payments; vendor ledger in Egg direct sales → Party ledger (also covers approved raw-material gate purchases).
+
+## Trading (v107) — step 3 of the HenKart merge
+- New layer roles: `lift` (Lifting supervisor) and `drv` (Driver, sales); PIN login like supervisors. Settings → Users → Layer role. Office (chk) and Management get Trading office; Management also sees both phone screens.
+- Collection `trd`: tin TI27/n (farm shed → mandal), pur EP27/n (egg vendor → mandal) → Trading office rate confirmation (paper − cutting per size, value net of wastage) → Confirmed. Egg purchases flow to Office payments and the vendor ledger.
+- Driver: load LD27/n (mandal, vehicle, trays by size, cash advance, km) → sales SB27/n (customer, size, trays, paper rate ₹/100 − minus + plus paise, empty trays, cash, photo) with customer OTP → load return (egg trays, empty trays, diesel, other, cash handed) → office settles (short/excess).
+- settings/trade: mandals (default Mandal, Sivakasi, Kovilpatti, Kerala, WB), customers (mandal, mobile, opening balance and trays), egg vendors. Customer balance, ageing 0–7/8–15/16–30/30+, trays with customer, depot stock per mandal.
+- OTP: /api/sms-otp (netlify/functions/sms-otp.mjs), stateless HMAC bound to the sale figures, 10-minute expiry. Netlify env: SMS_PROVIDER (msg91 | fast2sms | textlocal | generic), SMS_API_KEY, SMS_SENDER, SMS_TEMPLATE_ID, SMS_TEXT (exact DLT text with {otp} {name} {eggs} {trays} {cash} {empty}), optional SMS_OTP_SECRET. Until set, drivers save "without OTP" with a reason and Management marks them checked.
