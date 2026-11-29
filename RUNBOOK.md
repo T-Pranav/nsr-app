@@ -111,3 +111,9 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - HenKart reports run in the HenKart tab from frmtrialbal1.aspx / frmstockstmt1.aspx in a hidden frame; Excel export (Format=EXCELOPENXML) read in the browser. Saved as henkart_data_<date>.json (hkExport:1): sub-ledger trial balance per branch (9008, 4101, 4102, 2002, 7101) and stock statement per branch, as on 29 Nov 2026.
 - NSR → Masters → Import HenKart file: writes mst/hkbal_<branch>, mst/hkstk_<branch>, mst/hkinfo. acEntries posts "HenKart balance b/f" per branch (division by branch: 9008 Office, 4101/4102 Layer, 2001/2002 Feed mill, 7101 Trading); HenKart's own TB difference (₹24,80,82,195.80 Dr short, as in HenKart's company TB) goes to head hkdiff "HenKart TB difference (suspense)". hkStock adds HenKart closing stock (qty, rate) per branch as opening.
 - HenKart CA/BA accounts map to the cash/bank books; do not also enter opening cash/bank in Accounts → Opening when the HenKart file is loaded.
+
+## v117 — HenKart vouchers (1 Apr – 29 Nov 2026)
+- Masters → Import HenKart file accepts `henkart_vouchers_*.json` (`hkExport:2`): every Day Book line per branch, opening balances on 1 Apr (worked out as HenKart's 29 Nov closing TB minus the year's entries), the closing TB and party names.
+- Lines go to the `hkgl` collection (one doc per branch per month, ≤3,500 lines each); openings to `mst/hkop_<branch>`; summary to `mst/hkinfo2`.
+- Accounts books use opening + vouchers for those branches instead of the closing balances b/f. Masters shows a closing check (accounts matching HenKart's TB); tested 1,113/1,113.
+- Source report: HenKart Books → Day Book (frmbooks1.aspx, BR002D). The General Ledger report leaves out cash, bank and GST accounts for 9008, so it is not used.

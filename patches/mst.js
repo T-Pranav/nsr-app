@@ -25,12 +25,12 @@ function msCols(k){const it=msLk('itemTypes');switch(k){
  case 'godowns':return [[L2('Code','குறி'),r=>r.c],[L2('Godown','கிடங்கு'),r=>r.n],[L2('Branch','கிளை'),r=>r.b]];
  default:return [[L2('Code','குறி'),r=>r.c],[L2('Name','பெயர்'),r=>r.n]]}}
 
-V.mst={mount(el){this.el=el;msWatch();this.draw()},update(){},
+V.mst={mount(el){this.el=el;msWatch();if(typeof hkgWatch==='function'&&lpOff())hkgWatch();this.draw()},update(){},
 draw(){const el=this.el||$('#view'),k=MS.tab,R=msRows(k),q=MS.q.trim().toUpperCase(),mg=lpMg(),cols=msCols(k),meta=MS.docs[k]||{};
  const F=q?R.filter(r=>(r.c+' '+r.n+' '+cols.slice(2).map(c=>c[1](r)).join(' ')).toUpperCase().includes(q)):R;
  const empty=!Object.keys(MS.docs).length;
  el.innerHTML=`<div class="card"><h2>🗂️ ${L2('Masters','மாஸ்டர்கள்')}</h2><div class="muted">${L2('Accounts, groups, items, vendors, flocks and other masters from HenKart – one list for every module.','HenKart மாஸ்டர்கள் – அனைத்து பகுதிகளுக்கும் ஒரே பட்டியல்.')}</div>
- ${empty?`<div class="alert a" style="margin-top:8px">${L2('No masters yet.','மாஸ்டர்கள் இல்லை.')} ${mg?L2('Import the HenKart masters file below.','கீழே HenKart கோப்பை இறக்கவும்.'):L2('Management imports them.','நிர்வாகம் இறக்கும்.')}</div>`:''}
+ ${MS.docs.hkinfo2&&typeof hkVerify==='function'?(()=>{const v=hkVerify();return `<div class="alert ${v.bad?'a':''}" style="margin-top:8px">${L2('HenKart vouchers','HenKart வவுச்சர்கள்')}: ${(MS.docs.hkinfo2.lines||0).toLocaleString('en-IN')} ${L2('ledger lines to','வரிகள்')} ${esc(MS.docs.hkinfo2.asOf||'')} · ${L2('closing check','இறுதி சரிபார்ப்பு')}: <b>${v.ok}/${v.n}</b> ${L2('accounts match HenKart','கணக்குகள் பொருந்துகின்றன')}${v.bad?` · ${v.bad} ${L2('differ','வேறுபடுகின்றன')} (${esc(v.sample.join(', '))})`:' ✓'}</div>`})():''}${empty?`<div class="alert a" style="margin-top:8px">${L2('No masters yet.','மாஸ்டர்கள் இல்லை.')} ${mg?L2('Import the HenKart masters file below.','கீழே HenKart கோப்பை இறக்கவும்.'):L2('Management imports them.','நிர்வாகம் இறக்கும்.')}</div>`:''}
  ${mg?`<div class="row" style="margin-top:8px;align-items:center"><label class="ghost btn" style="cursor:pointer">⬆️ ${L2('Import HenKart file (.json)','HenKart கோப்பு இறக்கு')}<input type="file" id="msFile" accept=".json,application/json" style="display:none"></label><small class="muted">${(MS.docs.accounts&&MS.docs.accounts.src)?esc(MS.docs.accounts.src):''}</small></div>`:''}
  <div class="tabs" style="margin-top:10px;flex-wrap:wrap">${MSTYPES.map(([t2,l])=>`<button data-mst="${t2}" class="${k===t2?'on':''}">${l} <small>${msRows(t2).length||''}</small></button>`).join('')}</div></div>
  <div class="card"><div class="row" style="align-items:flex-end"><div style="flex:3"><label class="f">${L2('Search','தேடு')}</label><input id="msQ" value="${esc(MS.q)}" placeholder="${L2('code or name','குறி அல்லது பெயர்')}"></div>${mg?`<div><button id="msAdd">＋ ${L2('Add','சேர்')}</button></div>`:''}</div>
@@ -58,6 +58,15 @@ async save(){if(!lpMg())return;const k=MS.tab,e=MS.edit,c=($('#msC').value||'').
    if(i>=0)rows[i]=o;else rows.push(o);rows.sort((a,b)=>a.c.localeCompare(b.c,'en',{numeric:true}));tx.set(ref,{...d,rows,ts:Date.now(),by:S.user.name})});
   if(typeof audit==='function')audit('master',k+':'+c,n);MS.edit=null;toast(L2('Saved','சேமிக்கப்பட்டது'));this.draw()}catch(er){toast(er.message||String(er))}},
 async imp(file){if(!file||!lpMg())return;let m;try{m=JSON.parse(await file.text())}catch(e){return toast(L2('Not a valid file','சரியான கோப்பு இல்லை'))}
+ if(m.hkExport===2){/* HenKart ledgers: opening balances 1 Apr + every GL and sub-ledger entry, per branch */
+  if(!confirm(L2('Load HenKart vouchers from 1 April to ','HenKart வவுச்சர்களை ஏற்றவா? ')+(m.asOf||'')+L2('? This replaces earlier HenKart vouchers and balances in NSR.','')))return;
+  try{const ts=Date.now(),by=S.user.name;let n=0,docs=0;
+   const old=await db.collection('hkgl').get();for(const d of old.docs)await db.collection('hkgl').doc(d.id).delete();
+   for(const [br,rows] of Object.entries(m.op||{}))await lpPut('mst','hkop_'+br,{br,asOf:'2026-04-01',rows,ts,by});
+   for(const br of Object.keys(m.da||{})){const L=m.da[br]||[];const by_m={};L.forEach(x=>{const k=String(x[1]).slice(0,7);(by_m[k]=by_m[k]||[]).push(x)});
+    for(const [mo,arr] of Object.entries(by_m)){for(let i=0;i<arr.length;i+=3500){const part=arr.slice(i,i+3500).map(x=>x.map(v=>String(v==null?'':v).replace(/\|/g,'/')).join('|'));await lpPut('hkgl',br+'_'+mo+'_'+(i/3500),{br,mo,lines:part,ts});docs++;n+=part.length}}}
+   await lpPut('mst','hkinfo2',{asOf:m.asOf,pulled:m.pulled,branches:Object.keys(m.da||{}),lines:n,docs,ts,by,names:m.names||{},cl:Object.fromEntries(Object.entries(m.cl||{}).map(([b,r])=>[b,r]))});
+   if(typeof audit==='function')audit('master','henkart vouchers',n+' lines');toast(L2('HenKart vouchers loaded: ','HenKart வவுச்சர்கள்: ')+n.toLocaleString('en-IN')+L2(' ledger lines',' வரிகள்'))}catch(e){toast('Import failed: '+(e.message||e.code||e))}return this.draw()}
  if(m.hkExport){/* full HenKart export: balances per branch (sub-ledger trial balance) and stock per godown, plus masters when included */
   if(!confirm(L2('Load HenKart balances and stock as on ','HenKart இருப்புகளை ஏற்றவா? ')+(m.asOf||'')+L2('? Earlier HenKart balances in NSR are replaced.','')))return;
   try{const ts=Date.now(),by=S.user.name,src='HenKart · '+(m.pulled||'');
