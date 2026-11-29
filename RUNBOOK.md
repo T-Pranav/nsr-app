@@ -45,3 +45,10 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - The template has a DOCUMENT header and 5 body variables: date, production trays, production %, mortality, closing birds.
 - Numbers and the on/off switch are set in the app: Settings → WhatsApp daily report (Management). The log is kept in Firestore `wa/<date>`.
 - It sends when the last shed of the day is verified and posted, once per date. Management can resend from Settings.
+
+## Feed mill gate and purchase approval
+- Feed mill → **Gate & approval**. Save 1 (gate entry): product, vendor, vehicle no., slip net weight, photos of vehicle with number plate, invoice, weighment slip and visual inspection (1–3), then Pass or Reject. Save 2 (unloading): Full / Part load and two after-unloading photos.
+- Register: the mill admin (or Management) enters the bill price per kg and sends it to Management.
+- Price approval: Management sees the load beside the last purchase of the same product (qty, rate, date, vendor) and approves or sends back. Approval adds a normal purchase entry (`fm_led/ge_<no>`), so stock and value update.
+- Numbers: GE + financial year + running number (GE27/1), counter in `fm_cfg/gateSeq`. Entries in `fm_gate`, photos in Storage `gate/<no>/`.
+- Who: anyone with Feed mill access can do gate and unloading; price entry needs Feed mill admin or Management; approval needs Management.

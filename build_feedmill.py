@@ -142,6 +142,24 @@ rep("<button data-a=\"csvstock\">Export CSV</button></div>\n <div class=\"sc\"><
 rep("<td>${x.sl?f2(x.sl):'–'}</td><td><b>${f2(x.m)}</b></td>","<td>${x.sl?f2(x.sl):'–'}</td><td>${x.adj?(x.adj>0?'+':'')+f2(x.adj):'–'}</td><td><b>${f2(x.m)}</b></td>")
 rep("}).join('')||'<tr><td colspan=13>No items</td></tr>'}</table></div>\n <h2>Add item</h2>","}).join('')||'<tr><td colspan=14>No items</td></tr>'}</table></div>\n ${scHist()}\n <h2>Add item</h2>")
 rep("function buy(){const L=Object.keys(S.led).filter(k=>S.led[k].type!=='S'&&","function buy(){const L=Object.keys(S.led).filter(k=>S.led[k].type!=='S'&&S.led[k].type!=='A'&&")
+
+# Mill gate: gate entry (photos, pass/reject) → unloading → bill price → Management approval → purchase entry
+rep("function regv(){",open('patches/gate.js').read()+"\nfunction regv(){")
+rep("const S={items:{},days:{},led:{},reg:{},cfg:{}}","const S={items:{},days:{},led:{},reg:{},cfg:{},gate:{}}")
+rep("sub('cfg','cfg');sub('rmin','rmin')}","sub('cfg','cfg');sub('rmin','rmin');sub('gate','gate')}")
+rep("const NAV=[['dash','Dashboard'],['mon','Monitor'],['silo','Silos'],","const NAV=[['dash','Dashboard'],['gate','Gate & approval'],['mon','Monitor'],['silo','Silos'],")
+rep("const TT={dash:['Dashboard','Stock, consumption and alerts at a glance'],","const TT={dash:['Dashboard','Stock, consumption and alerts at a glance'],gate:['Gate & approval','Gate entry with photos, unloading, bill price and Management approval'],")
+rep("const IC={silo:","const IC={gate:'<path d=\"M1 16V7h12v9\"/><path d=\"M13 10h5l4 4v2h-9\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/>',silo:")
+rep("const v={dash:()=>monBanner()+dash(),mon:monv,silo:silov,","const v={dash:()=>monBanner()+dash(),gate:gatev,mon:monv,silo:silov,")
+rep("await fmLoad(B+'firebase-firestore-compat.js');","await fmLoad(B+'firebase-firestore-compat.js');try{await fmLoad(B+'firebase-storage-compat.js')}catch(e){}")
+rep("@media(min-width:861px){.fmmob{display:none!important}}","@media(min-width:861px){.fmmob{display:none!important}}"
+ ".gseg{margin-bottom:14px}.gpan{max-width:560px;display:flex;flex-direction:column;gap:10px}.gpan label{display:flex;flex-direction:column;gap:4px;font-weight:600}"
+ ".gph{border:2px dashed var(--bd2);border-radius:12px;padding:10px 12px;cursor:pointer;display:grid!important;grid-template-columns:1fr auto;gap:6px;align-items:center}.gph.ok{border-style:solid;border-color:var(--ac)}.gph b{font-size:12px;color:var(--mu)}.gph.ok b{color:var(--ac)}.gph img{grid-column:1/-1;max-height:170px;width:100%;object-fit:cover;border-radius:8px}"
+ ".gbtn{gap:8px}.gbtn button{flex:1;padding:12px}button.bad{background:var(--bad);color:#fff;border-color:var(--bad)}.gwide{width:100%;padding:14px;font-size:15px}.gnote{color:var(--mu)}"
+ ".gkv{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:var(--sf2);border-radius:10px;padding:10px 12px}"
+ ".gchip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;background:var(--sf2)}.gchip.ok{background:var(--okbg);color:var(--ac)}.gchip.wn{background:var(--wnbg);color:var(--wn)}.gchip.bad{background:var(--badbg);color:var(--bad)}"
+ ".ggal{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}.ggal a{text-decoration:none;color:var(--mu)}.ggal img{width:100%;height:100px;object-fit:cover;border-radius:8px;border:1px solid var(--bd);display:block}.ggal small{font-size:11.5px}"
+ ".gapr{margin-bottom:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}.g3>div{background:var(--sf2);border-radius:10px;padding:10px}.g3 small{display:block;color:var(--mu)}.g3 b{display:block;font-size:16px}.gbad{color:var(--bad)}.gwn{color:var(--wn)}.gok{color:var(--ac)}@media(max-width:760px){.g3{grid-template-columns:1fr}}")
 os.makedirs('app/feedmill',exist_ok=True)
 try:
   _UPD=UPD.replace('__SWPATH__','../sw.js');_V2=re.search(r"nsr-v\d+",open('static/sw.js').read()).group(0)
