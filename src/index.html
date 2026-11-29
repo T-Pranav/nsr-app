@@ -766,6 +766,7 @@ body.hkmode .hkbb button,body.hkmode .hktb button{border-radius:8px!important;bo
 body.hkmode .hkbb button:hover,body.hkmode .hktb button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(240,90,40,.35)!important}
 body.hkmode .lp-t th{font:700 12px Manrope,sans-serif!important;letter-spacing:.3px}body.hkmode .lp-t tr{transition:background .12s}body.hkmode .lp-t tr:hover td{background:#fff6f1}
 body.hkmode #view>*{animation:hkin .22s ease}@keyframes hkin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+body.hkmode .hkhome1{grid-template-columns:1fr 1fr;max-width:1100px}body.hkmode .hkhello{background:#fff;border-radius:14px;box-shadow:0 6px 22px rgba(38,33,113,.09)}body.hkmode .hkhello p{padding:6px 16px 16px;margin:0;color:#4a4a6a;font:600 14px Manrope,sans-serif}
 @media(max-width:900px){body.hkmode .hkkids{visibility:visible;opacity:1;transform:none;display:none}body.hkmode .hkgrp.open>.hkkids{display:block}}
 html.embed body.hkmode{background:#fcfaed!important}html.embed body.hkmode #pgHead{display:none!important}body.hkmode .hksec button{background:#fff!important;color:#262171!important;border:0!important;min-height:22px!important;padding:2px 14px!important;font:12px Verdana,sans-serif!important;box-shadow:none!important}
 body.hkmode .hkbb button{background:#e8603a!important;color:#fff!important;border:1px solid #ffb79a!important;border-radius:0!important;min-height:28px!important;padding:3px 18px!important;font:13px Verdana,sans-serif!important;box-shadow:none!important}body.hkmode .hkbb button:hover{background:#f05a28!important}
@@ -3065,6 +3066,7 @@ const HKLIVE={RT010:'trade:conf',RT011:'trade:conf',RT008:'trade:sales',RT009:'t
  FT028:'../feedmill/',GT004:'../feedmill/',FT006:'../feedmill/',FT020:'../feedmill/',FT030:'../feedmill/',FT001:'../feedmill/',FT002:'../feedmill/',FT003:'../feedmill/',FT019:'../feedmill/'};
 
 
+
 /* ================= HENKART SCREENS: same menus, codes and fields as HenKart, running live on NSR data =================
    #hk:DIV            → that division's HenKart menu (Masters / Transactions / Custom Reports)
    #hk:DIV:CODE       → the screen (list ⇄ form for transactions and masters, filters → report for Custom Reports)
@@ -3193,8 +3195,7 @@ menu(dk){const D=HKD.div.find(x=>x[0]===dk)||HKD.div[0];const wf=[];
  if(typeof V!=='undefined'&&V.pay&&dk==='INT'){const n=V.pay.rows().filter(r=>!r.pay).length;if(n)wf.push(['#pay',L2('Payments due','செலுத்த வேண்டியவை'),n])}
  const info=[[L2('Accounts','கணக்குகள்'),msRows('accounts').length],[L2('Items','பொருட்கள்'),msRows('items').length],[L2('Vendors','விற்பனையாளர்'),msRows('vendors').length]];const lv=t=>(typeof HKLIVE!=='undefined'&&HKLIVE[t]&&!HKLIVE[t].startsWith('../'))?'#'+HKLIVE[t]:null;
  const tree=(n,depth)=>Array.isArray(n)?n.map(s=>{const i=s.indexOf(' '),c=s.slice(0,i),nm=s.slice(i+1);return `<a class="hkm" href="${lv(c)||'#hk:'+D[0]+':'+c}"><span>${esc(nm)}</span><small>${c}</small></a>`}).join(''):Object.entries(n).map(([k,v])=>/^_+$/.test(k)?tree(v,depth):`<div class="hkgrp"><div class="hkgh" tabindex="0"><span>${esc(k)}</span><b>▶</b></div><div class="hkkids">${tree(v,depth+1)}</div></div>`).join('');
- return `<div class="hkhome"><div class="hkcols2">${Object.entries(D[3]).map(([k,v])=>`<div class="hkmc"><div class="hksec"><span>${esc(k)}</span></div>${tree(v,0)}</div>`).join('')}</div>
- <div class="hkside"><div class="hksec"><span>Info</span></div>${info.map(([a,b])=>`<div class="hkm"><span>${a}</span><small>${b.toLocaleString('en-IN')}</small></div>`).join('')}
+ return `<div class="hkhome hkhome1"><div class="hkhello"><div class="hksec"><span>${esc(D[1])} · ${esc(D[2])}</span></div><p>${L2('Choose Masters, Transactions or Custom Reports at the top to open a screen.','மேலே மாஸ்டர், பரிவர்த்தனை அல்லது அறிக்கையை தேர்ந்தெடுக்கவும்.')}</p></div><div class="hkside"><div class="hksec"><span>Info</span></div>${info.map(([a,b])=>`<div class="hkm"><span>${a}</span><small>${b.toLocaleString('en-IN')}</small></div>`).join('')}
  <div class="hksec" style="margin-top:14px"><span>Work Flow</span></div>${wf.map(([h,n,c])=>`<a class="hkm" href="${h}"><span style="text-decoration:underline">${esc(n)}</span><small>${c}</small></a>`).join('')||`<div class="muted" style="padding:6px 10px">${L2('Nothing pending','நிலுவை இல்லை')}</div>`}</div></div>`},
 bindMenu(el){el.querySelectorAll('.hkgh').forEach(g=>g.onclick=e=>{const p=g.parentElement,o=p.classList.contains('open');p.parentElement.querySelectorAll(':scope>.hkgrp.open').forEach(x=>x.classList.remove('open'));if(!o)p.classList.add('open');e.stopPropagation()})},
 list(dk,code,info){const sp=hkSpec(code),D=Object.values(HK.docs).filter(d=>d.code===code&&d.div===dk).sort((a,b)=>(b.ts||0)-(a.ts||0)),q=HK.q.toUpperCase(),L=q?D.filter(d=>JSON.stringify(d.h).toUpperCase().includes(q)||String(d.no).includes(q)):D,show=(sp.f||[]).filter(f=>hkType(f)!=='auto').slice(0,4);
