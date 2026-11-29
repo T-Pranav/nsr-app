@@ -72,7 +72,7 @@ service cloud.firestore {
     match /fm_reg/{id}         { allow read: if isStaff(); allow write: if isMill(); }
     match /fm_led/{id}         { allow read: if isMill(); allow write: if isMill(); }
     match /fm_rmin/{id}       { allow read: if isStaff(); allow write: if isMill(); }
-    match /fm_cfg/{id}         { allow read: if isMill(); allow write: if isMill(); }
+    match /fm_cfg/{id}         { allow read: if isMill(); allow write: if isMill() && (id != 'vendors' || isMgmt()); }   // approved vendor list: Management only
     // mill gate entries: mill staff create and unload; a price can be set by the mill admin or Management;
     // only Management can approve, and an approved entry can no longer be changed
     match /fm_gate/{id}        { allow read: if isMill();

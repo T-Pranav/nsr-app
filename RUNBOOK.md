@@ -57,3 +57,4 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - `erp-preview/index.html` is copied to `/erp/`. It is the full merged-system trial (phone apps + web portal with all HenKart divisions) on sample data, saved only in that browser. Nothing reaches the farm books.
 - Shown in the top bar as **ERP preview** for Management only; it needs a farm login on the phone.
 - Real modules replace parts of it one by one as they are built into the app.
+- Approved vendors (Gate & approval → Approved vendors): Management keeps, per product, the vendors it may be bought from — Raw materials and Feed medicines from the feed mill item list, Farm medicine & vaccine typed in. Stored in `fm_cfg/vendors` (only Management can write it). The gate can only pick an approved vendor; approval refuses a vendor not on the list. Farm medicine/vaccine purchases are recorded but not added to feed mill stock.
