@@ -9,7 +9,7 @@
   if(mode==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=mode;
   document.documentElement.style.colorScheme=dark?'dark':'light';
   try{var tm=document.querySelector('meta[name=theme-color]');if(tm)tm.content=BAR}catch(e){}
-  var L={layer:ta?'லேயர்':'Layer',fm:ta?'தீவன ஆலை':'Feed mill',vh:ta?'அலுவலகம் · வாகனம்':'Office · Fleet'},SL={layer:L.layer,fm:L.fm,vh:ta?'அலுவலகம்':'Office',erp:'ERP'};L.erp='ERP preview';
+  var L={layer:ta?'லேயர்':'Layer',fm:ta?'தீவன ஆலை':'Feed mill',vh:ta?'அலுவலகம் · வாகனம்':'Office · Fleet'},SL={layer:L.layer,fm:L.fm,vh:ta?'அலுவலகம்':'Office',erp:'ERP'};L.erp='NSR ERP';
   var I={layer:'<circle cx="8.5" cy="7.5" r="2.6"/><path d="M6 10c-1.8 1.4-2.5 3.5-2 5.5.7 3 3.8 4.5 7 4.5 4.5 0 8-3 8-7.5 0-1.5-.4-2.7-1-3.7"/><path d="M11 9.5l2.5 1"/>',
     fm:'<path d="M12 21V8"/><path d="M12 8c-2.5 0-3.5-2-3.5-4 2.5 0 3.5 2 3.5 4zM12 8c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4z"/><path d="M12 13c-2.5 0-3.5-2-3.5-4 2.5 0 3.5 2 3.5 4zM12 13c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4z"/>',
     erp:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
