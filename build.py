@@ -93,6 +93,7 @@ _f=open('app/feedmill/index.html').read();open('app/feedmill/index.html','w').wr
 # Vehicles branch (loans, value, service and parts register)
 os.makedirs(out+'/erp',exist_ok=True)
 shutil.copy('erp-live/index.html',out+'/erp/index.html')
+shutil.copy('patches/hkdata.js',out+'/erp/hkdata.js')
 os.makedirs(out+'/vehicles',exist_ok=True)
 open(out+'/vehicles/index.html','w').write(open('vehicles-src/index.html').read().replace('</head>','<script src="../modbar.js"></script><link rel="stylesheet" href="../corp.css"></head>',1))
 shutil.copy('vehicles-src/sfparse.js',out+'/vehicles/sfparse.js')

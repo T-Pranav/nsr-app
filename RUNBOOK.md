@@ -99,3 +99,10 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - The trial (erp-preview, sample data) is removed. `erp-live/index.html` → app/erp/: header with division switch (All / Office / Feed mill / Layer / Trading), HenKart-style menu, each item opens the live screen in an iframe (`../?embed=1#view:tab[:dept]`; Feed mill and Fleet open their own apps).
 - Office and Management on a computer (≥1024 px) are taken to NSR ERP after login; "App view" switches back (localStorage nsr-classic=1, cleared when NSR ERP is opened). Phones keep the app.
 - Menu entries are filtered by the logged-in role (lf-mods.nav written by the app).
+
+## HenKart interface (v109)
+- NSR ERP (app/erp/) now looks and works like HenKart: company/branch/fiscal-year band, indigo menu bar with cascading Masters / Transactions / Custom Reports for the chosen division (Integration·Office 9008, Feed Mill 2002, Layer 4101, Trading 7101), NSR menu for NSR-only screens, Info + Work Flow on the home screen, welcome bar with Change Division / Logout. Our own code and logo; HenKart's code and assets are not copied.
+- Every HenKart screen code opens `#hk:DIV:CODE` (patches/hk.js, data in patches/hkdata.js): forms built from HenKart's field lists (read 28–29 Nov 2026), list ⇄ form, Save / Authorise / Delete / Clear / Print / Exit; Custom Reports with From/To + HenKart filters, View / Print / Excel. Collection `hk`.
+- Postings: stock ledger from GRN, issues, returns, transfers, physical stock, production, sales (hkStock); accounts from authorised PV, sales, returns and A/c vouchers (Dr/Cr grid, HenKart CA/BA accounts = cash/bank) (hkGL → acEntries).
+- HKLIVE maps HenKart codes that already have a fuller NSR screen (rate confirmation, daily report, direct sales, culls, manure, chicks PO/GRN/PV, feed mill gate/production).
+- Test: /tmp/tall.py opens all 416 menu entries.

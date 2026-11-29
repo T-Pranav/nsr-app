@@ -2,72 +2,70 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NSR ERP</title><link rel="icon" href="../icons/icon-192.png"><link rel="manifest" href="../manifest.json">
 <script>(function(){var ok=false;try{ok=!!(sessionStorage.getItem('lf-session')||(localStorage.getItem('lf-remember')==='1'&&localStorage.getItem('lf-session')))}catch(e){}if(!ok)location.replace('../');try{localStorage.removeItem('nsr-classic')}catch(e){}})();</script>
-<link rel="stylesheet" href="../corp.css">
+<script src="hkdata.js"></script>
 <style>
-:root{--navy:#14233a;--navy2:#1c3150;--red:#be1f2e;--gold:#c9a25b;--ink:#17202c;--muted:#64748b;--line:#e3e8ef;--soft:#eef2f8;--bg:#f4f6fa}
-*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:14px/1.45 "Manrope","Noto Sans Tamil",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
-.hd{display:flex;align-items:center;gap:16px;padding:0 18px;height:60px;background:var(--navy);color:#fff;flex-shrink:0;box-shadow:0 2px 12px rgba(0,0,0,.18);position:relative}
-.hd::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:160px;background:linear-gradient(90deg,var(--red),var(--gold))}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}.brand img{height:36px;background:#fff;border-radius:7px;padding:3px 6px}.brand b{font:800 18px "Manrope",sans-serif;letter-spacing:.3px}
-.divs{display:inline-flex;gap:2px;padding:3px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16)}
-.divs button{border:0;background:none;color:#cdd9e7;font:700 12.5px "Manrope",sans-serif;padding:7px 13px;border-radius:6px;cursor:pointer}.divs button:hover{background:rgba(255,255,255,.08);color:#fff}.divs button.on{background:#fff;color:var(--navy)}
-.sp{flex:1}.who{text-align:right;font-size:13px;line-height:1.25}.who small{display:block;color:#9fb1c7;font-size:11px}
-.hb{border:1px solid rgba(255,255,255,.25);background:none;color:#fff;border-radius:8px;padding:6px 10px;font:700 12px "Manrope",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}.hb:hover{background:rgba(255,255,255,.1)}
-.lang{display:inline-flex;border:1px solid rgba(255,255,255,.25);border-radius:8px;overflow:hidden}.lang button{border:0;background:none;color:#cdd9e7;font:700 12px sans-serif;padding:6px 9px;cursor:pointer}.lang button.on{background:#fff;color:var(--navy)}
-.pt{flex:1;display:flex;min-height:0}
-nav{width:262px;flex-shrink:0;overflow-y:auto;background:#fff;border-right:1px solid var(--line);padding:10px 10px 30px}
-nav i{display:block;font:800 10.5px "Manrope",sans-serif;letter-spacing:.09em;color:var(--muted);text-transform:uppercase;padding:14px 10px 6px;font-style:normal}
-nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:13.5px;cursor:pointer}
-nav a:hover{background:var(--soft)}nav a.on{background:var(--soft);color:var(--navy);font-weight:800;box-shadow:inset 3px 0 0 var(--red)}nav a small{color:var(--muted);font-weight:600;font-size:11px}
-main{flex:1;min-width:0;position:relative}iframe{border:0;width:100%;height:100%;display:block;background:var(--bg)}
-.ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);pointer-events:none}
-#msel{display:none}
-@media(max-width:900px){nav{display:none}#msel{display:block;margin:0 10px;max-width:46vw;padding:6px;border-radius:8px;border:0;font:600 13px sans-serif}.divs{display:none}.who{display:none}}
+:root{--ind:#262171;--org:#f05a28;--band:#c4ba95;--cream:#fcfaed;--ink:#1d1d3a}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:13px/1.4 Verdana,Tahoma,"Noto Sans Tamil",Arial,sans-serif;color:var(--ink);background:var(--cream);display:flex;flex-direction:column}
+.band{display:flex;align-items:center;gap:20px;background:var(--band);padding:10px 18px;flex-shrink:0}
+.band table{border-collapse:collapse;font:700 13.5px "Trebuchet MS",Verdana,sans-serif;color:#1b2a5c}.band td{padding:2px 8px 2px 0}
+.band .sp{flex:1}.band img{height:58px;background:#fff;border-radius:8px;padding:4px 8px}
+.band .dt{font:700 12px Verdana,sans-serif;color:#1b2a5c;text-align:right;line-height:1.8}.band .dt a{color:#1b2a5c;cursor:pointer;text-decoration:underline;margin-left:10px}
+.mb{display:flex;align-items:stretch;background:var(--ind);flex-shrink:0;position:relative;z-index:50;flex-wrap:wrap}
+.mb>div{position:relative}.mb>div>span{display:block;color:#fff;padding:7px 14px;cursor:pointer;font:15px "Trebuchet MS",Verdana,sans-serif;border-right:1px solid rgba(255,255,255,.35)}
+.mb>div:hover>span{background:var(--org)}
+.dd{display:none;position:absolute;top:100%;left:0;min-width:230px;background:var(--ind);box-shadow:3px 4px 10px rgba(0,0,0,.35)}
+.mb>div:hover>.dd{display:block}
+.dd .it{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.18);cursor:pointer;white-space:nowrap;font-size:13.5px}
+.dd .it:hover{background:var(--org)}.dd .it .ar{font-size:9px}.dd .it small{color:#b8bde8;font-size:10.5px}.dd .it:hover small{color:#fff}
+.dd .it>.dd{top:-1px;left:100%}.dd .it:hover>.dd{display:block}
+.divsel{margin-left:auto;display:flex;align-items:center;gap:6px;padding:0 10px;color:#fff;font-size:12px}.divsel select{font:12px Verdana;padding:3px;border-radius:3px}
+main{flex:1;min-height:0;position:relative;background:var(--cream)}iframe{border:0;width:100%;height:100%;display:block;background:var(--cream)}
+.ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;pointer-events:none}
+.ft{display:flex;align-items:center;gap:22px;border-top:2px solid #777;background:#fff;padding:6px 14px;font:700 13px "Trebuchet MS",Verdana,sans-serif;flex-shrink:0;flex-wrap:wrap}
+.ft b{color:#3a7d2c}.ft a{color:var(--ind);text-decoration:underline;cursor:pointer}.ft .sp{flex:1}
+.lang a{margin-left:6px}.lang a.on{text-decoration:none;color:var(--org)}
+@media(max-width:760px){.band img{height:40px}.band table{font-size:11.5px}.dd{position:fixed;left:0!important;right:0;top:auto;max-height:70vh;overflow:auto}.dd .it>.dd{position:static;box-shadow:none;padding-left:12px}}
 </style></head>
 <body>
-<div class="hd"><a class="brand" href="./"><img src="../brand/nsr-logo.png" alt="NSR"><b>NSR ERP</b></a>
- <div class="divs" id="divs"></div><select id="msel" aria-label="Menu"></select><span class="sp"></span>
- <div class="who" id="who"></div><div class="lang" id="lang"><button data-l="en">EN</button><button data-l="ta">தமிழ்</button></div>
- <a class="hb" id="classic" href="../" title="Phone-style app">📱 <span id="clT">App view</span></a><button class="hb" id="out">⎋ <span id="outT">Log out</span></button></div>
-<div class="pt"><nav id="nav" aria-label="Menu"></nav><main><div class="ld" id="ld">Loading…</div><iframe id="fr" title="NSR ERP"></iframe></main></div>
+<div class="band"><table><tr><td>COMPANY</td><td>:</td><td>NSR POULTRY FARMS</td></tr><tr><td>BRANCH</td><td>:</td><td id="br"></td></tr><tr><td>FISCAL YR</td><td>:</td><td>2026-2027</td></tr></table><span class="sp"></span>
+ <div class="dt"><span id="today"></span><br><a id="home">Home</a><a id="classic" href="../">App view</a></div><img src="../brand/nsr-logo.png" alt="NSR Poultry Farms"></div>
+<div class="mb" id="mb"></div>
+<main><div class="ld" id="ld">Loading…</div><iframe id="fr" title="NSR ERP"></iframe></main>
+<div class="ft"><span>WELCOME BACK &nbsp;- &nbsp;<b id="who"></b></span><a id="chg">Change Division / Unit / Year</a><span class="sp"></span><span class="lang">Language <a data-l="en">English</a> <a data-l="ta">தமிழ்</a></span><a id="out">Logout</a></div>
 <script>
 var M={};try{M=JSON.parse(localStorage.getItem('lf-mods')||'{}')}catch(e){}
-var LANG=M.lang||'en',DIV='ALL';try{DIV=localStorage.getItem('erp-div')||'ALL'}catch(e){}
-var T=function(en,ta){return LANG==='ta'&&ta?ta:en};
-/* menu: [key, English, Tamil, target]. A target with # opens that live screen of the NSR app; mod: needs that module */
-var NAV=[
- ['*','Today','இன்று',[['cf','Live cash flow','பண ஓட்டம்','acc:cf'],['apv','Purchase vouchers · approve','கொள்முதல் ஒப்புதல்','pur:pv'],['asv','Egg sales vouchers · approve','விற்பனை ஒப்புதல்','sales:sv'],['arc','Trading rate confirmation','வர்த்தக விலை உறுதி','trade:conf'],['pay','Payments to suppliers','விற்பனையாளர் பணம்','pay'],['home','Farm dashboard','பண்ணை டாஷ்போர்டு','home']]],
- ['OFF','Office · accounts','அலுவலகம் · கணக்குகள்',[['vch','Vouchers','வவுச்சர்கள்','acc:vch'],['day','Day book','நாள் புத்தகம்','acc:day'],['led','Ledger','லெட்ஜர்','acc:led'],['tb','Trial balance','இருப்பு நிலை','acc:tb'],['pl','Profit & loss by division','பிரிவு லாப நஷ்டம்','acc:pl'],['plg','Party ledger','நபர் கணக்கு','sales:led'],['pay2','Payments','பணம் செலுத்துதல்','pay'],['mst','Masters (from HenKart)','மாஸ்டர்கள்','mst'],['aset','Opening & account mapping','தொடக்கம் & இணைப்பு','acc:set']]],
- ['OFF','Office · fleet','அலுவலகம் · வாகனம்',[['flt','Vehicles, trips, service','வாகனங்கள்','../vehicles/','vh']]],
- ['FM','Feed mill','தீவன ஆலை',[['fm','Production, formulas & stock','உற்பத்தி & இருப்பு','../feedmill/','fm'],['fmg','Raw material gate & approval','மூலப்பொருள் கேட் & ஒப்புதல்','../feedmill/#gate','fm'],['fpo','Purchase order','கொள்முதல் ஆணை','pur:po:FM'],['fgr','GRN','GRN','pur:grn:FM'],['fpv','Purchase voucher','கொள்முதல் வவுச்சர்','pur:pv:FM'],['fst','Store received','பெற்ற இருப்பு','pur:stk:FM'],['lven','Approved vendors','அங்கீகரித்த விற்பனையாளர்','lven']]],
- ['LY','Layer','லேயர்',[['rep','Daily report','தினசரி அறிக்கை','report'],['ent','Verify shed entries','ஷெட் பதிவு சரிபார்ப்பு','entry'],['sum','Summary','சுருக்கம்','summary'],['ana','Analysis','பகுப்பாய்வு','analysis'],['frep','Flock report','மந்தை அறிக்கை','frep'],['bat','Batches & batch P&L','பேட்ச் & லாப நஷ்டம்','batch'],['pnl','Daily P&L','தினசரி லாப நஷ்டம்','pnl'],['lso','Egg direct sales','முட்டை நேரடி விற்பனை','sales:so'],['lcs','Culls & manure sale','கல்ஸ் & எரு','lsale'],['sop','Sales plan','விற்பனை திட்டம்','sop'],['lpo','Purchase · PO / GRN / PV','கொள்முதல்','pur:po:LY'],['gate','Gate entry','கேட் பதிவு','gate'],['hlt','Vaccine & health','தடுப்பூசி','health'],['wt','Body weights','உடல் எடை','wt'],['silo','Silos','சைலோ','silo']]],
- ['TR','Trading','வர்த்தகம்',[['tconf','Rate confirmation','விலை உறுதி','trade:conf'],['trip','Trips & driver cash','பயணம் & பணம்','trade:trip'],['tsal','Egg sales','முட்டை விற்பனை','trade:sales'],['tcus','Customer dues & ageing','நிலுவை','trade:cust'],['tstk','Depot stock','டிப்போ இருப்பு','trade:stk'],['tmst','Customers, vendors, mandals','மாஸ்டர்','trade:mst'],['tlift','Lifting supervisor screen','லிஃப்டிங் திரை','tlift'],['tdrv','Driver screen','ஓட்டுநர் திரை','tdrv']]],
- ['*','People','பணியாளர்கள்',[['hr','HR · attendance & wages','மனிதவளம்','hr'],['trk','Staff movement','நடமாட்டம்','track']]],
- ['*','Admin','நிர்வாகம்',[['set','Settings & users','அமைப்புகள் & பயனர்கள்','settings']]]];
-var DIVS=[['ALL','All divisions','அனைத்து பிரிவுகள்'],['OFF','Office','அலுவலகம்'],['FM','Feed mill','தீவன ஆலை'],['LY','Layer','லேயர்'],['TR','Trading','வர்த்தகம்']];
-var allow=M.nav||[];
-function ok(it){var t=it[3];if(it[4])return !!M[it[4]];if(t.indexOf('../')===0)return true;return allow.indexOf(t.split(':')[0])>=0}
+var LANG=M.lang||'en',DK='INT';try{DK=localStorage.getItem('erp-dk')||'INT'}catch(e){}
+var allow=M.nav||[],T=function(en,ta){return LANG==='ta'&&ta?ta:en};
+/* NSR screens that HenKart does not have (daily layer entry, trading app, dashboards, approvals) */
+var NSR=[[T('Today','இன்று'),[['acc:cf','Live cash flow'],['pur:pv','Purchase vouchers · approve'],['sales:sv','Egg sales vouchers · approve'],['trade:conf','Trading rate confirmation'],['pay','Payments to suppliers'],['home','Farm dashboard']]],
+ [T('Accounts (NSR)','கணக்குகள்'),[['acc:vch','Vouchers'],['acc:day','Day book'],['acc:led','Ledger'],['acc:tb','Trial balance'],['acc:pl','P&L by division'],['sales:led','Party ledger'],['mst','Masters (HenKart import)'],['acc:set','Opening & account mapping']]],
+ [T('Layer (NSR)','லேயர்'),[['report','Daily report'],['entry','Verify shed entries'],['summary','Summary'],['analysis','Analysis'],['frep','Flock report'],['batch','Batches & batch P&L'],['pnl','Daily P&L'],['sales:so','Egg direct sales'],['lsale','Culls & manure sale'],['sop','Sales plan'],['pur:po:LY','Purchase · PO / GRN / PV'],['gate','Gate entry'],['health','Vaccine & health'],['wt','Body weights'],['silo','Silos']]],
+ [T('Feed mill (NSR)','தீவன ஆலை'),[['../feedmill/','Production, formulas, stock, gate'],['pur:po:FM','Purchase · PO / GRN / PV'],['lven','Approved vendors']]],
+ [T('Trading (NSR)','வர்த்தகம்'),[['trade:conf','Rate confirmation'],['trade:trip','Trips & driver cash'],['trade:sales','Egg sales'],['trade:cust','Customer dues & ageing'],['trade:stk','Depot stock'],['trade:mst','Customers, vendors, mandals'],['tlift','Lifting supervisor screen'],['tdrv','Driver screen']]],
+ [T('Office (NSR)','அலுவலகம்'),[['../vehicles/','Fleet · vehicles, trips, service'],['hr','HR · attendance & wages'],['track','Staff movement'],['settings','Settings & users']]]];
+function ok(t){if(t.indexOf('../feedmill')===0)return !!M.fm;if(t.indexOf('../vehicles')===0)return !!M.vh;return allow.indexOf(t.split(':')[0])>=0}
 function url(t){return t.indexOf('../')===0?t:'../?embed=1#'+t}
-function groups(){return NAV.filter(function(g){return g[0]==='*'||DIV==='ALL'||g[0]===DIV}).map(function(g){return [g,g[3].filter(ok)]}).filter(function(x){return x[1].length})}
-var cur=(location.hash||'').slice(1)||'';
-function draw(){
- document.getElementById('divs').innerHTML=DIVS.map(function(d){return '<button data-d="'+d[0]+'" class="'+(DIV===d[0]?'on':'')+'">'+T(d[1],d[2])+'</button>'}).join('');
- var G=groups(),all=[];G.forEach(function(x){x[1].forEach(function(it){all.push(it)})});
- if(!all.some(function(it){return it[0]===cur}))cur=(all[0]||[''])[0];
- document.getElementById('nav').innerHTML=G.map(function(x){return '<i>'+T(x[0][1],x[0][2])+'</i>'+x[1].map(function(it){return '<a data-k="'+it[0]+'" class="'+(it[0]===cur?'on':'')+'">'+T(it[1],it[2])+(it[3].indexOf('../')===0?' <small>↗</small>':'')+'</a>'}).join('')}).join('');
- document.getElementById('msel').innerHTML=G.map(function(x){return '<optgroup label="'+T(x[0][1],x[0][2])+'">'+x[1].map(function(it){return '<option value="'+it[0]+'"'+(it[0]===cur?' selected':'')+'>'+T(it[1],it[2])+'</option>'}).join('')+'</optgroup>'}).join('');
- document.getElementById('who').innerHTML=(M.name||'')+'<small>'+({admin:T('Management','மேலாண்மை'),chk:T('Administrator','நிர்வாகி')}[M.role]||M.role||'')+'</small>';
- Array.prototype.forEach.call(document.querySelectorAll('#lang button'),function(b){b.className=b.getAttribute('data-l')===LANG?'on':''});
- document.getElementById('clT').textContent=T('App view','செயலி');document.getElementById('outT').textContent=T('Log out','வெளியேறு');document.getElementById('ld').textContent=T('Loading…','ஏற்றுகிறது…')}
-function open_(k){var it=null;NAV.forEach(function(g){g[3].forEach(function(x){if(x[0]===k)it=x})});if(!it)return;cur=k;try{history.replaceState(null,'','#'+k)}catch(e){}
- var fr=document.getElementById('fr'),u=url(it[3]);document.getElementById('ld').style.display='flex';
- var same=fr.src&&fr.src.indexOf('embed=1')>0&&u.indexOf('embed=1')>0;
- if(same){try{fr.contentWindow.location.hash=u.split('#')[1];document.getElementById('ld').style.display='none'}catch(e){fr.src=u}}else fr.src=u;draw()}
+function D(){return HKD.div.filter(function(d){return d[0]===DK})[0]||HKD.div[0]}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tree(n){if(Array.isArray(n))return n.map(function(s){var i=s.indexOf(' '),c=s.slice(0,i),nm=s.slice(i+1);return '<div class="it" data-c="'+c+'"><span>'+esc(nm)+'</span><small>'+c+'</small></div>'}).join('');
+ return Object.keys(n).map(function(k){return /^_+$/.test(k)?tree(n[k]):'<div class="it"><span>'+esc(k)+'</span><span class="ar">▶</span><div class="dd">'+tree(n[k])+'</div></div>'}).join('')}
+function draw(){var d=D();document.getElementById('br').textContent=d[2];
+ var h=Object.keys(d[3]).map(function(top){return '<div><span>'+esc(top)+'</span><div class="dd">'+tree(d[3][top])+'</div></div>'}).join('');
+ h+='<div><span>NSR</span><div class="dd">'+NSR.map(function(g){var it=g[1].filter(function(x){return ok(x[0])});return it.length?'<div class="it"><span>'+esc(g[0])+'</span><span class="ar">▶</span><div class="dd">'+it.map(function(x){return '<div class="it" data-t="'+x[0]+'"><span>'+esc(x[1])+'</span></div>'}).join('')+'</div></div>':''}).join('')+'</div></div>';
+ h+='<label class="divsel">'+T('Division','பிரிவு')+' <select id="dk">'+HKD.div.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===DK?' selected':'')+'>'+esc(x[1])+' · '+esc((x[2].match(/\((\d+)\)/)||['',''])[1])+'</option>'}).join('')+'</select></label>';
+ document.getElementById('mb').innerHTML=h;document.getElementById('who').textContent=(M.name||'').toUpperCase();
+ document.getElementById('today').textContent=new Date().toLocaleDateString(LANG==='ta'?'ta-IN':'en-IN',{weekday:'long',month:'short',day:'numeric',year:'numeric'});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-l]'),function(a){a.className=a.getAttribute('data-l')===LANG?'on':''});
+ document.getElementById('dk').onchange=function(e){DK=e.target.value;try{localStorage.setItem('erp-dk',DK)}catch(x){}draw();go('hk:'+DK)}}
+function go(t){var fr=document.getElementById('fr'),u=url(t);document.getElementById('ld').style.display='flex';try{history.replaceState(null,'','#'+t)}catch(e){}
+ Array.prototype.forEach.call(document.querySelectorAll('.mb .dd'),function(x){x.style.display='none';setTimeout(function(){x.style.display=''},60)});
+ var same=fr.src&&fr.src.indexOf('embed=1')>0&&u.indexOf('embed=1')>0;if(same){try{fr.contentWindow.location.hash=u.split('#')[1];document.getElementById('ld').style.display='none';return}catch(e){}}fr.src=u}
+function openCode(c){var L=(window.HKLIVE||{})[c];go(L?L:'hk:'+DK+':'+c)}
 document.getElementById('fr').onload=function(){document.getElementById('ld').style.display='none'};
-document.addEventListener('click',function(e){var a=e.target.closest('[data-k]');if(a){open_(a.getAttribute('data-k'));return}var d=e.target.closest('[data-d]');if(d){DIV=d.getAttribute('data-d');try{localStorage.setItem('erp-div',DIV)}catch(x){}draw();var G=groups();if(G.length&&!G.some(function(x){return x[1].some(function(it){return it[0]===cur})}))open_(G[0][1][0][0]);return}
- var l=e.target.closest('[data-l]');if(l){LANG=l.getAttribute('data-l');M.lang=LANG;try{localStorage.setItem('lf-mods',JSON.stringify(M));localStorage.setItem('lf-lang',LANG)}catch(x){}draw();var fr=document.getElementById('fr');try{fr.contentWindow.setLang?fr.contentWindow.setLang(LANG):fr.contentWindow.location.reload()}catch(x){}}});
-document.getElementById('msel').onchange=function(e){open_(e.target.value)};
+document.addEventListener('click',function(e){var a=e.target.closest('[data-c]');if(a){openCode(a.getAttribute('data-c'));return}var t=e.target.closest('[data-t]');if(t){go(t.getAttribute('data-t'));return}
+ var l=e.target.closest('[data-l]');if(l){LANG=l.getAttribute('data-l');M.lang=LANG;try{localStorage.setItem('lf-mods',JSON.stringify(M));localStorage.setItem('lf-lang',LANG)}catch(x){}draw();try{document.getElementById('fr').contentWindow.location.reload()}catch(x){}}});
+document.getElementById('home').onclick=function(){go('hk:'+DK)};document.getElementById('chg').onclick=function(){var s=document.getElementById('dk');s.focus();try{s.showPicker()}catch(e){s.click()}};
 document.getElementById('classic').onclick=function(){try{localStorage.setItem('nsr-classic','1')}catch(e){}};
 document.getElementById('out').onclick=function(){var fr=document.getElementById('fr');try{if(fr.contentWindow.logout){fr.contentWindow.logout();setTimeout(function(){location.replace('../')},300);return}}catch(e){}try{sessionStorage.removeItem('lf-session');localStorage.removeItem('lf-session')}catch(e){}location.replace('../')};
-draw();open_(cur);
+draw();var h0=(location.hash||'').slice(1);go(h0&&(h0.indexOf('hk:')===0||/^[a-z]/.test(h0))?h0:'hk:'+DK);
 </script></body></html>

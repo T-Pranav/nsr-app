@@ -7,7 +7,8 @@ const ACH=[['cash','Cash','A','OFF'],['bank','Bank','A','OFF'],['deb','Sundry de
  ['sEggL','Egg sales – Layer (direct)','I','LY'],['sCull','Cull bird sales','I','LY'],['sMan','Manure sales','I','LY'],['sTie','Egg transfer to Trading','I','LY'],['comm','Broker commission','E','LY'],
  ['pMED','Farm medicine purchase','E','LY'],['pVAC','Vaccine purchase','E','LY'],['pDOC','DOC chicks purchase','E','LY'],
  ['pFMD','Feed medicine purchase','E','FM'],['pCC','Chick crumble purchase','E','FM'],['pRM','Feed raw material purchase','E','FM'],
- ['sEggT','Egg sales – Trading','I','TR'],['pEggT','Egg purchase – Trading','E','TR'],['pTie','Egg transfer from Layer','E','TR'],['trip','Trip expenses (diesel, other)','E','TR'],['short','Driver cash short / excess','E','TR']];
+ ['sEggT','Egg sales – Trading','I','TR'],['pEggT','Egg purchase – Trading','E','TR'],['pTie','Egg transfer from Layer','E','TR'],['trip','Trip expenses (diesel, other)','E','TR'],['short','Driver cash short / excess','E','TR'],
+ ['pEGG','Egg purchase – Layer','E','LY'],['pMAT','Materials purchase','E','OFF'],['pAST','Fixed assets','A','OFF'],['pFEED','Feed purchase','E','FM'],['sFEED','Feed sales','I','FM'],['sGen','Other sales','I','OFF'],['frt','Freight','E','OFF']];
 const ACDIV=[['LY',L2('Layer','லேயர்')],['FM',L2('Feed mill','தீவன ஆலை')],['TR',L2('Trading','வர்த்தகம்')],['OFF',L2('Office','அலுவலகம்')]];
 const ACVT=[['RV',L2('Receipt','ரசீது')],['PY',L2('Payment','பணம் செலுத்துதல்')],['JV',L2('Journal','ஜர்னல்')],['CV',L2('Contra (cash ↔ bank)','கான்ட்ரா')]];
 function acWatch(){if(typeof dsWatch==='function')dsWatch();if(typeof lsWatch==='function')lsWatch();if(typeof puWatch==='function')puWatch();if(typeof tdWatch==='function')tdWatch();if(typeof msWatch==='function')msWatch();if(!db||!db.collection)return;
@@ -38,6 +39,7 @@ function acEntries(){const E=[],J=(d,no,src,what,div,lines)=>lines.forEach(([k,d
   tdList('pur','Confirmed').forEach(e=>{const v=lpN(e.conf.value);J(e.conf.date,e.no,'trd',L2('Egg purchase · ','முட்டை கொள்முதல் · ')+e.vendN,'TR',[['h:pEggT',v,0],['p:'+e.vendN,0,v]]);if(e.pay)J(e.pay.date,e.pay.no,'pay',L2('Payment · ','பணம் · ')+e.vendN,'TR',[['p:'+e.vendN,lpN(e.pay.amt),0],[acCashKey(e.pay.mode),0,lpN(e.pay.amt)]])});
   tdList('sale').forEach(s=>J(s.date,s.no,'trd',L2('Egg sale · ','முட்டை விற்பனை · ')+s.custN,'TR',[['p:'+s.custN,lpN(s.bill),lpN(s.cash)],['h:sEggT',0,lpN(s.bill)],['h:cash',lpN(s.cash),0]]));
   tdList('load','Settled').forEach(x=>{const ex=lpN(x.ret.diesel)+lpN(x.ret.other),d=lpN(x.settle.diff);J(x.ret.date||fmtISO(x.ret.ts),x.no,'trd',L2('Trip · ','பயணம் · ')+x.by,'TR',[['h:trip',ex,0],['h:cash',d>0?d:0,ex+(d<0?-d:0)],['h:short',d<0?-d:0,d>0?d:0]])})}
+ if(typeof hkGL==='function')hkGL(J);
  Object.values(AC.docs).forEach(v=>J(v.date,v.no,'acv',v.narr||acVtN(v.t),v.div||'OFF',(v.lines||[]).map(l=>[l.k,lpN(l.dr),lpN(l.cr)])));
  return E.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)}
 const fmtISO=ts=>new Date((ts||Date.now())+5.5*36e5).toISOString().slice(0,10);

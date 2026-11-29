@@ -125,6 +125,10 @@ service cloud.firestore {
     // accounts: office enters vouchers; only Management corrects or deletes; opening balances and mapping by Management
     match /acv/{id}            { allow read: if isOffice(); allow create: if isOffice(); allow update, delete: if isMgmt(); }
     match /settings/acc        { allow read: if isOffice(); allow write: if isMgmt(); }
+    // HenKart screens: office enters; saved documents change until authorised; Management authorises, cancels, corrects
+    match /hk/{id}             { allow read: if isOffice(); allow create: if isOffice() && (id == '_brs' || request.resource.data.state == 'Saved');
+                                 allow update: if (isOffice() && (id == '_brs' || (resource.data.state == 'Saved' && request.resource.data.state == 'Saved'))) || isMgmt();
+                                 allow delete: if isMgmt(); }
     // running numbers (GE27/1, GI27/1, PAY27/1)
     match /seq/{id}            { allow read, write: if isStaff(); }
   }
