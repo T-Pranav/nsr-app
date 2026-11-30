@@ -132,3 +132,7 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - On a phone (≤860px), in the installed app, or with ?app=1, the feed mill shows only Gate entry, Formulas and Stock, with a 3-button bottom bar. ?full=1 shows everything.
 - feedmill/fm-manifest.json: installs as "NSR Feed Mill" (start ./?app=1). Desktop and the office portal (?embed=1) are unchanged.
 - v123: phone app interface — compact sticky header, one-line sub-tabs, stock as cards (totals, search, filters, low-stock first, tap for details), bigger bottom bar; module bar hidden in the app.
+
+## v124 — Web and app kept apart
+- localStorage `nsr-view` = app | web (the user's choice); without it, phones / installed app get the app and computers get the web office (erp/).
+- App → web: "Open web version" in the user box (Management, office, supervisor, HR). Web → app: "App version" in the portal header. Field roles (lifting, driver, staff duty) always stay in the app.

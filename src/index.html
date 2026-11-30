@@ -1781,6 +1781,11 @@ const millRole=x=>!x?'':x.mill!==undefined?x.mill:(x.role==='admin'?'admin':x.ro
 const branchesOf=x=>x==='owner'?['layer','mill']:[layerRole(x)?'layer':'',millRole(x)?'mill':''].filter(Boolean);
 const uname=x=>String(x.user||x.name||'').trim().toLowerCase();
 const HOSTED=()=>typeof FB!=='undefined'&&FB;
+/* web or app: phones (and the installed app) get the app, computers get the web office; either can be switched and the choice is remembered */
+const NSRPHONE=()=>{try{return matchMedia('(max-width:900px)').matches||matchMedia('(display-mode: standalone)').matches||(matchMedia('(pointer:coarse)').matches&&innerWidth<1100)}catch(e){return innerWidth<900}};
+function nsrView(){let v='';try{v=localStorage.getItem('nsr-view')||'';if(localStorage.getItem('nsr-classic')==='1')v='app'}catch(e){}return v==='app'||v==='web'?v:(NSRPHONE()?'app':'web')}
+const WEBROLE=()=>['chk','admin','sup','hr'].includes(role());
+function goWeb(){try{localStorage.setItem('nsr-view','web');localStorage.removeItem('nsr-classic')}catch(e){}location.replace('erp/')}
 function goMill(){if(HOSTED())location.href='feedmill/';else toast(t('millWebOnly'))}
 let lgFails=0,lgLockUntil=0;
 function lgOwnerOK(){return S.isOwner||(!S.secured&&S.staffLoaded&&(S.mode==='local'||HOSTED())&&!S.staff.some(x=>x.role==='admin'))}
@@ -5248,7 +5253,7 @@ draw(){const el=this.el,L=btList().slice().sort((a,b)=>a.code<b.code?-1:1);
 
 const SUBTAB={hk:p=>{},acc:p=>{AC.tab=p[0]},trade:p=>{TD.tab=p[0]},pur:p=>{PU.tab=p[0];if(p[1])PU.dept=p[1]},sales:p=>{DS.tab=p[0]},lsale:p=>{LQ.tab=p[0]},mst:p=>{MS.tab=p[0]}};
 function route(){$('#view')._dirty=false;hideModal();if(!S.user)return;
-  if(!EMBED&&!route.erp){route.erp=1;let cl='';try{cl=localStorage.getItem('nsr-classic')}catch(e){}if(HOSTED()&&['chk','admin'].includes(role())&&innerWidth>=1024&&cl!=='1'){location.replace('erp/'+(location.hash||''));return}}
+  if(!EMBED&&!route.erp){route.erp=1;if(HOSTED()&&WEBROLE()&&nsrView()==='web'){location.replace('erp/');return}}
   const allowed=navOf(),parts=(location.hash||'').slice(1).split(':');let v=parts[0];if(!allowed.includes(v))v=allowed[0];else if(parts.length>1&&SUBTAB[v])try{SUBTAB[v](parts.slice(1))}catch(e){}
   if(dutyRole()&&!TR.active()&&v!=='myrep'){cur=null;pgHead(null);xbarShow(null);document.querySelectorAll('#nav a').forEach(a=>a.classList.remove('on'));dutyScreen($('#view'));dutyBadge();return}
   if(dutyRole()&&TR.active()&&TR.watch==null)TR.resume(true);
@@ -5260,7 +5265,7 @@ function renderWho(){if($('#thBtn')){$('#thBtn').innerHTML=IC.palette;$('#thBtn'
   modsRender('layer');
   $('#who').innerHTML=S.user?`${esc(S.user.name)}<br><span class="rolebadge">${roleLabel(role())}</span>`:''}
 $('#who').onclick=()=>{if(!S.user)return;showModal(`<h3>👤 ${esc(S.user.name)}</h3><div class="muted">${roleLabel(role())} · ${S.mode==='cloud'?t('liveShared'):t('savedPhone')}</div>${dutyRole()&&TR.active()?`<div class="alert a" style="margin-top:10px">⏱ ${t('onDuty')} · ${hm(Date.now()-TR.current().start)}<br>${t('logoutEnds')}</div>`:''}<div style="margin-top:14px">${themeBox()}</div>
-  <button class="wide" id="lo">🚪 ${t(dutyRole()&&TR.active()?'endDutyLogout':'logout')}</button>`);$('#lo').onclick=endDutyAndLogout;
+  ${HOSTED()&&WEBROLE()?`<button class="wide ghost" id="goweb" style="margin-top:10px">🖥 ${L2('Open web version','இணைய பதிப்பைத் திற')}</button>`:''}<button class="wide" id="lo">🚪 ${t(dutyRole()&&TR.active()?'endDutyLogout':'logout')}</button>`);$('#lo').onclick=endDutyAndLogout;if($('#goweb'))$('#goweb').onclick=goWeb;
   themeBind($('#modal'))};
 window.addEventListener('hashchange',route);
 $('#dutyBadge').onclick=()=>$('#who').click();
