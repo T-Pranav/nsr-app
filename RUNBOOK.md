@@ -122,3 +122,8 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - Posting a production day now uses the shed formula in force on that date. If the day's formula is an exact copy of an older version (stale uploaded sheet, copied day or open draft) it is swapped for the current version before posting; formulas edited for the day are left alone.
 - On load (feed mill admin), days already posted with an outdated version are re-posted with the version that was current when they were posted, and logged in `fm_cfg/fixlog`. Found by the B10 case: B10-004 (with soya oil) used after B10-006 was saved.
 - Changing the production date no longer carries an uploaded sheet's formula to dates the sheet doesn't cover.
+
+## v121 — NSR's own office (HenKart copy retired)
+- erp/ is now NSR's own portal with four divisions: Head Office (cash flow, approvals, accounts, parties, masters, office), Layer (production, purchase, sales), Feed Mill (purchase with gate entry, production, formulas & analysis, reports) and Trading (sales, trips & driver cash, stock & masters, field apps).
+- HenKart-copy menus are hidden ('hk' removed from NAVS, hkdata.js no longer loaded). The imported HenKart data (masters, balances, vouchers) stays and feeds Accounts.
+- Feed mill accepts ?embed=1 (no side menu) and #tab or #reg:view to open a page directly.

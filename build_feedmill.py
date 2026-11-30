@@ -169,6 +169,10 @@ rep('return `<div class="row"><label>Production date','return fmBar()+`<div clas
 rep(" async post(){const f={},b={};"," async post(){fmGuard();const f={},b={};")
 rep("S[k]=o;if(k=='days'||k=='reg')initF();","S[k]=o;if(k=='days'||k=='reg'||k=='items'){if(k!='items')initF();clearTimeout(window.__fxT);window.__fxT=setTimeout(fmRepair,2500)}")
 rep("else if(D.src=='day'&&Object.keys(S.reg).length){fromReg();D.touched=true}","else if(D.src!='file'||!UP.some(u=>u.date==D.date)){if(Object.keys(S.reg).length){fromReg();D.touched=true}}else{useUp(UP.find(u=>u.date==D.date))}")
+
+# opened from the NSR office portal: #tab selects the page, ?embed=1 hides the feed mill's own side menu
+rep("render();\nfmConnect().then(d=>{db=d;","(function(){const go=()=>{const x=(location.hash||'').slice(1).split(':');if(x[0]&&NAV.some(n=>n[0]==x[0])){tab=x[0];if(x[0]=='reg'&&x[1])RV=x[1]}};go();addEventListener('hashchange',()=>{go();render()});if(/embed=1/.test(location.search))document.documentElement.classList.add('fmembed')})();\nrender();\nfmConnect().then(d=>{db=d;")
+rep("@media(min-width:861px){.fmmob{display:none!important}}","@media(min-width:861px){.fmmob{display:none!important}}.fmembed .side{display:none!important}.fmembed .shell{display:block!important}.fmembed main{max-width:none}")
 s=s.replace('</head>','<link rel="stylesheet" href="../corp.css"></head>',1)
 os.makedirs('app/feedmill',exist_ok=True)
 try:

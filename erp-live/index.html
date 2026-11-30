@@ -1,97 +1,96 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NSR ERP</title><link rel="icon" href="../icons/icon-192.png"><link rel="manifest" href="../manifest.json">
+<title>NSR Office</title><link rel="icon" href="../icons/icon-192.png"><link rel="manifest" href="../manifest.json">
 <script>(function(){var ok=false;try{ok=!!(sessionStorage.getItem('lf-session')||(localStorage.getItem('lf-remember')==='1'&&localStorage.getItem('lf-session')))}catch(e){}if(!ok)location.replace('../');try{localStorage.removeItem('nsr-classic')}catch(e){}})();</script>
-<script src="hkdata.js"></script>
-<link rel="preconnect" href="https://fonts.gstatic.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@600;700&display=swap">
 <style>
-:root{--ind:#262171;--org:#f05a28;--band:#c4ba95;--cream:#fcfaed;--ink:#1d1d3a}
-*{box-sizing:border-box}html,body{margin:0;height:100%}body{font:13px/1.4 Verdana,Tahoma,"Noto Sans Tamil",Arial,sans-serif;color:var(--ink);background:var(--cream);display:flex;flex-direction:column}
-.band{display:flex;align-items:center;gap:20px;background:var(--band);padding:10px 18px;flex-shrink:0}
-.band table{border-collapse:collapse;font:700 13.5px "Trebuchet MS",Verdana,sans-serif;color:#1b2a5c}.band td{padding:2px 8px 2px 0}
-.band .sp{flex:1}.band img{height:58px;background:#fff;border-radius:8px;padding:4px 8px}
-.band .dt{font:700 12px Verdana,sans-serif;color:#1b2a5c;text-align:right;line-height:1.8}.band .dt a{color:#1b2a5c;cursor:pointer;text-decoration:underline;margin-left:10px}
-.mb{display:flex;align-items:stretch;background:var(--ind);flex-shrink:0;position:relative;z-index:50;flex-wrap:wrap}
-.mb>div{position:relative}.mb>div>span{display:block;color:#fff;padding:7px 14px;cursor:pointer;font:15px "Trebuchet MS",Verdana,sans-serif;border-right:1px solid rgba(255,255,255,.35)}
-.mb>div:hover>span{background:var(--org)}
-.dd{display:none;position:absolute;top:100%;left:0;min-width:230px;background:var(--ind);box-shadow:3px 4px 10px rgba(0,0,0,.35)}
-.mb>div:hover>.dd{display:block}
-.dd .it{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;padding:6px 10px;border-bottom:1px solid rgba(255,255,255,.18);cursor:pointer;white-space:nowrap;font-size:13.5px}
-.dd .it:hover{background:var(--org)}.dd .it .ar{font-size:9px}.dd .it small{color:#b8bde8;font-size:10.5px}.dd .it:hover small{color:#fff}
-.dd .it>.dd{top:-1px;left:100%}.dd .it:hover>.dd{display:block}
-.divsel{margin-left:auto;display:flex;align-items:center;gap:6px;padding:0 10px;color:#fff;font-size:12px}.divsel select{font:12px Verdana;padding:3px;border-radius:3px}
-main{flex:1;min-height:0;position:relative;background:var(--cream)}iframe{border:0;width:100%;height:100%;display:block;background:var(--cream)}
-.ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#666;pointer-events:none}
-.ft{display:flex;align-items:center;gap:22px;border-top:2px solid #777;background:#fff;padding:6px 14px;font:700 13px "Trebuchet MS",Verdana,sans-serif;flex-shrink:0;flex-wrap:wrap}
-.ft b{color:#3a7d2c}.ft a{color:var(--ind);text-decoration:underline;cursor:pointer}.ft .sp{flex:1}
-.lang a{margin-left:6px}.lang a.on{text-decoration:none;color:var(--org)}
-@media(max-width:760px){.band img{height:40px}.band table{font-size:11.5px}.dd{position:fixed;left:0!important;right:0;top:auto;max-height:70vh;overflow:auto}.dd .it>.dd{position:static;box-shadow:none;padding-left:12px}}
-/* modern, smooth – same HenKart layout */
-body{font-family:Manrope,"Noto Sans Tamil",Verdana,sans-serif}
-.band{background:linear-gradient(180deg,#d3caa8,#c2b78f);box-shadow:inset 0 -1px 0 rgba(0,0,0,.08)}.band table{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.2px}
-.band img{border-radius:14px;box-shadow:0 6px 18px rgba(38,33,113,.18);transition:transform .25s}.band img:hover{transform:translateY(-1px)}
-.mb{background:linear-gradient(180deg,#2e2888,#221d68);box-shadow:0 6px 18px rgba(20,16,70,.25);padding:0 6px}
-.mb>div>span{font-family:Manrope,sans-serif;font-weight:700;font-size:14.5px;border-right:0;margin:5px 2px;border-radius:8px;padding:7px 14px;transition:background .18s}
-.mb>div:hover>span{background:var(--org);box-shadow:0 4px 12px rgba(240,90,40,.35)}
-.dd{display:block;visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease,visibility .18s;border-radius:10px;padding:5px;background:#262171;box-shadow:0 14px 34px rgba(15,12,60,.35)}
-.mb>div:hover>.dd{visibility:visible;opacity:1;transform:none}
-.dd .it{border-radius:7px;border-bottom:0;margin:1px 0;padding:8px 12px;font-weight:600;font-size:13.5px;transition:background .15s,padding .15s}
-.dd .it:hover{padding-left:16px}.dd .it>.dd{transform:translateX(-6px);top:-5px}.dd .it:hover>.dd{visibility:visible;opacity:1;transform:none}
-.divsel select{border-radius:8px;border:0;padding:6px 10px;font-family:Manrope,sans-serif;font-weight:700}
-.ft{border-top:0;box-shadow:0 -4px 16px rgba(0,0,0,.06);font-family:Manrope,sans-serif}.ft a{text-decoration:none;border-bottom:1px solid currentColor}
-/* single header: Masters · Transactions · Custom Reports · NSR as header tabs; sub-heads only when a header is chosen */
-.mb{background:var(--cream)!important;box-shadow:none!important;padding:12px 18px 6px!important;gap:12px;align-items:center}
-.mb>div>span{background:linear-gradient(90deg,#2e2888,#3a33a3);color:#fff;margin:0!important;border-radius:12px!important;padding:11px 22px!important;font:800 15px Manrope,sans-serif!important;box-shadow:0 6px 18px rgba(38,33,113,.18);display:flex;align-items:center;gap:10px;min-width:170px;justify-content:space-between}
-.mb>div>span::after{content:"▾";font-size:12px;opacity:.85;transition:transform .2s}
-.mb>div:hover>span,.mb>div.open>span{background:linear-gradient(90deg,#f46a3c,#e2552a)!important;box-shadow:0 8px 20px rgba(240,90,40,.35)!important}
-.mb>div:hover>span::after,.mb>div.open>span::after{transform:rotate(180deg)}
-.mb>div>.dd{top:calc(100% + 6px);min-width:260px}.mb>div.open>.dd{visibility:visible;opacity:1;transform:none}
-.mb>div:hover>.dd{visibility:visible;opacity:1;transform:none}
-.divsel{color:#262171!important;font-weight:700}.divsel select{box-shadow:0 4px 14px rgba(38,33,113,.15);border:1px solid #d9d6ee!important}
-iframe{animation:fi .25s ease}@keyframes fi{from{opacity:.4}to{opacity:1}}
-.ld{font-family:Manrope,sans-serif;font-weight:700;color:#262171}
-@media(max-width:760px){.dd{visibility:visible;opacity:1;transform:none;display:none}.mb>div:hover>.dd,.dd .it:hover>.dd{display:block}}
+/* NSR's own office: four divisions (Head Office, Layer, Feed Mill, Trading), each with its menu on the left and the working screen on the right */
+:root{--bar:#2b1d14;--bar2:#3a2819;--brn:#6a4d35;--red:#bf202f;--gold:#c9a24a;--cream:#faf6ee;--side:#fffdf8;--ink:#22180f;--mu:#7a6a5a;--bd:#eadfcd}
+*{box-sizing:border-box;min-width:0}html,body{margin:0;height:100%}
+body{font:14px/1.45 Manrope,"Noto Sans Tamil",system-ui,sans-serif;color:var(--ink);background:var(--cream);display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:18px;height:58px;padding:0 18px;background:var(--bar);color:#f3e9dc;flex-shrink:0;position:relative}
+header::after{content:"";position:absolute;left:0;bottom:0;width:140px;height:3px;background:var(--red)}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap}.brand img{height:36px;background:#fff;border-radius:8px;padding:3px 6px}
+.brand b{font:700 17px "Playfair Display",serif;letter-spacing:.01em}.brand small{display:block;font-size:11px;color:#c8b49c;font-weight:600}
+.divs{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.divs button{font:700 13.5px Manrope,sans-serif;color:#e8dccb;background:transparent;border:0;border-radius:9px;padding:9px 16px;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.divs button:hover{background:rgba(255,255,255,.08);color:#fff}.divs button.on{background:#fff7ea;color:var(--bar)}
+.divs svg,.side svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sp{flex:1}.me{display:flex;align-items:center;gap:12px;font-size:12.5px;color:#d9c9b4;white-space:nowrap}
+.me a{color:#fff;cursor:pointer;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}.me a.on{border-color:var(--gold);color:var(--gold)}
+.body{flex:1;min-height:0;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.side{background:var(--side);border-right:1px solid var(--bd);overflow:auto;padding:14px 10px 20px}
+.side h4{margin:16px 10px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);font-weight:800}
+.side h4:first-child{margin-top:2px}
+.side .it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:8px 10px;font:600 13.5px Manrope,sans-serif;color:var(--ink);cursor:pointer}
+.side .it:hover{background:#f4ebdd}.side .it.on{background:#fbe8ea;color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+.side .it small{margin-left:auto;font-size:10.5px;color:var(--mu);font-weight:700}
+.dh{padding:6px 10px 10px;border-bottom:1px solid var(--bd);margin-bottom:6px}.dh b{font:700 18px "Playfair Display",serif;color:var(--brn)}.dh p{margin:2px 0 0;font-size:12px;color:var(--mu)}
+main{position:relative;min-height:0}iframe{border:0;width:100%;height:100%;display:block;background:var(--cream)}
+.ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--brn);font-weight:700;pointer-events:none}
+.pick{display:none}
+@media(max-width:900px){header{height:auto;flex-wrap:wrap;padding:10px 12px;gap:10px}.divs{order:3;width:100%;overflow-x:auto}.divs button{padding:8px 12px}.body{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{display:none}.pick{display:block;padding:8px 12px;background:var(--side);border-bottom:1px solid var(--bd)}.pick select{width:100%;font:600 15px Manrope,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--bd)}}
 </style></head>
 <body>
-<div class="band"><table><tr><td>COMPANY</td><td>:</td><td>NSR POULTRY FARMS</td></tr><tr><td>BRANCH</td><td>:</td><td id="br"></td></tr><tr><td>FISCAL YR</td><td>:</td><td>2026-2027</td></tr></table><span class="sp"></span>
- <div class="dt"><span id="today"></span><br><a id="home">Home</a><a id="classic" href="../">App view</a></div><img src="../brand/nsr-logo.png" alt="NSR Poultry Farms"></div>
-<div class="mb" id="mb"></div>
-<main><div class="ld" id="ld">Loading…</div><iframe id="fr" title="NSR ERP"></iframe></main>
-<div class="ft"><span>WELCOME BACK &nbsp;- &nbsp;<b id="who"></b></span><a id="chg">Change Division / Unit / Year</a><span class="sp"></span><span class="lang">Language <a data-l="en">English</a> <a data-l="ta">தமிழ்</a></span><a id="out">Logout</a></div>
+<header><div class="brand"><img src="../brand/nsr-logo.png" alt="NSR"><div><b>NSR Poultry Farms</b><small id="today"></small></div></div>
+ <nav class="divs" id="divs"></nav><span class="sp"></span>
+ <div class="me"><span id="who"></span><span class="lang"><a data-l="en">English</a> · <a data-l="ta">தமிழ்</a></span><a id="classic" href="../">App view</a><a id="out">Log out</a></div></header>
+<div class="body"><aside class="side" id="side"></aside><div class="pick"><select id="pick"></select></div><main><div class="ld" id="ld">Loading…</div><iframe id="fr" title="NSR"></iframe></main></div>
 <script>
 var M={};try{M=JSON.parse(localStorage.getItem('lf-mods')||'{}')}catch(e){}
-var LANG=M.lang||'en',DK='INT';try{DK=localStorage.getItem('erp-dk')||'INT'}catch(e){}
-var allow=M.nav||[],T=function(en,ta){return LANG==='ta'&&ta?ta:en};
-/* NSR screens that HenKart does not have (daily layer entry, trading app, dashboards, approvals) */
-var NSR=[[T('Today','இன்று'),[['acc:cf','Live cash flow'],['pur:pv','Purchase vouchers · approve'],['sales:sv','Egg sales vouchers · approve'],['trade:conf','Trading rate confirmation'],['pay','Payments to suppliers'],['home','Farm dashboard']]],
- [T('Accounts (NSR)','கணக்குகள்'),[['acc:vch','Vouchers'],['acc:day','Day book'],['acc:led','Ledger'],['acc:tb','Trial balance'],['acc:pl','P&L by division'],['sales:led','Party ledger'],['mst','Masters (HenKart import)'],['acc:set','Opening & account mapping']]],
- [T('Layer (NSR)','லேயர்'),[['report','Daily report'],['entry','Verify shed entries'],['summary','Summary'],['analysis','Analysis'],['frep','Flock report'],['batch','Batches & batch P&L'],['pnl','Daily P&L'],['sales:so','Egg direct sales'],['lsale','Culls & manure sale'],['sop','Sales plan'],['pur:po:LY','Purchase · PO / GRN / PV'],['gate','Gate entry'],['health','Vaccine & health'],['wt','Body weights'],['silo','Silos']]],
- [T('Feed mill (NSR)','தீவன ஆலை'),[['../feedmill/','Production, formulas, stock, gate'],['pur:po:FM','Purchase · PO / GRN / PV'],['lven','Approved vendors']]],
- [T('Trading (NSR)','வர்த்தகம்'),[['trade:conf','Rate confirmation'],['trade:trip','Trips & driver cash'],['trade:sales','Egg sales'],['trade:cust','Customer dues & ageing'],['trade:stk','Depot stock'],['trade:mst','Customers, vendors, mandals'],['tlift','Lifting supervisor screen'],['tdrv','Driver screen']]],
- [T('Office (NSR)','அலுவலகம்'),[['../vehicles/','Fleet · vehicles, trips, service'],['hr','HR · attendance & wages'],['track','Staff movement'],['settings','Settings & users']]]];
+var LANG=M.lang||'en',allow=M.nav||[],T=function(en,ta){return LANG==='ta'&&ta?ta:en};
+var IC={ho:'<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01"/>',ly:'<circle cx="8.5" cy="7.5" r="2.6"/><path d="M6 10c-1.8 1.4-2.5 3.5-2 5.5.7 3 3.8 4.5 7 4.5 4.5 0 8-3 8-7.5 0-1.5-.4-2.7-1-3.7"/>',
+ fm:'<path d="M12 21V8"/><path d="M12 8c-2.5 0-3.5-2-3.5-4 2.5 0 3.5 2 3.5 4zM12 8c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4zM12 13c-2.5 0-3.5-2-3.5-4 2.5 0 3.5 2 3.5 4zM12 13c2.5 0 3.5-2 3.5-4-2.5 0-3.5 2-3.5 4z"/>',
+ tr:'<path d="M2.5 6h11v10h-11z"/><path d="M13.5 9.5h4l3 3.5v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'};
+var FM='../feedmill/?embed=1#';
+/* [key, name, tamil, description, groups[[title,tamil,[[target,label,tamil]]]]] */
+var DIV=[
+ ['ho','Head Office','தலைமை அலுவலகம்','All money, approvals, masters and management reports',[
+  ['Today','இன்று',[['acc:cf','Live cash flow','நேரடி பணப்புழக்கம்'],['home','Farm dashboard','பண்ணை டாஷ்போர்டு'],['pnl','Daily P&L','தினசரி லாப நஷ்டம்']]],
+  ['Approvals','ஒப்புதல்கள்',[['pur:pv','Purchase vouchers','கொள்முதல் வவுச்சர்'],['sales:sv','Egg sales vouchers','முட்டை விற்பனை வவுச்சர்'],['trade:conf','Trading rate confirmation','விலை உறுதி']]],
+  ['Accounts','கணக்குகள்',[['acc:vch','Vouchers (receipt, payment, journal, contra)','வவுச்சர்கள்'],['acc:day','Day book','நாள் புத்தகம்'],['acc:led','Ledger','லெட்ஜர்'],['acc:tb','Trial balance','இருப்பு நிலை'],['acc:pl','P&L by division','பிரிவு லாப நஷ்டம்'],['acc:set','Opening balances & mapping','தொடக்க இருப்பு']]],
+  ['Parties','தரப்பினர்',[['pay','Supplier payments','சப்ளையர் பணம்'],['sales:led','Party ledger','தரப்பு லெட்ஜர்'],['trade:cust','Customer dues & ageing','வாடிக்கையாளர் நிலுவை']]],
+  ['Masters','மாஸ்டர்கள்',[['mst:accounts','Accounts & groups','கணக்குகள்'],['mst:items','Items','பொருட்கள்'],['mst:vendors','Vendors & customers','விற்பனையாளர்கள்'],['mst:flocks','Flocks','மந்தைகள்']]],
+  ['Office','அலுவலகம்',[['../vehicles/','Fleet · vehicles, trips, service','வாகனங்கள்'],['hr','HR · attendance & wages','மனிதவளம்'],['track','Staff movement','பணியாளர் நகர்வு'],['settings','Settings & users','அமைப்புகள்']]]]],
+ ['ly','Layer','லேயர்','Sheds: purchases, daily production and sales',[
+  ['Production','உற்பத்தி',[['report','Daily report','தினசரி அறிக்கை'],['entry','Verify shed entries','ஷெட் பதிவு சரிபார்'],['summary','Summary','சுருக்கம்'],['analysis','Analysis','பகுப்பாய்வு'],['frep','Flock report','மந்தை அறிக்கை'],['batch','Batches & batch P&L','பேட்ச் லாப நஷ்டம்'],['wt','Body weights','உடல் எடை'],['health','Vaccine & health','தடுப்பூசி'],['silo','Silos','சைலோ']]],
+  ['Purchase','கொள்முதல்',[['pur:po:LY','Purchase order','கொள்முதல் ஆணை'],['pur:grn:LY','Goods received (GRN)','பொருள் வரவு'],['pur:pv:LY','Purchase voucher','கொள்முதல் வவுச்சர்'],['pur:stk:LY','Store received','ஸ்டோர் வரவு'],['gate','Gate entry','கேட் பதிவு'],['lven','Approved vendors','அங்கீகரிக்கப்பட்ட விற்பனையாளர்']]],
+  ['Sales','விற்பனை',[['sop','Sales plan','விற்பனை திட்டம்'],['sales:so','Egg sales order','முட்டை விற்பனை ஆணை'],['sales:inv','Egg sales invoice','முட்டை விலைப்பட்டியல்'],['sales:reg','Egg sales register','விற்பனை பதிவேடு'],['lsale:cull','Cull bird sales','கழிவு கோழி விற்பனை'],['lsale:manure','Manure sales','எரு விற்பனை']]]]],
+ ['fm','Feed Mill','தீவன ஆலை','Purchase with gate entry, production, formulas, analysis and reports',[
+  ['Purchase','கொள்முதல்',[[FM+'gate','Gate entry & approval','கேட் பதிவு & ஒப்புதல்'],['pur:po:FM','Purchase order','கொள்முதல் ஆணை'],['pur:grn:FM','Goods received (GRN)','பொருள் வரவு'],['pur:pv:FM','Purchase voucher','கொள்முதல் வவுச்சர்'],[FM+'buy','Purchases & transfers','கொள்முதல் & மாற்றம்'],['lven','Approved vendors','அங்கீகரிக்கப்பட்ட விற்பனையாளர்']]],
+  ['Production','உற்பத்தி',[[FM+'prod','Daily production','தினசரி உற்பத்தி'],[FM+'stock','Stock','இருப்பு'],[FM+'silo','Silos','சைலோ'],[FM+'sale','Raw material sales','மூலப்பொருள் விற்பனை']]],
+  ['Formulas & analysis','சூத்திரம் & பகுப்பாய்வு',[[FM+'reg:formula','Shed formulas','ஷெட் சூத்திரங்கள்'],[FM+'reg:series','Formula versions','சூத்திர பதிப்புகள்'],[FM+'reg:nutri','Nutrient analysis','ஊட்டச்சத்து பகுப்பாய்வு'],[FM+'reg:lc','Lowest-cost formula','குறைந்த செலவு சூத்திரம்'],[FM+'mon','Monitor & daily review','கண்காணிப்பு']]],
+  ['Reports','அறிக்கைகள்',[[FM+'dash','Dashboard','டாஷ்போர்டு'],[FM+'rep','Consumption & purchase reports','நுகர்வு அறிக்கை'],[FM+'share','Share on WhatsApp','வாட்ஸ்அப் பகிர்வு']]]]],
+ ['tr','Trading','வர்த்தகம்','Own mandal egg sales, trips and driver cash',[
+  ['Sales','விற்பனை',[['trade:conf','Rate confirmation','விலை உறுதி'],['trade:sales','Egg sales','முட்டை விற்பனை'],['trade:trip','Trips & driver cash','பயணம் & ஓட்டுநர் பணம்'],['trade:cust','Customer dues & ageing','வாடிக்கையாளர் நிலுவை']]],
+  ['Stock & masters','இருப்பு & மாஸ்டர்',[['trade:stk','Depot stock','கிடங்கு இருப்பு'],['trade:mst','Customers, vendors, mandals','வாடிக்கையாளர்கள்']]],
+  ['Field apps','கள செயலிகள்',[['tlift','Lifting supervisor app','ஏற்றுதல் மேற்பார்வை'],['tdrv','Driver app','ஓட்டுநர் செயலி']]]]]];
 function ok(t){if(t.indexOf('../feedmill')===0)return !!M.fm;if(t.indexOf('../vehicles')===0)return !!M.vh;return allow.indexOf(t.split(':')[0])>=0}
 function url(t){return t.indexOf('../')===0?t:'../?embed=1#'+t}
-function D(){return HKD.div.filter(function(d){return d[0]===DK})[0]||HKD.div[0]}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function tree(n){if(Array.isArray(n))return n.map(function(s){var i=s.indexOf(' '),c=s.slice(0,i),nm=s.slice(i+1);return '<div class="it" data-c="'+c+'"><span>'+esc(nm)+'</span><small>'+c+'</small></div>'}).join('');
- return Object.keys(n).map(function(k){return /^_+$/.test(k)?tree(n[k]):'<div class="it"><span>'+esc(k)+'</span><span class="ar">▶</span><div class="dd">'+tree(n[k])+'</div></div>'}).join('')}
-function draw(){var d=D();document.getElementById('br').textContent=d[2];
- var h=Object.keys(d[3]).map(function(top){return '<div><span>'+esc(top)+'</span><div class="dd">'+tree(d[3][top])+'</div></div>'}).join('');
- h+='<div><span>NSR</span><div class="dd">'+NSR.map(function(g){var it=g[1].filter(function(x){return ok(x[0])});return it.length?'<div class="it"><span>'+esc(g[0])+'</span><span class="ar">▶</span><div class="dd">'+it.map(function(x){return '<div class="it" data-t="'+x[0]+'"><span>'+esc(x[1])+'</span></div>'}).join('')+'</div></div>':''}).join('')+'</div></div>';
- h+='<label class="divsel">'+T('Division','பிரிவு')+' <select id="dk">'+HKD.div.map(function(x){return '<option value="'+x[0]+'"'+(x[0]===DK?' selected':'')+'>'+esc(x[1])+' · '+esc((x[2].match(/\((\d+)\)/)||['',''])[1])+'</option>'}).join('')+'</select></label>';
- document.getElementById('mb').innerHTML=h;document.getElementById('who').textContent=(M.name||'').toUpperCase();
- document.getElementById('today').textContent=new Date().toLocaleDateString(LANG==='ta'?'ta-IN':'en-IN',{weekday:'long',month:'short',day:'numeric',year:'numeric'});
- Array.prototype.forEach.call(document.querySelectorAll('[data-l]'),function(a){a.className=a.getAttribute('data-l')===LANG?'on':''});
- document.getElementById('dk').onchange=function(e){DK=e.target.value;try{localStorage.setItem('erp-dk',DK)}catch(x){}draw();go('hk:'+DK)}}
-function go(t){Array.prototype.forEach.call(document.querySelectorAll('.mb>div.open'),function(z){z.classList.remove('open')});var fr=document.getElementById('fr'),u=url(t);document.getElementById('ld').style.display='flex';try{history.replaceState(null,'','#'+t)}catch(e){}
- Array.prototype.forEach.call(document.querySelectorAll('.mb .dd'),function(x){x.style.display='none';setTimeout(function(){x.style.display=''},60)});
- var same=fr.src&&fr.src.indexOf('embed=1')>0&&u.indexOf('embed=1')>0;if(same){try{fr.contentWindow.location.hash=u.split('#')[1];document.getElementById('ld').style.display='none';return}catch(e){}}fr.src=u}
-function openCode(c){var L=(window.HKLIVE||{})[c];go(L?L:'hk:'+DK+':'+c)}
+function groups(d){return d[4].map(function(g){return [g[0],g[1],g[2].filter(function(x){return ok(x[0])})]}).filter(function(g){return g[2].length})}
+var DK='ho',CUR='';try{DK=localStorage.getItem('nsr-div')||'ho'}catch(e){}
+function D(){return DIV.filter(function(d){return d[0]===DK})[0]||DIV[0]}
+function seen(){return DIV.filter(function(d){return groups(d).length})}
+function draw(){if(!groups(D()).length&&seen().length)DK=seen()[0][0];var d=D(),G=groups(d);
+ document.getElementById('divs').innerHTML=seen().map(function(x){return '<button data-d="'+x[0]+'" class="'+(x[0]===DK?'on':'')+'"><svg viewBox="0 0 24 24">'+IC[x[0]]+'</svg>'+esc(T(x[1],x[2]))+'</button>'}).join('');
+ document.getElementById('side').innerHTML='<div class="dh"><b>'+esc(T(d[1],d[2]))+'</b><p>'+esc(d[3])+'</p></div>'+G.map(function(g){return '<h4>'+esc(T(g[0],g[1]))+'</h4>'+g[2].map(function(x){return '<button class="it'+(x[0]===CUR?' on':'')+'" data-t="'+esc(x[0])+'">'+esc(T(x[1],x[2]))+'</button>'}).join('')}).join('');
+ document.getElementById('pick').innerHTML=G.map(function(g){return '<optgroup label="'+esc(T(g[0],g[1]))+'">'+g[2].map(function(x){return '<option value="'+esc(x[0])+'"'+(x[0]===CUR?' selected':'')+'>'+esc(T(x[1],x[2]))+'</option>'}).join('')+'</optgroup>'}).join('');
+ document.getElementById('who').textContent=M.name||'';
+ document.getElementById('today').textContent=new Date().toLocaleDateString(LANG==='ta'?'ta-IN':'en-IN',{weekday:'long',day:'numeric',month:'short',year:'numeric'});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-l]'),function(a){a.className=a.getAttribute('data-l')===LANG?'on':''})}
+function first(){var G=groups(D());return G.length?G[0][2][0][0]:'home'}
+function go(t){CUR=t;draw();var fr=document.getElementById('fr'),u=url(t);document.getElementById('ld').style.display='flex';
+ try{history.replaceState(null,'','#'+DK+'/'+encodeURIComponent(t))}catch(e){}
+ var a=fr.getAttribute('src')||'',base=function(s){return s.split('#')[0]};
+ if(a&&base(a)===base(u)&&u.indexOf('#')>0){try{fr.contentWindow.location.hash=u.split('#')[1];fr.setAttribute('src',u);document.getElementById('ld').style.display='none';return}catch(e){}}
+ fr.setAttribute('src',u)}
 document.getElementById('fr').onload=function(){document.getElementById('ld').style.display='none'};
-document.addEventListener('click',function(e){var hd=e.target.closest('.mb>div>span');if(hd){var p=hd.parentElement,o=p.classList.contains('open');Array.prototype.forEach.call(document.querySelectorAll('.mb>div.open'),function(z){z.classList.remove('open')});if(!o)p.classList.add('open');return}if(!e.target.closest('.dd'))Array.prototype.forEach.call(document.querySelectorAll('.mb>div.open'),function(z){z.classList.remove('open')});var a=e.target.closest('[data-c]');if(a){openCode(a.getAttribute('data-c'));return}var t=e.target.closest('[data-t]');if(t){go(t.getAttribute('data-t'));return}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b){DK=b.getAttribute('data-d');try{localStorage.setItem('nsr-div',DK)}catch(x){}go(first());return}
+ var t=e.target.closest('[data-t]');if(t){go(t.getAttribute('data-t'));return}
  var l=e.target.closest('[data-l]');if(l){LANG=l.getAttribute('data-l');M.lang=LANG;try{localStorage.setItem('lf-mods',JSON.stringify(M));localStorage.setItem('lf-lang',LANG)}catch(x){}draw();try{document.getElementById('fr').contentWindow.location.reload()}catch(x){}}});
-document.getElementById('home').onclick=function(){go('hk:'+DK)};document.getElementById('chg').onclick=function(){var s=document.getElementById('dk');s.focus();try{s.showPicker()}catch(e){s.click()}};
+document.getElementById('pick').onchange=function(e){go(e.target.value)};
 document.getElementById('classic').onclick=function(){try{localStorage.setItem('nsr-classic','1')}catch(e){}};
 document.getElementById('out').onclick=function(){var fr=document.getElementById('fr');try{if(fr.contentWindow.logout){fr.contentWindow.logout();setTimeout(function(){location.replace('../')},300);return}}catch(e){}try{sessionStorage.removeItem('lf-session');localStorage.removeItem('lf-session')}catch(e){}location.replace('../')};
-draw();var h0=(location.hash||'').slice(1);go(h0&&(h0.indexOf('hk:')===0||/^[a-z]/.test(h0))?h0:'hk:'+DK);
+(function(){var h=(location.hash||'').slice(1),i=h.indexOf('/');if(i>0&&DIV.some(function(d){return d[0]===h.slice(0,i)})){DK=h.slice(0,i);var t=decodeURIComponent(h.slice(i+1));draw();if(ok(t))return go(t)}draw();go(first())})();
 </script></body></html>
