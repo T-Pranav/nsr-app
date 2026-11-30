@@ -131,3 +131,4 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 ## v122 — Feed Mill phone app
 - On a phone (≤860px), in the installed app, or with ?app=1, the feed mill shows only Gate entry, Formulas and Stock, with a 3-button bottom bar. ?full=1 shows everything.
 - feedmill/fm-manifest.json: installs as "NSR Feed Mill" (start ./?app=1). Desktop and the office portal (?embed=1) are unchanged.
+- v123: phone app interface — compact sticky header, one-line sub-tabs, stock as cards (totals, search, filters, low-stock first, tap for details), bigger bottom bar; module bar hidden in the app.

@@ -176,10 +176,34 @@ rep("@media(min-width:861px){.fmmob{display:none!important}}","@media(min-width:
 
 # Feed Mill phone app: on a phone (or the installed app) only Gate entry, Formulas and Stock, with its own home-screen icon
 rep('<title>NSR Feed Mill</title><link rel="manifest" href="../manifest.json">','<title>NSR Feed Mill</title><link rel="manifest" href="fm-manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NSR Feed Mill"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">')
-rep("(function(){const go=()=>{","(function(){try{const A=/[?&]app=1/.test(location.search)||(!/embed=1/.test(location.search)&&(matchMedia('(max-width:860px)').matches||matchMedia('(display-mode: standalone)').matches));if(A&&!/[?&]full=1/.test(location.search)){window.FMAPP=1;document.documentElement.classList.add('fmapp');const K={gate:'Gate entry',reg:'Formulas',stock:'Stock'};NAV.splice(0,NAV.length,...Object.keys(K).map(k=>[k,K[k]]));if(!K[tab])tab='gate'}}catch(e){}})();\n(function(){const go=()=>{")
+rep("(function(){const go=()=>{","(function(){try{const A=/[?&]app=1/.test(location.search)||(!/embed=1/.test(location.search)&&(matchMedia('(max-width:860px)').matches||matchMedia('(display-mode: standalone)').matches));if(A&&!/[?&]full=1/.test(location.search)){window.FMAPP=1;document.documentElement.classList.add('fmapp');const K={gate:'Gate entry',reg:'Formulas',stock:'Stock'};NAV.splice(0,NAV.length,...Object.keys(K).map(k=>[k,K[k]]));if(!K[tab])tab='gate';TT.gate=['Gate entry','']}}catch(e){}})();\n(function(){const go=()=>{")
 rep("@media(min-width:861px){.fmmob{display:none!important}}","@media(min-width:861px){.fmmob{display:none!important}}"
  ".fmapp .fmx{display:none!important}.fmapp .side{justify-content:space-around}.fmapp .ni{font-size:12px!important;padding:9px 0!important}.fmapp .ni span{font-size:12px!important;font-weight:700}.fmapp .ni svg{width:24px;height:24px}"
  "@media(min-width:861px){.fmapp .side{position:fixed!important;top:auto!important;left:0;right:0;bottom:0;height:auto!important;flex-direction:row!important;border-top:1px solid var(--bd);border-right:0;padding:6px 4px;z-index:30}.fmapp .side .brand,.fmapp .side .sidef{display:none}.fmapp .shell{display:block}.fmapp main{padding-bottom:100px;max-width:760px;margin:0 auto}}")
+
+# Feed Mill phone app interface: compact header, one-line sub-tabs, stock card list, bigger bottom bar
+rep("function regv(){",open('patches/fmapp.js').read()+"\nfunction regv(){")
+rep("const v={dash:()=>monBanner()+dash(),gate:gatev,mon:monv,silo:silov,sale:salev,prod,reg:regv,stock,","const v={dash:()=>monBanner()+dash(),gate:gatev,mon:monv,silo:silov,sale:salev,prod,reg:regv,stock:()=>window.FMAPP?stockApp():stock(),")
+rep(" tab(d){tab=d.v;render()},"," tab(d){tab=d.v;render()},\n safil(d){SAF=d.v;render()},\n saop(d){SAO=SAO==d.k?'':d.k;render()},")
+rep("@media(min-width:861px){.fmmob{display:none!important}}","@media(min-width:861px){.fmmob{display:none!important}}"
+ ".fmapp #nsrMods{display:none!important}.fmapp body{background:var(--bg)}"
+ ".fmapp main{padding:0 14px calc(96px + env(safe-area-inset-bottom,0px))!important}"
+ ".fmapp .ph{position:sticky;top:0;z-index:20;margin:0 -14px 12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--brn,#6a4d35);color:#fff;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.15)}"
+ ".fmapp .ph h1{font-size:20px!important;color:#fff!important;margin:0}.fmapp .ph h1::before{content:'NSR Feed Mill';display:block;font:700 10.5px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.75}.fmapp .ph h1::after{display:none!important}.fmapp .ph p{display:none}"
+ ".fmapp .ph .acts .pill{background:rgba(255,255,255,.14);color:#fff;border:0;font-size:11px}.fmapp .ph .acts .pill:not(:first-of-type),.fmapp .ph .fmchip{display:none}.fmapp .ph .acts .fmmob{display:none}"
+ ".fmapp .seg{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;scrollbar-width:none;margin-bottom:10px}.fmapp .seg::-webkit-scrollbar{display:none}.fmapp .seg button{flex:none;white-space:nowrap;padding:9px 14px}"
+ ".fmapp input,.fmapp select,.fmapp textarea{font-size:16px!important;min-height:44px}.fmapp button{min-height:40px}.fmapp .panel,.fmapp .card{border-radius:16px}"
+ ".fmapp .sheds .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.fmapp .sheds small{grid-column:1/-1;margin-top:4px}.fmapp .sheds button{padding:9px 0;font-size:13px}"
+ ".fmapp .side{bottom:0!important;height:auto!important;min-height:66px;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))!important;gap:8px!important;background:var(--sf)!important;box-shadow:0 -6px 20px rgba(0,0,0,.08)}"
+ ".fmapp .ni{border-radius:14px!important;flex:1;gap:3px!important;min-height:54px}.fmapp .ni span{display:block!important;line-height:1.1}.fmapp .ph .acts .pill:first-of-type{font-size:0;padding:6px;gap:0}.fmapp .bn[style*=\"var(--bd)\"]{display:none}.fmapp .sheds .row{grid-template-columns:repeat(5,minmax(0,1fr))}.fmapp .sheds button{white-space:nowrap;font-size:12px!important}"
+ ".fmapp .ni.on{background:var(--brbg)!important;color:var(--brt)!important}"
+ ".fa-tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.fa-tot div{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:10px 12px}.fa-tot small{display:block;color:var(--mu);font-size:11.5px}.fa-tot b{font-size:18px}.fa-tot .bad b{color:var(--bad)}"
+ ".fa-search{width:100%;border-radius:12px;margin-bottom:8px}.fa-chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}.fa-chip{flex:none;border-radius:99px!important;padding:7px 14px!important;min-height:0!important}.fa-chip.on{background:var(--brn,#6a4d35)!important;color:#fff!important;border-color:transparent!important}"
+ ".fa-list{display:flex;flex-direction:column;gap:8px}.fa-card{background:var(--sf);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;cursor:pointer}.fa-card.low{border-color:var(--bad);box-shadow:inset 4px 0 0 var(--bad)}"
+ ".fa-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.fa-row small{display:block;color:var(--mu);font-size:12px}.fa-q{text-align:right}.fa-q b{font-size:19px}.fa-card.low .fa-q b{color:var(--bad)}"
+ ".fa-split{display:flex;gap:14px;margin-top:6px;font-size:12.5px;color:var(--mu)}.fa-split span:last-child{margin-left:auto}.fa-split b{color:var(--ink)}"
+ ".fa-more{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd);font-size:13px}.fa-more span{color:var(--mu)}.fa-more b{text-align:right}"
+ ".fa-empty{text-align:center;color:var(--mu);padding:30px}.fa-wide{width:100%;margin-top:14px;padding:14px;border-radius:14px;font-weight:700}")
 s=s.replace('</head>','<link rel="stylesheet" href="../corp.css"></head>',1)
 os.makedirs('app/feedmill',exist_ok=True)
 try:
