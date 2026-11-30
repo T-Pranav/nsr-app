@@ -136,3 +136,10 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 ## v124 — Web and app kept apart
 - localStorage `nsr-view` = app | web (the user's choice); without it, phones / installed app get the app and computers get the web office (erp/).
 - App → web: "Open web version" in the user box (Management, office, supervisor, HR). Web → app: "App version" in the portal header. Field roles (lifting, driver, staff duty) always stay in the app.
+
+## v125 — Layer phone app by role
+- In the app view (phone/installed, or "App version" chosen) supervisors and the verifying admin/checker get one short bottom bar: 4 main pages + More. APPNAV in src/index.html:
+  - Supervisor: Entry, Lifting, Gate entry, Check-in · More: My reports, Body weights, Health, Cull/manure sale.
+  - Checker: Verify, Daily report, Summary, Flock report · More: Analysis, Batches, Health, Weights.
+  - Admin: Verify, Daily report, Summary, Dashboard · More: Analysis, Flock report, Batches, Health, Weights.
+- Module bar (Layer/Feed mill/Office/ERP), breadcrumb and page descriptions are hidden in the app. Everything else is in the web version ("Open web version" under the user's name).
