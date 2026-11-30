@@ -117,3 +117,8 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - Lines go to the `hkgl` collection (one doc per branch per month, ≤3,500 lines each); openings to `mst/hkop_<branch>`; summary to `mst/hkinfo2`.
 - Accounts books use opening + vouchers for those branches instead of the closing balances b/f. Masters shows a closing check (accounts matching HenKart's TB); tested 1,113/1,113.
 - Source report: HenKart Books → Day Book (frmbooks1.aspx, BR002D). The General Ledger report leaves out cash, bank and GST accounts for 9008, so it is not used.
+
+## v118 — Feed mill formula guard
+- Posting a production day now uses the shed formula in force on that date. If the day's formula is an exact copy of an older version (stale uploaded sheet, copied day or open draft) it is swapped for the current version before posting; formulas edited for the day are left alone.
+- On load (feed mill admin), days already posted with an outdated version are re-posted with the version that was current when they were posted, and logged in `fm_cfg/fixlog`. Found by the B10 case: B10-004 (with soya oil) used after B10-006 was saved.
+- Changing the production date no longer carries an uploaded sheet's formula to dates the sheet doesn't cover.
