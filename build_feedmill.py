@@ -164,6 +164,8 @@ rep("@media(min-width:861px){.fmmob{display:none!important}}","@media(min-width:
 # formula guard: post with the formula current for the date; repair days posted with an outdated version
 rep("function sub(c,k){",open('patches/fmguard.js').read()+"\nfunction sub(c,k){")
 rep("async function autoPost(){","async function autoPost(){fmGuard();")
+rep(" tab(d){tab=d.v;render()},"," tab(d){tab=d.v;render()},\n fmfix(){const ch=fmGuard();if(ch.length){if(S.days[D.date]||LOC.some(l=>num(D.b[l])))autoPost()}else say('All sheds already use the current formula.')},")
+rep('return `<div class="row"><label>Production date','return fmBar()+`<div class="row"><label>Production date')
 rep(" async post(){const f={},b={};"," async post(){fmGuard();const f={},b={};")
 rep("S[k]=o;if(k=='days'||k=='reg')initF();","S[k]=o;if(k=='days'||k=='reg'||k=='items'){if(k!='items')initF();clearTimeout(window.__fxT);window.__fxT=setTimeout(fmRepair,2500)}")
 rep("else if(D.src=='day'&&Object.keys(S.reg).length){fromReg();D.touched=true}","else if(D.src!='file'||!UP.some(u=>u.date==D.date)){if(Object.keys(S.reg).length){fromReg();D.touched=true}}else{useUp(UP.find(u=>u.date==D.date))}")
