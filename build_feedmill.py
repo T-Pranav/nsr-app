@@ -173,6 +173,13 @@ rep("else if(D.src=='day'&&Object.keys(S.reg).length){fromReg();D.touched=true}"
 # opened from the NSR office portal: #tab selects the page, ?embed=1 hides the feed mill's own side menu
 rep("render();\nfmConnect().then(d=>{db=d;","(function(){const go=()=>{const x=(location.hash||'').slice(1).split(':');if(x[0]&&NAV.some(n=>n[0]==x[0])){tab=x[0];if(x[0]=='reg'&&x[1])RV=x[1]}};go();addEventListener('hashchange',()=>{go();render()});if(/embed=1/.test(location.search))document.documentElement.classList.add('fmembed')})();\nrender();\nfmConnect().then(d=>{db=d;")
 rep("@media(min-width:861px){.fmmob{display:none!important}}","@media(min-width:861px){.fmmob{display:none!important}}.fmembed .side{display:none!important}.fmembed .shell{display:block!important}.fmembed main{max-width:none}")
+
+# Feed Mill phone app: on a phone (or the installed app) only Gate entry, Formulas and Stock, with its own home-screen icon
+rep('<title>NSR Feed Mill</title><link rel="manifest" href="../manifest.json">','<title>NSR Feed Mill</title><link rel="manifest" href="fm-manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="NSR Feed Mill"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">')
+rep("(function(){const go=()=>{","(function(){try{const A=/[?&]app=1/.test(location.search)||(!/embed=1/.test(location.search)&&(matchMedia('(max-width:860px)').matches||matchMedia('(display-mode: standalone)').matches));if(A&&!/[?&]full=1/.test(location.search)){window.FMAPP=1;document.documentElement.classList.add('fmapp');const K={gate:'Gate entry',reg:'Formulas',stock:'Stock'};NAV.splice(0,NAV.length,...Object.keys(K).map(k=>[k,K[k]]));if(!K[tab])tab='gate'}}catch(e){}})();\n(function(){const go=()=>{")
+rep("@media(min-width:861px){.fmmob{display:none!important}}","@media(min-width:861px){.fmmob{display:none!important}}"
+ ".fmapp .fmx{display:none!important}.fmapp .side{justify-content:space-around}.fmapp .ni{font-size:12px!important;padding:9px 0!important}.fmapp .ni span{font-size:12px!important;font-weight:700}.fmapp .ni svg{width:24px;height:24px}"
+ "@media(min-width:861px){.fmapp .side{position:fixed!important;top:auto!important;left:0;right:0;bottom:0;height:auto!important;flex-direction:row!important;border-top:1px solid var(--bd);border-right:0;padding:6px 4px;z-index:30}.fmapp .side .brand,.fmapp .side .sidef{display:none}.fmapp .shell{display:block}.fmapp main{padding-bottom:100px;max-width:760px;margin:0 auto}}")
 s=s.replace('</head>','<link rel="stylesheet" href="../corp.css"></head>',1)
 os.makedirs('app/feedmill',exist_ok=True)
 try:
@@ -180,4 +187,6 @@ try:
   _i=s.rfind('</script>');s=s[:_i]+_UPD.replace('__APPVER__',_V2)+'\n'+s[_i:]
 except NameError: pass
 open('app/feedmill/index.html','w').write(s)
+import json as _j
+_j.dump({'name':'NSR Feed Mill','short_name':'Feed Mill','description':'Feed mill gate entry, formulas and stock','id':'/feedmill/','start_url':'./?app=1','scope':'./','display':'standalone','orientation':'portrait','background_color':'#24180f','theme_color':'#6a4d35','icons':[{'src':'../icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'../icons/icon-512.png','sizes':'512x512','type':'image/png'},{'src':'../icons/icon-512-maskable.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},open('app/feedmill/fm-manifest.json','w'),indent=1)
 print('feedmill ok',len(s))

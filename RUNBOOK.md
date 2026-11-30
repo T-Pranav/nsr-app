@@ -127,3 +127,7 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 - erp/ is now NSR's own portal with four divisions: Head Office (cash flow, approvals, accounts, parties, masters, office), Layer (production, purchase, sales), Feed Mill (purchase with gate entry, production, formulas & analysis, reports) and Trading (sales, trips & driver cash, stock & masters, field apps).
 - HenKart-copy menus are hidden ('hk' removed from NAVS, hkdata.js no longer loaded). The imported HenKart data (masters, balances, vouchers) stays and feeds Accounts.
 - Feed mill accepts ?embed=1 (no side menu) and #tab or #reg:view to open a page directly.
+
+## v122 — Feed Mill phone app
+- On a phone (≤860px), in the installed app, or with ?app=1, the feed mill shows only Gate entry, Formulas and Stock, with a 3-button bottom bar. ?full=1 shows everything.
+- feedmill/fm-manifest.json: installs as "NSR Feed Mill" (start ./?app=1). Desktop and the office portal (?embed=1) are unchanged.
