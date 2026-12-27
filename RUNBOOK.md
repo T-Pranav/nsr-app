@@ -147,3 +147,4 @@ Still pasted by hand from `firestore.rules` into Firebase → Firestore → Rule
 ## v126 — Move birds from several sheds
 - One movement can take birds from more than one shed into the same shed (e.g. all of G-1 plus part of G-2 into B-1). Each source is its own movement row with the destination batch; `src` keeps the source shed's batch, `grp` ties the rows together.
 - If more birds are moved than the shed has on record, it asks, then saves a "Count correction" (+n, from:'ADJ') into the source shed first so the counts stay right.
+- v127: Batch reports → Edit batch details now has Hatch date, or 'age (weeks.days) on a date' that works out the hatch date (77.2 on 27 Dec 2026 → hatch 4 Jul 2025). Age everywhere follows the batch hatch date.
