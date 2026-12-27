@@ -5179,25 +5179,46 @@ v_move(el){const office=['chk','admin'].includes(role()),act=btList().filter(b=>
   const hist=btMv().filter(m=>m.kind!=='init').reverse();
   el.innerHTML=(office?`<div class="card"><h3 style="margin:0 0 8px">🚚 ${t('btTabMove')}</h3>
     <div class="row"><div><label class="f">${t('btMvDate')}</label><input type="date" id="mvD" value="${today()}" max="${today()}"></div><div><label class="f">${t('btCode')}</label><select id="mvB">${act.map(b=>`<option value="${b.code}">${b.code} · ${fmtDate(b.hatch)}</option>`).join('')}</select></div></div>
-    <div class="row"><div><label class="f">${t('btFrom')}</label><select id="mvF"></select></div><div><label class="f">${t('btTo')}</label><select id="mvT"></select></div></div>
-    <div class="row">${numIn('mvN','🐔 '+t('btMvBirds'),'')}${numIn('mvM','🐓 '+t('btMvMort'),'')}</div>
-    <label class="f">${t('btMvNote')}</label><input id="mvNote"><div id="mvInfo" class="muted" style="margin:8px 0"></div>
+    <div class="row"><div><label class="f">${t('btTo')}</label><select id="mvT"></select></div><div></div></div>
+    <label class="f">${t('btFrom')}</label><div id="mvRows"></div>
+    <button class="small ghost" id="mvAdd" type="button">➕ ${L2('Add birds from another shed','மற்றொரு ஷெட்டிலிருந்து சேர்')}</button>
+    <label class="f" style="margin-top:10px">${t('btMvNote')}</label><input id="mvNote"><div id="mvInfo" class="muted" style="margin:8px 0"></div>
     <button class="wide" id="mvSave" ${act.length?'':'disabled'}>💾 ${t('btMvSave')}</button></div>`:'')+
    `<div class="card"><h3 class="rep-title">${t('btMvHist')}</h3>${hist.length?`<div class="scroll"><table class="tbl"><tr><th>${t('date')}</th><th>${t('btCode')}</th><th>${t('btFrom')}</th><th>${t('btTo')}</th><th class="n">${t('btMvBirds')}</th><th class="n">${t('btShiftM')}</th><th>${t('btMvNote')}</th>${office?'<th></th>':''}</tr>
-    ${hist.map(m=>`<tr><td>${fmtDate(m.date)}</td><td><b>${m.batch}</b></td><td>${m.from==='IN'?t('btIn'):m.from}</td><td>${m.to}</td><td class="n">${fmtN(m.birds)}</td><td class="n">${num(m.mort)?fmtN(m.mort):'–'}</td><td>${esc(m.note||'')}</td>${office?`<td><button class="small ghost" data-mvdel="${m.id}">✕</button></td>`:''}</tr>`).join('')}</table></div>`:`<div class="muted">${t('btMvNone')}</div>`}</div>`;
+    ${hist.map(m=>`<tr><td>${fmtDate(m.date)}</td><td><b>${m.batch}</b>${m.src&&m.src!==m.batch?` <small class="muted">(${L2('from','இருந்து')} ${m.src})</small>`:''}</td><td>${m.from==='IN'?t('btIn'):m.from==='ADJ'?L2('Count correction','எண்ணிக்கை திருத்தம்'):m.from}</td><td>${m.to}</td><td class="n">${m.from==='ADJ'?'+':''}${fmtN(m.birds)}</td><td class="n">${num(m.mort)?fmtN(m.mort):'–'}</td><td>${esc(m.note||'')}</td>${office?`<td><button class="small ghost" data-mvdel="${m.id}">✕</button></td>`:''}</tr>`).join('')}</table></div>`:`<div class="muted">${t('btMvNone')}</div>`}</div>`;
   el.querySelectorAll('[data-mvdel]').forEach(b=>b.onclick=async()=>{if(!confirm(t('btDelMv')))return;try{await btTx(cur=>{cur.mv=cur.mv.filter(m=>m.id!==b.dataset.mvdel)},'delete movement');this.draw()}catch(e){toast(t('saveFail'))}});
   if(!$('#mvSave'))return;
-  const fill=()=>{const d=$('#mvD').value,b=$('#mvB').value,fr=btSheds(b,d);$('#mvF').innerHTML=fr.map(x=>`<option value="${x.sh}">${x.sh} · ${fmtN(x.b)}</option>`).join('');
-    const nxt=s=>s.startsWith('C-')?'G-':s.startsWith('G-')?'B-':'B-',f=$('#mvF').value||'';
-    $('#mvT').innerHTML=SHEDS.filter(s=>s!==f).sort((a,c)=>(c.startsWith(nxt(f))?1:0)-(a.startsWith(nxt(f))?1:0)).map(s=>{const n=birdsAt(s,d),c=btAt(s,d);return `<option value="${s}">${s} · ${n>0?(c||'')+' '+fmtN(n):t('btEmpty')}</option>`}).join('');info()};
-  const info=()=>{const d=$('#mvD').value,f=$('#mvF').value,to=$('#mvT').value,n=num($('#mvN').value);let h='';if(f)h+=`${f}: ${fmtN(birdsAt(f,d))} · `;if(to)h+=`${to}: ${birdsAt(to,d)>0?fmtN(birdsAt(to,d))+' '+(btAt(to,d)||''):t('btEmpty')}`;
-    if(to&&to.startsWith('B-')&&n)h+=`<br><b>${t('btMvHH',{s:to,n:fmtN(n)})}</b>`;$('#mvInfo').innerHTML=h};
-  $('#mvD').onchange=fill;$('#mvB').onchange=fill;$('#mvF').onchange=()=>{const v=$('#mvF').value;fill();$('#mvF').value=v;info()};$('#mvT').onchange=info;$('#mvN').oninput=info;fill();
-  $('#mvSave').onclick=async()=>{const d=$('#mvD').value,b=$('#mvB').value,f=$('#mvF').value,to=$('#mvT').value,n=num($('#mvN').value),m=num($('#mvM').value);
-    if(!f||!to||!(n>0))return toast(t('btMvBirds'));const have=birdsAt(f,d);if(n+m>have)return toast(t('btMvMore',{n:fmtN(have),s:f}));
+  /* one movement can take birds from several sheds (e.g. all of G-1 plus part of G-2 into B-1) */
+  const R=[];const D=()=>$('#mvD').value,B=()=>$('#mvB').value;
+  const srcs=()=>{const d=D(),b=B();return SHEDS.map(sh=>({sh,n:birdsAt(sh,d),c:btAt(sh,d)})).filter(x=>x.n>0).sort((x,y)=>((y.c===b)-(x.c===b))||(x.sh<y.sh?-1:1))};
+  const drawRows=()=>{const L=srcs(),to=$('#mvT').value;$('#mvRows').innerHTML=R.map((r,i)=>`<div class="mvsrc" style="border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0 8px">
+     <div style="display:flex;gap:8px;align-items:center"><select data-mvf="${i}" style="flex:1">${L.filter(x=>x.sh!==to).map(x=>`<option value="${x.sh}"${x.sh===r.f?' selected':''}>${x.sh} · ${x.c||''} · ${fmtN(x.n)}</option>`).join('')}</select>${R.length>1?`<button class="small ghost" type="button" data-mvx="${i}" title="${L2('Remove','நீக்கு')}">✕</button>`:''}</div>
+     <div class="row" style="margin-top:8px"><div><label class="f">🐔 ${t('btMvBirds')}</label><input type="number" inputmode="numeric" min="0" data-mvn="${i}" value="${r.n||''}"></div><div><label class="f">🐓 ${t('btMvMort')}</label><input type="number" inputmode="numeric" min="0" data-mvm="${i}" value="${r.m||''}"></div></div></div>`).join('');
+    R.forEach((r,i)=>{const sel=$(`[data-mvf="${i}"]`);if(sel&&!r.f)r.f=sel.value});
+    el.querySelectorAll('[data-mvf]').forEach(x=>x.onchange=()=>{R[+x.dataset.mvf].f=x.value;info()});
+    el.querySelectorAll('[data-mvn]').forEach(x=>x.oninput=()=>{R[+x.dataset.mvn].n=num(x.value);info()});
+    el.querySelectorAll('[data-mvm]').forEach(x=>x.oninput=()=>{R[+x.dataset.mvm].m=num(x.value);info()});
+    el.querySelectorAll('[data-mvx]').forEach(x=>x.onclick=()=>{R.splice(+x.dataset.mvx,1);drawRows()});info()};
+  const fill=()=>{const d=D(),b=B(),mine=btSheds(b,d),f0=(mine[0]||{}).sh||'';
+    const nxt=s=>s.startsWith('C-')?'G-':s.startsWith('G-')?'B-':'B-',cur=$('#mvT').value;
+    $('#mvT').innerHTML=SHEDS.filter(s=>s!==f0).sort((a,c)=>(c.startsWith(nxt(f0))?1:0)-(a.startsWith(nxt(f0))?1:0)).map(s=>{const n=birdsAt(s,d),c=btAt(s,d);return `<option value="${s}">${s} · ${n>0?(c||'')+' '+fmtN(n):t('btEmpty')}</option>`}).join('');
+    if(cur&&[...$('#mvT').options].some(o=>o.value===cur))$('#mvT').value=cur;
+    R.length=0;R.push({f:f0,n:0,m:0});drawRows()};
+  const info=()=>{const d=D(),to=$('#mvT').value,tot=R.reduce((a,r)=>a+num(r.n),0);let h=R.filter(r=>r.f).map(r=>{const have=birdsAt(r.f,d),over=num(r.n)+num(r.m)-have;return `${r.f}: ${fmtN(have)}${num(r.n)?` → ${fmtN(num(r.n))}${over>0?` <b style="color:var(--bad,#c0392b)">(+${fmtN(over)} ${L2('more than recorded','பதிவை விட அதிகம்')})</b>`:` · ${L2('left','மீதம்')} ${fmtN(have-num(r.n)-num(r.m))}`}`:''}`}).join(' · ');
+    if(to)h+=`<br>${to}: ${birdsAt(to,d)>0?fmtN(birdsAt(to,d))+' '+(btAt(to,d)||''):t('btEmpty')}`;
+    if(to&&tot)h+=`<br><b>${to.startsWith('B-')?t('btMvHH',{s:to,n:fmtN(birdsAt(to,d)+tot)}):to+': '+fmtN(birdsAt(to,d)+tot)}</b>`;$('#mvInfo').innerHTML=h};
+  $('#mvD').onchange=fill;$('#mvB').onchange=fill;$('#mvT').onchange=drawRows;fill();
+  $('#mvAdd').onclick=()=>{const used=new Set(R.map(r=>r.f)),to=$('#mvT').value,nx=srcs().find(x=>!used.has(x.sh)&&x.sh!==to);R.push({f:nx?nx.sh:'',n:0,m:0});drawRows()};
+  $('#mvSave').onclick=async()=>{const d=D(),b=B(),to=$('#mvT').value,rows=R.filter(r=>r.f&&num(r.n)>0);
+    if(!to||!rows.length)return toast(t('btMvBirds'));
+    const seen=new Set();for(const r of rows){if(r.f===to)return toast(L2('From and To shed must differ.','இரண்டு ஷெட்டும் வேறாக இருக்க வேண்டும்.'));if(seen.has(r.f))return toast(L2(r.f+' is listed twice.',r.f+' இரண்டு முறை உள்ளது.'));seen.add(r.f)}
+    const adj=[];for(const r of rows){const have=birdsAt(r.f,d),over=num(r.n)+num(r.m)-have;if(over>0){if(!confirm(L2(`${r.f} has ${fmtN(have)} birds on record, but ${fmtN(num(r.n)+num(r.m))} are being moved. Save it and correct ${r.f}'s count by +${fmtN(over)}?`,`${r.f}-இல் பதிவில் ${fmtN(have)} பறவைகள், ஆனால் ${fmtN(num(r.n)+num(r.m))} மாற்றப்படுகின்றன. ${r.f} எண்ணிக்கையை +${fmtN(over)} திருத்தி சேமிக்கவா?`)))return;adj.push({f:r.f,n:over})}}
     const tb=birdsAt(to,d),tc=btAt(to,d);if(tb>0&&tc!==b&&!confirm(t('btMvBusy',{s:to,n:fmtN(tb),b:tc||''})))return;
-    const btn=$('#mvSave');btn.disabled=true;
-    try{await btTx(cur=>{cur.mv.push({id:'m'+Date.now().toString(36),date:d,batch:b,from:f,to,birds:n,mort:m,note:$('#mvNote').value.trim(),ts:Date.now(),by:S.me||''})},b+' '+f+'→'+to+' '+n);toast(t('btMvSaved'));this.draw()}catch(e){toast(t(e&&e.code==='offline'?'sopFail':'saveFail'));btn.disabled=false}}},
+    const btn=$('#mvSave');btn.disabled=true;const g='g'+Date.now().toString(36),note=$('#mvNote').value.trim();
+    try{await btTx(cur=>{let k=0;const id=()=>'m'+Date.now().toString(36)+(k++);
+       adj.forEach(a=>cur.mv.push({id:id(),date:d,batch:btAt(a.f,d)||b,from:'ADJ',to:a.f,birds:a.n,mort:0,kind:'adj',grp:g,note:note||L2('Count correction at shifting','மாற்றும்போது எண்ணிக்கை திருத்தம்'),ts:Date.now(),by:S.me||''}));
+       rows.forEach(r=>cur.mv.push({id:id(),date:d,batch:b,src:btAt(r.f,d)||b,from:r.f,to,birds:num(r.n),mort:num(r.m),grp:g,note,ts:Date.now(),by:S.me||''}))},
+      b+' '+rows.map(r=>r.f).join('+')+'→'+to+' '+rows.reduce((a,r)=>a+num(r.n),0));toast(t('btMvSaved'));this.draw()}catch(e){toast(t(e&&e.code==='offline'?'sopFail':'saveFail'));btn.disabled=false}}},
 v_rep(el){const L=btList().slice().sort((a,b)=>a.code<b.code?-1:1);if(!L.length){el.innerHTML=`<div class="card muted">${t('btNone')}</div>`;return}
   if(!this.code||!btGet(this.code))this.code=L[L.length-1].code;const B=btGet(this.code),W=btWeekly(B.code),sh=btSheds(B.code),now=sh.reduce((a,x)=>a+x.b,0);
   const mort=W.reduce((a,x)=>a+x.mort+x.culls+x.shiftM,0),eggs=W.reduce((a,x)=>a+x.eggs,0),pr={};W.forEach(x=>PK.forEach(k=>pr[k]=(pr[k]||0)+num(x.prod[k])));
